@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html data-steam-demo="live" lang="en">
+
+<head><script>window.__dogeGeo="ROW"</script>
+  <meta charset="utf-8">
+  <title>Dogeminer 2 Unblocked: Free Idle Clicker Game</title>
+  <meta name="description" content="Play Dogeminer 2 unblocked: the official free idle clicker, right in your browser. No download. Mine dogecoin, hire helpers and fly to The Moon.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="/" />
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+  <!-- preloads, pagespeed like -->
+  <link rel="preload" href="./assets/dogesans-regular-webfont-BtLxL4tF.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- <link rel="preload" href="<%= htmlWebpackPlugin.options.scrpt %>" as="script" type="text/javascript"> -->
+  <!-- Preconnect for performance increase-ish -->
+  
+  
+  
+  
+  <!-- new og https://realfavicongenerator.net/social/result?file_id=p1blt9dduo1kam1plp1qalngkup33 -->
+  <meta property="og:image" content="/og-image.jpg">
+  <meta property="og:image:secure_url" content="/og-image.jpg">
+  <meta property="fb:app_id" content="1049442608401106" />
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:alt" content="Doge the Shiba Inu in a mining helmet with a pickaxe over his shoulder, above the Dogeminer 2: Back 2 The Moon logo">
+  <meta property="og:site_name" content="Dogeminer 2">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Dogeminer 2 Unblocked: Free Idle Clicker Game">
+  <meta property="og:description" content="Play Dogeminer 2 unblocked: the official free idle clicker, right in your browser. No download. Mine dogecoin, hire helpers and fly to The Moon.">
+  <meta property="og:url" content="/">
+  <meta property="og:type" content="website">
+  <meta property="og:updated_time" content="2026-10-27T00:00:00+00:00">
+  <!-- Twitter Card tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@DogeminerGames">
+  <meta name="twitter:title" content="Dogeminer 2 Unblocked: Free Idle Clicker Game">
+  <meta name="twitter:description" content="Play Dogeminer 2 unblocked: the official free idle clicker, right in your browser. No download. Mine dogecoin, hire helpers and fly to The Moon.">
+  <meta name="twitter:image" content="/og-image.jpg">
+  <meta name="twitter:image:alt" content="Doge the Shiba Inu in a mining helmet with a pickaxe over his shoulder, above the Dogeminer 2: Back 2 The Moon logo">
+  <!-- new favicons https://realfavicongenerator.net/ -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#33447d">
+  <link rel="shortcut icon" href="/favicon.ico">
+
+
+  <!-- other-->
+  <meta name="apple-mobile-web-app-title" content="Dogeminer 2: Back 2 The Moon">
+  <meta name="application-name" content="Dogeminer 2: Back 2 The Moon">
+  <meta name="theme-color" content="#363636">
+  <!-- google play -->
+  <script>
+    // The official unblocked second host (UNBLOCKED_HOSTS in play/scripts/components/util/
+    // host-env-shared.js). Exact match. It runs without Google — no GA4, AdSense, Funding
+    // Choices or sign-in — so the blocks below check this flag; .is-unblocked hides the
+    // cloud-save sign-in box (style block below).
+    window.dogeIsUnblocked = ['play.dogeminer3.com', window.location.hostname.toLowerCase()].indexOf(window.location.hostname.toLowerCase()) > -1;
+    if (window.dogeIsUnblocked) document.documentElement.classList.add('is-unblocked');
+    var __dogeGeo = window.__dogeGeo || (document.cookie.match(/(?:^|;\s*)doge_geo=([^;]+)/) || [])[1] || '';
+    // #forcegeo=EU / #forcegeo=ROW — dev/test-only geo override. The edge worker
+    // injects window.__dogeGeo on test/prod, which outranks the doge_geo cookie,
+    // so a cookie can't force ROW there (see workers/r2-static-site). Never
+    // active on production or the unblocked host (nothing there asks for consent);
+    // per-load only, nothing is persisted.
+    if (window.location.hostname.toLowerCase() !== 'dogeminer2.com' && !window.dogeIsUnblocked) {
+      var __geoForce = (window.location.hash.match(/forcegeo=(EU|ROW)/i) || [])[1];
+      if (__geoForce) {
+        __dogeGeo = __geoForce.toUpperCase();
+        console.warn('[Consent] Geo overridden by #forcegeo: ' + __dogeGeo);
+      }
+    }
+    if (!__dogeGeo) console.warn('[Consent] No geo signal — defaulting to EU-safe');
+    var __isEU = __dogeGeo !== 'ROW';
+  </script>
+  <!-- GA4 + AdSense — gtag/consent must be initialised before FC callback and AdSense loads
+       so Funding Choices sees window.gtag. GA4 loaded dynamically so the script src uses the correct property ID. -->
+  <script>
+    var hostname = window.location.hostname.toLowerCase();
+    window.dogehost = hostname;
+    // Cloudflare branch preview (<slug>.dm2preview.pages.dev). Anchored suffix
+    // match — 'dm2preview.pages.dev.evil.example' must NOT match. Kept in sync with
+    // play/scripts/components/util/host-env.js (host-env.test.js greps for drift).
+    window.dogeIsPreview = hostname === 'dm2preview.pages.dev'
+      || hostname.slice(-'.dm2preview.pages.dev'.length) === '.dm2preview.pages.dev';
+    // Branch previews and local dev report to the TEST property, never production.
+    var GA__ID = (hostname.indexOf('test.dogeminer2.com') > -1 || hostname === 'localhost' || hostname === '127.0.0.1' || window.dogeIsPreview)
+      ? 'G-L4LJXQN58R' : 'G-F85K501LBG';
+
+    if (window.dogeIsUnblocked) {
+      // Unblocked host: no GA4, no AdSense. No-op gtag for the click tracking in main.js.
+      window.dataLayer = [];
+      window.gtag = function () {};
+    } else {
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        // EU 3000ms: gives FC time to load and show consent banner
+        // ROW 300ms: consent granted synchronously above, this is a dead safety floor
+        wait_for_update: __isEU ? 3000 : 300,
+      });
+
+      gtag('config', GA__ID);
+
+      if (!__isEU) {
+        gtag('consent', 'update', {
+          analytics_storage: 'granted',
+          ad_storage: 'granted',
+          ad_user_data: 'granted',
+          ad_personalization: 'granted',
+        });
+      }
+
+      // Landing page never runs as Steam/Electron — no __DOGEMINER_IS_STEAM guard needed here.
+      try {
+        var gtagScript = document.createElement('script');
+        gtagScript.async = true;
+        gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA__ID;
+        gtagScript.onerror = function() { console.error('[GA4] Failed to load gtag script'); };
+        document.head.appendChild(gtagScript);
+      } catch (e) { console.error('[GA4] Script injection failed:', e); }
+
+      try {
+        var isTestMode = hostname.indexOf('test.dogeminer2.com') > -1 || hostname === 'localhost' || hostname === '127.0.0.1' || window.dogeIsPreview;
+        var adScript = document.createElement('script');
+        adScript.async = true;
+        adScript.crossOrigin = 'anonymous';
+        adScript.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3248552182676022';
+        adScript.setAttribute('data-ad-frequency-hint', '120s');
+        adScript.onerror = function() { console.error('[AdSense] Failed to load adsbygoogle script'); };
+        if (isTestMode) {
+          adScript.setAttribute('data-adbreak-test', 'on');
+        }
+        document.head.appendChild(adScript);
+      } catch (e) { console.error('[AdSense] Script injection failed:', e); }
+    }
+  </script>
+  <script>
+    // Registered for ALL geos, not just EU: Cloudflare's geo decision and Google's can
+    // disagree (VPNs, GeoIP drift). If the worker said ROW but Google serves the consent
+    // banner anyway, this bridge makes the user's actual choice override the synchronous
+    // ROW grant above. For true ROW traffic FC reports NOT_APPLICABLE -> granted, which
+    // matches the sync grant, so nothing changes there. Not on the unblocked host: no
+    // AdSense there, so Funding Choices never loads.
+    if (!window.dogeIsUnblocked) {
+      window.googlefc = window.googlefc || {};
+      window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+      window.googlefc.callbackQueue.push({
+        // Modern Consent Mode API. The old getConsentStatus()/ConsentStatusEnum is the
+        // "Simplified Framework" deprecated Oct 2021 — it always returns UNKNOWN and its
+        // OBTAINED/NOT_NEEDED members don't exist, so the old grant branch never fired.
+        CONSENT_MODE_DATA_READY: function () {
+          try {
+            var v = googlefc.getGoogleConsentModeValues() || {};
+            var E = googlefc.ConsentModePurposeStatusEnum || {};
+            // Live prod FC exposes CONSENT_MODE_PURPOSE_STATUS_* member names, NOT the short
+            // GRANTED/NOT_APPLICABLE in Google's docs. Resolve either spelling, then fall back to
+            // the documented numeric values (GRANTED=1, NOT_APPLICABLE=3 — verified live 2026-06-13).
+            var GRANTED = E.GRANTED != null ? E.GRANTED
+              : (E.CONSENT_MODE_PURPOSE_STATUS_GRANTED != null ? E.CONSENT_MODE_PURPOSE_STATUS_GRANTED : 1);
+            var NOT_APPLICABLE = E.NOT_APPLICABLE != null ? E.NOT_APPLICABLE
+              : (E.CONSENT_MODE_PURPOSE_STATUS_NOT_APPLICABLE != null ? E.CONSENT_MODE_PURPOSE_STATUS_NOT_APPLICABLE : 3);
+            // GRANTED or NOT_APPLICABLE (consent not required) -> granted; UNKNOWN/DENIED/NOT_CONFIGURED -> denied.
+            // Never grant without a real signal (GDPR-safe). Re-applies on every fire, so revocation is honored.
+            var g = function (s) { return (s === GRANTED || s === NOT_APPLICABLE) ? 'granted' : 'denied'; };
+            window.gtag('consent', 'update', {
+              ad_storage:         g(v.adStoragePurposeConsentStatus),
+              ad_user_data:       g(v.adUserDataPurposeConsentStatus),
+              ad_personalization: g(v.adPersonalizationPurposeConsentStatus),
+              analytics_storage:  g(v.analyticsStoragePurposeConsentStatus),
+            });
+          } catch (e) {
+            console.warn('[GA4] CONSENT_MODE_DATA_READY error:', e);
+          }
+        }
+      });
+    }
+  </script>
+
+  <!-- Geo-aware consent: no fallback timer needed.
+       ROW: consent granted immediately above. EU: denied defaults remain if FC does not fire. -->
+
+  <!-- Cloud-saves flag + sign-in helpers moved to end of body (LCP: keep head script-free).
+       They only need to exist before platform.js runs, and the body-end block that injects
+       it (production and mirrors only) comes after them. -->
+  <style>
+    /**********/
+    .p-landing__container {
+      width: 1035px;
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: 20px;
+      -webkit-box-shadow: 0 10px 10px rgb(0 0 0 / 25%), 0 10px 10px rgb(0 0 0 / 22%);
+      box-shadow: 0 10px 10px rgb(0 0 0 / 25%), 0 10px 10px rgb(0 0 0 / 22%);
+      padding: 20px;
+      padding-top: 10px;
+      padding-bottom: 5px;
+      border-radius: 10px;
+      border: 8px solid #dea435;
+      background: -webkit-gradient(linear, left top, left bottom, from(rgba(255, 249, 229, 0.95)), color-stop(17%, rgba(254, 238, 189, 0.95)), to(rgba(254, 238, 189, 0.95)));
+      background: linear-gradient(to bottom, rgba(255, 249, 229, 0.95) 0%, rgba(254, 238, 189, 0.95) 17%, rgba(254, 238, 189, 0.95));
+    }
+
+    /*********/
+    @font-face {
+      font-family: 'DogeSans';
+      src: url('./assets/dogesans-regular-webfont-BtLxL4tF.woff2') format('woff2');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    [class^="fa-"]:before,
+    [class*=" fa-"]:before {
+      font-family: "DogeSans";
+      /* font-display: swap; */
+      /* font-display: auto; */
+      font-style: normal;
+      font-weight: normal;
+      /* speak: none; */
+      /* font-display: swap; */
+      display: inline-block;
+      text-decoration: inherit;
+      width: 1em;
+      margin-right: .2em;
+      text-align: center;
+      /* opacity: .8; */
+
+      /* For safety - reset parent styles, that can break glyph codes*/
+      font-variant: normal;
+      text-transform: none;
+
+      /* fix buttons height, for twitter bootstrap */
+      line-height: 1em;
+
+      /* Animation center compensation - margins should be symmetric */
+      /* remove if not needed */
+      margin-left: .2em;
+
+      /* you can be more comfortable with increased icons size */
+      /* font-size: 120%; */
+
+      /* Font smoothing. That was taken from TWBS */
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      /* Uncomment for 3D effect */
+      /* text-shadow: 1px 1px 1px rgba(127, 127, 127, 0.3); */
+    }
+
+    /* .fa-spin5:before {
+    content: '\e833';
+  } */
+
+    .fa-iconmonstr-rocket-15:before {
+      content: '\e838';
+    }
+
+    .fa-spin5:before {
+      content: '\e833';
+    }
+
+    /* '' */
+
+    /* '' */
+
+    /* '' */
+    /**end font stuff**/
+
+    .latestv {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-orient: horizontal;
+      -webkit-box-direction: normal;
+      -webkit-flex-direction: row;
+          -ms-flex-direction: row;
+              flex-direction: row;
+      font-family: 'DogeSans', 'Comic Sans MS', 'Comic Sans', cursive;
+      /* font-display: swap; */
+      color: #785622;
+    }
+
+    .latestv a {
+      color: #785622;
+      text-decoration: none;
+    }
+
+    /* Unblocked host: no Google sign-in there (the class is set in the first head script). */
+    .is-unblocked #cloudsavebox {
+      display: none;
+    }
+  </style>
+  <script type="module" crossorigin src="./assets/main-DA5qZkXd.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B-OkbCus.js">
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-B9HzOTsb.js">
+  <link rel="modulepreload" crossorigin href="./assets/steam-store-link-D4Yw8_iE.js">
+  <link rel="stylesheet" crossorigin href="./assets/main-D8hwWuzm.css">
+</head>
+
+<body style="background-color: #27220d;">
+
+  <div class="p-landing__bg bgImageAnimation"></div>
+
+  <div id="p-landing" class="p-landing" style="overflow:hidden;">
+    <div id="landing-box" class="p-landing__container animated">
+
+      <!-- STEAM HERO: the landing's one Steam CTA. The wishlist link shows by default; the demo
+           links show instead when the html element has data-steam-demo="live" (scripts/steam-demo-state.js,
+           docs/steam-demo-switch.md). Its height is fixed in _landing.scss so it never shifts
+           the page. Official Steam logo, unmodified (Valve branding rules); the Valve legal
+           line sits at the end of the footer section below. -->
+      <div class="steam-hero">
+        <a class="steam-hero__link steam-wishlist-only"
+          href="https://store.steampowered.com/app/4958710/Dogeminer_2_Back_2_The_Moon/?utm_source=dogeminer2&amp;utm_medium=web&amp;utm_campaign=steam_wishlist&amp;utm_content=landing_hero"
+          target="_blank" rel="noopener" data-dm-track="steam_wishlist" data-dm-placement="landing_hero"
+          title="Wishlist Dogeminer 2 on Steam (opens in a new tab)">
+          <img class="steam-hero__logo" src="./assets/steam_logo_white-SoN17HNg.svg" alt="" width="164" height="50">
+          <span class="steam-hero__copy">
+            <span class="steam-hero__kicker">Coming to Steam</span>
+            <span class="steam-hero__cta">WISHLIST NOW</span>
+          </span>
+        </a>
+        <div class="steam-hero__demo steam-demo-only">
+          <a class="steam-hero__link"
+            href="https://store.steampowered.com/app/4958710/Dogeminer_2_Back_2_The_Moon/?utm_source=dogeminer2&amp;utm_medium=web&amp;utm_campaign=steam_wishlist&amp;utm_content=landing_hero_demo"
+            target="_blank" rel="noopener" data-dm-track="steam_demo" data-dm-placement="landing_hero"
+            title="Play the free Dogeminer 2 demo on Steam (opens in a new tab)">
+            <img class="steam-hero__logo" src="./assets/steam_logo_white-SoN17HNg.svg" alt="" width="164" height="50">
+            <span class="steam-hero__copy">
+              <span class="steam-hero__kicker">Free demo out now on Steam</span>
+              <span class="steam-hero__ask">
+                <span class="steam-hero__cta">PLAY THE DEMO</span>
+                <span class="steam-hero__platform">(Windows)</span>
+              </span>
+            </span>
+          </a>
+          <a class="steam-hero__alt"
+            href="https://store.steampowered.com/app/4958710/Dogeminer_2_Back_2_The_Moon/?utm_source=dogeminer2&amp;utm_medium=web&amp;utm_campaign=steam_wishlist&amp;utm_content=landing_hero"
+            target="_blank" rel="noopener" data-dm-track="steam_wishlist" data-dm-placement="landing_hero"
+            title="Wishlist Dogeminer 2 on Steam (opens in a new tab)">or wishlist</a>
+        </div>
+      </div>
+
+      <p class="p-landing__text--normal p-landing__text--summer">Doge is doge in</p>
+
+      <div class="p-landing__images">
+
+        <div class="p-landing__images--text">
+          <img alt="Dogeminer 2 Logo Text" src="./assets/logo_text_2x_720-DfJ9imVy.png" width="720" height="166" fetchpriority="high" />
+          <h1>Dogeminer 2: Back 2 The Moon — Free Dogecoin Mining Clicker Game</h1>
+          <p>In this new rendition of the epic saga of
+            <a href="https://dogeminer.se" rel="noopener" title="The original dogeminer">Dogeminer</a>, you travel from
+            Earth to the Moon, Mars, Jupiter and even Titan in search for mountains of dogecoins.</p>
+          <p>Along the way you may find Dogebags of different qualities, Moon Crates, Mars Chests and Cloud Caches, in
+            which
+            there will be items of magical power, as well as rare dogediamonds.</p>
+          <p>With shiny pickaxes and legendary fortunes, you will increase your luck, loot find, wow and more.</p>
+          <p>The DIA (Doge Intelligence Agency) job is now available, where you must travel backwards in time,
+            with a
+            <strong>very</strong> important mission.</p>
+          <p>Dogeminer 2 is also coming to Steam.</p>
+          <p>Waste no time, start mining now! The sky is the limit, and it is no limit for Doge.</p>
+        </div>
+
+        <div class="p-landing__images--logo">
+          <img alt="Dogeminer 2 Doge" src="./assets/doge_2x_360-BrA_ZW6R.webp" width="266" height="262" />
+        </div>
+
+      </div>
+
+      <div class="p-landing__body">
+        <h2>Back 2 The Moon™</h2>
+        <p>With A Vengeance
+          <img alt="Dogeminer 2 Claws" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADoAAABOCAMAAABG1vXNAAAB5lBMVEUAAAAAAAAAAAAFAwMCAQECAgICAQEAAAAIBAQCAQECAQEAAAACAAAAAAACAAAFBAQBAAADAgIBAAAAAAABAABKAABGAABCAAAAAAABAAACAABAAAAAAAAEAAAAAABIAAA9AAA6AAAEAQFSAAAwAABNAAA0AAA0AAAgAgIzCgobBAQSBAQCAABPAAA4AAApAAAlAAAXAwMaBQUSAAAUBgYFAQEIAQEKAgINAgIfGBgEAQFOAAA3AAA1AQEgAAAyBQUqAwMaAAAdAAAwCgoaAAAxFhYiDAwtFxcVBQUmDg4tGhonHR1WAABAAAAsAABCAABJAQEoAABAAABDAwNKCAgvAwNACQkgAAAuDg4dAAA1Cws6Dw8SAAAsDg4iBwcXAQEeBgY5FBQVAAAmFRUQAgIgFRU/AAAnAAA1AQEvAQFKAQFQAgJEAQElAAA+AQEpAABNAgJUBgYwAgIjAAAcAABMDQ1EAgI3CQknAAAsAwMoAQEmAQE/FBQvDg4tDg4kFhYnFxcFAQEeFxdbAAAnAABVAABJAQE7AABGBARGAwM4AQEnAwMxAAA5AwMrCgpTDAw7AgIiAAAYAAAyCQlIFhZDCQkZAAA0Dg5GDQ0sCQkhAwMrFxcnFhZXAgJABQUTAAA0ExMdBgZ3LWbRAAAAonRSTlMABQMIEgsZDQ8XFQYuECseJBsoCRy/v78mHyK/IDQxv7+/LL+/v7+7jItcRCm/v6GUYlhVQUA9OjAhIb60r6STgntycGVXVlFKQzw0v76+vLi3tqqmnJaFgYF6d2tqamlhXU1JRz+7u7m4tbSysq+urKuqnZyampmOinl0cG5fWkU3KL+/vbu7sa6rqaWioZ6el5aPjYmIh4B2bV8tsKV1ZzdIDGoHAAAGNElEQVRYw52WVXfbQBCFV0tiZskc5jTQNClDkiYpMzMzMzMzc/9pV3b7WFWuXn2+c+/M3BkvqP9D4H+/CeF/SW0KcP+JbgZIhnUyVZ/Oi2FC6lW9hJkWfDLJC3ad6CaB4yDYcZKTBLm+eVymyEZgoOmKKBJYFzl3EhLE0VXPqY5RUndmdN4kEghHHu0UQlNgouYbkFGaXw1UAUkXzxLHVFml0TfBzjYgbu24igmYd0KnVGV2+w4P8zzKhF54w0sC2NU0QU3MxMIGCWM+U5s/XYESRgvcD1iXCGQD3olFnEn08maAMdlVPGlGNCG3rbNFKdOA8g8gs0f2LVkYhiqL0YyGL6LEZ8rT7HEB86C34faAZSIAFO8rpkImctoanhUWLW84pwSYEWtv79YpyUJ2xpOSSMCFrsMdSsgIfORDFElZRGf4z9lAuN7i3cU10UsTTmTy/+4RnD7rrKBTeZq7ZEyzWHvRojVQpKr8b3Jj/FbNORhdbNgadCZarWdlCWfoLt/rHdYTEqxdMqSFjKi4tyQxy1wueE0LjRwjd/knFIMViuKToVNdOelLeuZb3EOaRhEwZnddCxwCQL97jtZa9BPDtE5tX+q2FyIV6rOaTlgWmwe8f/daJCai+VEbpdi2Wtx1ViLa09QwoOWY2AJ3s5H4Bu2jMrFT0A6/uEgJeTgQz9yqWBSBaNaS0NIJBM4VyJO0xenx7mmaKKun3EOGovNwaNbMa0HEROUNIH3PF5VX9ymRAHq9mQsric1ZXWvEgCLIzcY2n1Ip7CltUjRLBNN8d4WiJXb3NSzUQoGDu9bwKuFSulvarBs5EcwvuU0fFUOFuR53ZocmIrigS8QY/Z0kjUe0IMR8j190V3QoTPSUO/NqxRDAnuJOmrqt08tPLUMCi3yv6D4sBCpY73WtZvGwwby3UijaKT1aubzDcggDvOKKwYJJOuKuq0NKToDKMdtJE+Ufl4/NCCRuoMUrHhnMJ6LubkOJsAyejKppJOktL223Qp5v9rwXg3lLRFrLobyWY1va/hDTtB4tbt73UWNA533P7WMkAf3LH+gG01wc78Q07UK0ltsLmsODVt9bPahRAvpKxXWGTsCMUoOhSymiexrfG5qucs5Br00psNjDA557OUnFWvecxi5xSnfbpEAXOHQ6XmUUDFbZAt+7d7NTAvP9TYplkpSRNo7pjLRflv02LZAQjLq94raCYb+MmzQrh/8uKu8vhck6cy2xv01hhZIe3/P6FLG/5G4KjJRKufmNbUaoQqA2+35BYxqnS57blg/Icb/YXnFS7G5pbKMByxvLvT+3EPFs9/ziWF6hQ2VvhWKl2CUr5zkGqxTozbG/mMWe9Mb+pzw7Fhtjd0chTJlp+wY6Un2gbCwt3cFEYGvZX1Uo6ORmy7pKvjMlSPioTc3kd6ExnluoUJRn4vPYhODxH3YQUAL/Xum4ICb/J+R0yR9SRgRwPI6P3VQoWH8e6zomKRtzHWAh8bSgO07+1+SwJV4+PW8I+W6JUjXtkvWh2qVzlpXGrE6WvP5yfDHPcjRna7WOlBxNcbXrOqf7UUUzeUiOrno9XdFJfrZqpr4LuRsAVUmrcekeJccmlGveGygGa/MNKf3xMABR7bq+655rWUnizrx3gpwkDx2UxVS7+BaHOFhdnaeKFjJ/G6/KjinI9v4bOP2VNO3Pg377az0YYYmbdoCIIvM5Z5SIappddZir2e0/L5kOsxstG5UScrBNFXGqKAe5xC4jhqXk/QfPzHaSP3D8DOJ/Pc1grdCjG2o3r9I4Rh2W9vkTAs72NNtygDrVEbZ2V0ZEBKRtKgtYFhLv322aSU8Gl03pyfLtBbxgwyzoq7mo+kLBd87TnIgYKROU7SV5yqwlbkvzRMiSKA5zMpdJs/J4RKwmTrizUM9hWR4HGUkwh+Ja4t59tnOUXXvCRDORe6YIri6ldVAyE/XhzKLXgcAnJJwzropqog4zkttNUiXB989C4jv7138L1eZQeAYwJlx2MpqEtbcb10rqI1mhdpUEOwiP+XrIGUiuXRd1A8cTuQ4ymgK/T8QZROpyi3b/IV/tJbwN60AJ/B2bka1I5euxm8y+JtohCsmO1cf+uTPJhP7v47i6yF/NFdJV6YJuAQAAAABJRU5ErkJggg==" width="58" height="78" />
+        </p>
+      </div>
+      <!-- Unblocked-host explainer. Shipped hidden on every host: workers/r2-static-site removes
+           `hidden` on the unblocked host (play.dogeminer3.com) and drops the element on every other
+           host, so it is in the served HTML (what search engines index) only where it applies. -->
+      <section data-host="unblocked" class="p-landing__unblocked">
+        <h2>Dogeminer 2 Unblocked</h2>
+        <p>This is the official Dogeminer 2, on a second address for when dogeminer2.com is blocked.</p>
+        <p>Saves don't carry over between the two addresses. To move yours, open
+          <strong>Download / upload save</strong> below: download your save on the site you played on, then
+          upload it here.</p>
+      </section>
+      <p class="p-landing__text--dark devices-header">Dogeminer is an adventure, a journey, a mission, a rivalry and so
+        much more.<br />The best thing? It's playable right here for free! Hit <strong>START</strong> now to begin
+        <strong>your</strong> adventure!</p>
+      <div id="startbox" class="p-landing__start">
+
+        <div id="blogbox" class="p-landing__start--box p-landing__start--leftsize devblogbox">
+          <div class="devblog">
+            <p class="devblog__header"><strong>What's New</strong></p>
+            <div id="postlist" class="devblog__list animated fadeIn">
+              <p class="devblog__loading">Loading latest updates&hellip; <a href="https://blog.dogeminer2.com"
+                  target="_blank" rel="noopener" class="blue-link" data-dm-track="blog"
+                  data-dm-placement="landing_hero">Read the dev blog</a></p>
+            </div>
+            <p class="devblog__footer">
+              <a href="https://blog.dogeminer2.com" target="_blank" rel="noopener" class="blue-link"
+                data-dm-track="blog" data-dm-placement="landing_hero">View all updates &rarr;</a>
+            </p>
+          </div>
+        </div>
+        <!-- start button!-->
+        <div class="p-landing__start--box border-separators">
+          <!-- #start-text wraps both labels (main.js fades it for the spinner). returning-player.js
+               swaps START for CONTINUE + caption after first paint when a valid local save exists;
+               the label keeps the image's line box and the caption is an overlay, so nothing shifts. -->
+          <a id="playBtn" class="p-landing__start--play" title="Play Dogeminer 2 free in your browser" href="/play/">
+            <span id="start-text"><img class="p-landing__start-img" alt="START — Play Dogeminer 2"
+                src="data:image/png;base64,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" width="213" height="63"><span class="p-landing__continue"
+                hidden>CONTINUE</span></span>
+            <div id="loading-indicator" class="animated fadeIn" style="display:none;">
+              <i class="chillaxicon fa-spin5 animate-spin"></i>
+            </div>
+            <span class="p-landing__continue-caption" hidden></span>
+          </a>
+        </div>
+        <!-- patreon part!-->
+        <div class="p-landing__start--box p-landing__start--rightsize">
+          <div class="for-animation-purposes">
+            <a href="https://patreon.com/dogeminer" target="_blank" rel="noopener" class="patreon-link"
+              data-dm-track="patreon" data-dm-placement="landing_hero"><img
+                alt="Become a Patron" src="./assets/ptreon-PIBWjosv.webp" width="434" height="102"></a>
+            <p class="patreon-cta">Support development — patrons get an exclusive in-game <strong>Patreon Badge</strong>.</p>
+          </div>
+        </div>
+      </div>
+      <!-- BEGIN INTERNAL-FOOTER (INSIDE LANDING BOX) -->
+      <section class="p-landing__footer">
+        <div class="p-landing__footer--box">
+          <!-- LOWER LEFT -->
+          <div id="shortdesc" class="p-landing__left">
+
+            <span class="left-paragraphs">
+              <a href="https://patreon.com/dogeminer" rel="noopener" title="Every cent is much wow so appreciate"
+                target="_blank" data-dm-track="patreon" data-dm-placement="landing_footer">You can help development!</a>
+            </span>
+          </div>
+
+          <!-- CENTER -->
+          <div class="p-landing__centered border-separators">
+            <!-- GOOGLE SIGN IN -->
+            <div id="cloudsavebox" class="google-signin-box">
+              <!-- click handler wired via addEventListener in the body-end sign-in block;
+                   an inline onclick would throw ReferenceError if clicked before that block parses -->
+              <a class="p-landing__start--signout" id="signOutButton" href="#">To use cloud saves,
+                sign in with Google:</a>
+              <div id="googlebtn" class="g-signin2" data-onsuccess="onSignIn" data-onfailure="onFailure"
+                data-width="180" data-height="45" data-theme="light"></div>
+            </div>
+            <button id="open-saves" type="button">Download / upload save</button>
+          </div>
+
+          <!-- LOWER RIGHT -->
+          <div class="p-landing__right">
+            <!-- <div class="discord-centerer"> -->
+            <div class="discordcta">
+              <img alt="Dogeminer Discord Server" src="data:image/webp;base64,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" height="82" width="300">
+              <p>Join us on discord and chat<br /> with the rest of the community!</p>
+              <a href="https://discord.gg/dogeminer" rel="noopener" target="_blank" id="discordbtn" title="Dogeminer Discord Invite" data-dm-track="discord" data-dm-placement="landing_footer">GET
+                INVITE</a>
+            </div>
+            <!-- </div> -->
+          </div>
+
+        </div><!-- end footer box-->
+        <!-- Valve legal line: required on any page that shows the Steam logo (steam hero above). -->
+        <p class="steam-legal">© Valve Corporation. Steam and the Steam logo are trademarks and/or registered
+          trademarks of Valve Corporation in the U.S. and/or other countries.</p>
+      </section><!-- END INTERNAL-FOOTER SECTION -->
+
+      <!-- Cookie notice. The full policy lives on /privacy/ (the old in-page cookie view duplicated it).
+           "Privacy settings" reopens the Funding Choices consent dialog; main.js reveals it only once
+           FC is loaded and says GDPR applies to this visitor. -->
+      <p id="show-cookie-info">This game uses cookies.
+        <a href="/privacy/" title="Dogeminer 2 privacy policy">Privacy policy</a><span id="privacy-settings-item" hidden>
+          &middot; <button type="button" id="privacy-settings" class="link-button">Privacy settings</button></span></p>
+    </div>
+    <!-- Download / upload saves: an in-page toggle (no history entries), deep link /#saves. -->
+    <div id="savegames" class="p-landing__container animated fadeInUp" style="display:none;">
+      <h5 id="saveheader" tabindex="-1">You may download a copy of your current save game, or upload a previously downloaded save</h5>
+      <p id="save-status" class="save-status" role="status" aria-live="polite"></p>
+      <button id="savebutton" type="button">DOWNLOAD SAVE</button>
+
+      <label class="small-warning save-upload-label" for="loadbutton">Upload save:</label>
+      <input type="file" id="loadbutton" accept=".doge,.lz" />
+      <p class="small-warning">Uploading checks the file first: if it isn't a Dogeminer 2 save, nothing changes. A valid
+        save replaces the one in this browser.</p>
+      <p class="small-warning"><em>Close any other tabs running the game before uploading</em> — an open game keeps
+        saving and can overwrite the upload.</p>
+      <p>Having trouble? Let us know on Discord, or mail your device, OS and browser to <em>admin at dogeminer2 dot
+          com</em>.</p>
+      <button type="button" id="hide-savegames" class="button">Close <i class="chillaxicon fa-iconmonstr-rocket-15" aria-hidden="true"></i></button>
+    </div>
+  </div>
+
+  <!-- min-height reserves space before the ad renders (unit serves as 1035x280) or it shifts everything below — field CLS was 0.83 -->
+  <div id="landing-ad-slot" style="max-width:1035px;min-height:280px;margin:15px auto 0;text-align:center;"></div>
+  <script>
+    if (window.dogeIsUnblocked) {
+      // Ad-free host: drop the slot and its reserved 280px, or it is an empty gap.
+      var eeSlot = document.getElementById('landing-ad-slot');
+      if (eeSlot) eeSlot.style.display = 'none';
+    } else if (!window.__DOGEMINER_IS_STEAM) {
+      var ee = document.getElementById('landing-ad-slot');
+      if (ee) {
+        var eeHost = window.location.hostname.toLowerCase();
+        // Live ads on production only, same rule as the /play/ loader (ads-loader.js): test,
+        // local, Cloudflare previews and rehosted mirrors all get test units.
+        var eeTestMode = eeHost !== 'dogeminer2.com';
+        // data-adtest is the attribute AdSense reads as google_adtest (ad-test-attribute.test.js).
+        ee.innerHTML = '<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3248552182676022" data-ad-slot="3849304195" data-ad-format="auto" data-full-width-responsive="true"' + (eeTestMode ? ' data-adtest="on"' : '') + '></ins>';
+        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) {}
+      }
+    }
+  </script>
+
+  <!-- Rich Snippet stuff. Keep in sync with the JSON-LD in play/index.html.
+       No aggregateRating: Google's review-snippet rules forbid ratings aggregated from
+       other sites (the old one was GamePix's). No audience/suggestedMinAge: the site is
+       positioned as general audience. -->
+  
+  <!-- Cloud saves + Google Sign-In. Moved from head (LCP: was executing before first paint).
+       Order matters: enableCloudSaves flag, then the onSignIn/onFailure/signOut helpers, then
+       the block that injects platform.js (production and mirrors only). An injected script
+       runs async, possibly before DOMContentLoaded and before main.js, so everything it
+       touches must exist when it is inserted: the callbacks the g-signin2 button names
+       (defined in the blocks above) and #googlebtn itself (earlier in the body). -->
+  <script>
+    (function () {
+      window.enableCloudSaves = true;
+
+      var hostname = window.location.hostname.toLowerCase();
+      if (hostname.toLowerCase().indexOf('test.dogeminer2.com') > -1) {
+        window.enableCloudSaves = false;
+        console.log('[CloudSaves] Test domain (index.html) - cloud saves DISABLED');
+      } else if (window.dogeIsPreview) {
+        // Drive appdata is keyed by Google ACCOUNT, not origin — a preview build
+        // signing in would read and overwrite the player's real cloud save.
+        // With the flag off, the sign-in library is never loaded (see below).
+        window.enableCloudSaves = false;
+        console.log('[CloudSaves] Cloudflare branch preview (index.html) - cloud saves DISABLED');
+      } else if (window.dogeIsUnblocked) {
+        // Same reason, and the OAuth client is not registered for that origin.
+        window.enableCloudSaves = false;
+        console.log('[CloudSaves] Unblocked host (index.html) - cloud saves DISABLED');
+      } else if (hostname.indexOf('localhost') > -1 || hostname.indexOf('127.0.0.1') > -1 || hostname.indexOf('192.168.1.66') > -1) {
+        // Local dev origins are not registered for the OAuth client, so
+        // gapi.auth2 can never initialize here — sign-in is impossible.
+        window.enableCloudSaves = false;
+        console.log('[CloudSaves] Local dev host (index.html) - cloud saves DISABLED');
+      }
+    })();
+  </script>
+  <script>
+    function onSignIn(googleUser) {
+      if (window.dogehosted) console.log('[Landing] onSignIn called, enableCloudSaves:', window.enableCloudSaves);
+
+      // Defensive fallback: platform.js only loads where the flag above starts
+      // out true, so this runs only if something later turns the flag off on
+      // such a host (e.g. main.js's host checks drifting from the inline ones).
+      if (!window.enableCloudSaves) {
+        console.log(
+          "This is the test server, signing you out for safety. You might need to sign in again on the normal version."
+        );
+        signOut();
+        window.hasSignedIn = false;
+      } else {
+
+        var profile = googleUser.getBasicProfile();
+        if (window.dogehosted) console.log('[Landing] Signed in as:', profile.getEmail());
+        // console.log('ID: ' + profile.getId()); // Use an ID token instead.
+        // console.log('Name: ' + profile.getName());
+        showSignout(profile);
+        window.hasSignedIn = true;
+
+      }
+
+    }
+
+    function onFailure(error) {
+      if (window.dogehosted) console.log('[Landing] onFailure:', error);
+      hideSignout();
+      window.hasSignedIn = false;
+      console.log("Dogeminer 2: User is not signed in.");
+
+    }
+
+    function signOut() {
+      if (window.hasSignedIn) {
+        var auth2 = gapi.auth2.getAuthInstance();
+        auth2.signOut().then(function () {
+          console.log("Dogeminer 2: User signed out.");
+          hideSignout();
+
+        });
+
+      }
+    }
+    window.dogeSignOut = signOut;
+
+    function showSignout(profile) {
+      document.getElementById("signOutButton").innerHTML = "You are signed in as <strong>" + profile.getName() +
+        "</strong>. Sign out?";
+    }
+
+    function hideSignout() {
+      document.getElementById("signOutButton").innerHTML = "To use cloud saves, sign in with Google:";
+    }
+
+    document.getElementById("signOutButton").addEventListener("click", function (e) {
+      e.preventDefault();
+      signOut();
+    });
+  </script>
+  <script>
+    // Only load the Google sign-in library where cloud saves are enabled:
+    // platform.js auto-inits gapi.auth2 for the g-signin2 widget with no
+    // error handler, and on any origin not registered for the OAuth client
+    // (test, previews, localhost) that rejection surfaces as an uncaught
+    // plain object ({error: "idpiframe_initialization_failed"}) — issue #493.
+    // Injected scripts ignore `defer` and always run async; the comment above
+    // the flag block says why that is safe here.
+    if (window.enableCloudSaves) {
+      var gapiScript = document.createElement('script');
+      gapiScript.src = 'https://apis.google.com/js/client:platform.js';
+      gapiScript.async = true;
+      document.body.appendChild(gapiScript);
+    }
+  </script>
+ <!-- Cloudflare Web Analytics - only load on production (not branch previews) -->
+<script>
+// A Web Analytics token only works on the site (apex) it was created for, so the unblocked
+// host needs its own. Empty = no beacon there. Same value in src/play/index.html and
+// src/privacy-unblocked/index.html (host-env.test.js checks they agree).
+var CF_BEACON_TOKEN_UNBLOCKED = '581328eba5e1474dacf1c161022131df';
+var cfToken = window.dogeIsUnblocked ? CF_BEACON_TOKEN_UNBLOCKED : '02ddc3dbfaff4a8498a9a726619561ce';
+if (cfToken && !['localhost', '127.0.0.1'].includes(window.location.hostname) && !window.dogeIsPreview) {
+  var cfScript = document.createElement('script');
+  cfScript.defer = true;
+  cfScript.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  cfScript.setAttribute('data-cf-beacon', JSON.stringify({ token: cfToken }));
+  document.body.appendChild(cfScript);
+}
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+<!-- ===== Dogeminer 2 self-host account section (added) — below the game, scroll down ===== -->
+<section id="dm2-account" style="max-width:760px;margin:48px auto;padding:20px;border:2px solid #8a6d3b;border-radius:12px;background:#fff9ce;color:#333;font-family:sans-serif">
+  <h2 style="margin-top:0">Dogeminer 2 — Account &amp; Cloud Save (optional)</h2>
+  <p>Signing in is <strong>not</strong> required. The game plays and saves in this browser either way.
+     Sign in only if you want a cloud copy of your save. If you sign in after making progress and your
+     local save differs from the cloud save, you will be asked which one to keep — nothing is overwritten automatically.</p>
+  <p id="dm2-status">Checking sign-in status…</p>
+  <div id="dm2-signedout">
+    <input id="dm2-user" type="text" placeholder="Username" autocomplete="username" style="padding:8px;margin:2px">
+    <input id="dm2-pass" type="password" placeholder="Password (6+ chars)" autocomplete="current-password" style="padding:8px;margin:2px">
+    <button id="dm2-login-btn" style="padding:8px 14px;margin:2px">Sign in</button>
+    <button id="dm2-signup-btn" style="padding:8px 14px;margin:2px">Create account</button>
+  </div>
+  <div id="dm2-signedin" style="display:none">
+    <p>Signed in as <strong id="dm2-username"></strong>
+      <button id="dm2-sync-btn" style="padding:6px 12px;margin:2px">Check save sync</button>
+      <button id="dm2-logout-btn" style="padding:6px 12px;margin:2px">Sign out</button></p>
+  </div>
+  <div id="dm2-conflict" style="display:none;border:2px solid #b00;padding:12px;border-radius:8px;background:#fff">
+    <p><strong>Save conflict:</strong> this browser's save and your cloud save are different. Which do you want to keep?</p>
+    <button id="dm2-keep-local" style="padding:8px 14px;margin:2px">Keep my current (local) save — overwrite cloud</button>
+    <button id="dm2-keep-cloud" style="padding:8px 14px;margin:2px">Keep the cloud save — overwrite local &amp; reload</button>
+  </div>
+  <div id="dm2-loadcloud" style="display:none">
+    <button id="dm2-loadcloud-btn" style="padding:8px 14px">Load my cloud save into this browser</button>
+  </div>
+  <div id="dm2-uploadlocal" style="display:none">
+    <button id="dm2-uploadlocal-btn" style="padding:8px 14px">Upload my local save to the cloud</button>
+  </div>
+  <!-- hidden helpers reused by the two offer buttons -->
+  <button id="dm2-keep-local-dummy" style="display:none"></button>
+</section>
+<script src="/dm2-sync.js"></script>
+<!-- ===== end self-host account section ===== -->
+</body>
+
+
+</html>

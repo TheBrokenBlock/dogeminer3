@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dogeminer 2 — Save Editor (private tool)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: sans-serif; background: #2b2b2b; color: #eee; margin: 0; padding: 24px; }
+  main { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 22px; } h2 { font-size: 16px; margin-top: 28px; }
+  .warn { background: #5a1f1f; border: 2px solid #c0392b; border-radius: 10px; padding: 12px 16px; }
+  .card { background: #3a3a3a; border: 1px solid #555; border-radius: 10px; padding: 14px 16px; margin-top: 14px; }
+  textarea { width: 100%; box-sizing: border-box; background: #1e1e1e; color: #d6ffd6; border: 1px solid #666; border-radius: 6px; font-family: monospace; font-size: 12.5px; padding: 10px; }
+  #editor { height: 380px; }
+  #paste { height: 90px; color: #ffe9a8; }
+  button { padding: 8px 14px; margin: 4px 4px 4px 0; border-radius: 6px; border: 1px solid #8a6d3b; background: #fff9ce; color: #333; cursor: pointer; font-weight: 600; }
+  button:disabled { opacity: .45; cursor: default; }
+  input[type="text"], select { padding: 7px; border-radius: 6px; border: 1px solid #666; background: #1e1e1e; color: #eee; }
+  .status { min-height: 1.3em; margin: 8px 0; }
+  .ok { color: #8be89b; } .err { color: #ff9c9c; } .dim { color: #bbb; font-size: 90%; }
+  code { background: #222; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🐕 Dogeminer 2 — Save Editor</h1>
+  <p class="dim">A private, fully offline tool. Everything happens in this page — nothing is uploaded anywhere. It understands the game's own save format (LZString-compressed JSON, the exact variant the game itself writes) and the export files made by the <em>Export save</em> button on the play page.</p>
+
+  <div class="warn">
+    <strong>⚠ Warning:</strong> invalid edits <em>can corrupt your save</em> and the game may refuse to load it (or worse, load it weirdly). <strong>Always keep a backup</strong> — export an untouched copy of your save first and keep it somewhere safe before importing an edited one. If an edited save breaks the game, re-import your backup.
+  </div>
+
+  <h2>1. Open a save</h2>
+  <div class="card">
+    <p>From an <strong>export file</strong> (made by the play page's Export button):
+      <input type="file" id="file" accept=".json,application/json"></p>
+    <p id="keyrow" style="display:none">Save key to edit:
+      <select id="keysel"></select>
+      <span class="dim" id="keyinfo"></span></p>
+    <p>…or paste a <strong>raw save string</strong> (e.g. the value of <code>dogeminer2020</code> from the game's local storage, or a <code>.DOGE</code> download's contents):</p>
+    <textarea id="paste" placeholder="Paste the compressed save string here…"></textarea>
+    <p>Key name for a pasted string: <input type="text" id="keyname" value="dogeminer2020" size="24">
+      <button id="loadpaste">Decompress pasted string</button></p>
+    <p class="status" id="loadstatus"></p>
+  </div>
+
+  <h2>2. Edit the save JSON</h2>
+  <div class="card">
+    <textarea id="editor" placeholder="Decompressed save JSON will appear here…" spellcheck="false"></textarea>
+    <p class="status" id="editstatus"></p>
+    <button id="pretty">Pretty-print</button>
+    <span class="dim" id="saveinfo"></span>
+  </div>
+
+  <h2>3. Get your edited save</h2>
+  <div class="card">
+    <button id="download" disabled>Download new export file</button>
+    <button id="copystr" disabled>Copy compressed string</button>
+    <p class="dim">The downloaded file is in the same format as the play page's Export, so you can import it there with <em>Import save from a file</em>. If you opened an export file, its other save keys are carried over untouched — only the key you edited changes. The compressed string is re-encoded with <code>LZString.compressToBase64</code>, the exact format the game itself writes.</p>
+    <p class="status" id="outstatus"></p>
+  </div>
+</main>
+
+<script>/* LZString 1.5.0 (pieroxy/lz-string, MIT) — vendored inline so this file works offline.
+   Verified byte-identical to the implementation inside the game's own bundles. */
+var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",e={};function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}var i={compressToBase64:function(r){if(null==r)return"";var n=i._compress(r,6,function(r){return o.charAt(r)});switch(n.length%4){default:case 0:return n;case 1:return n+"===";case 2:return n+"==";case 3:return n+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(n){return t(o,r.charAt(n))})},compressToUTF16:function(o){return null==o?"":i._compress(o,15,function(o){return r(o+32)})+" "},decompressFromUTF16:function(r){return null==r?"":""==r?null:i._decompress(r.length,16384,function(o){return r.charCodeAt(o)-32})},compressToUint8Array:function(r){for(var o=i.compress(r),n=new Uint8Array(2*o.length),e=0,t=o.length;e<t;e++){var s=o.charCodeAt(e);n[2*e]=s>>>8,n[2*e+1]=s%256}return n},decompressFromUint8Array:function(o){if(null==o)return i.decompress(o);for(var n=new Array(o.length/2),e=0,t=n.length;e<t;e++)n[e]=256*o[2*e]+o[2*e+1];var s=[];return n.forEach(function(o){s.push(r(o))}),i.decompress(s.join(""))},compressToEncodedURIComponent:function(r){return null==r?"":i._compress(r,6,function(r){return n.charAt(r)})},decompressFromEncodedURIComponent:function(r){return null==r?"":""==r?null:(r=r.replace(/ /g,"+"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))},compress:function(o){return i._compress(o,16,function(o){return r(o)})},_compress:function(r,o,n){if(null==r)return"";var e,t,i,s={},u={},a="",p="",c="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i),Object.prototype.hasOwnProperty.call(s,a)||(s[a]=f++,u[a]=!0),p=c+a,Object.prototype.hasOwnProperty.call(s,p))c=p;else{if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++),s[p]=f++,c=String(a)}if(""!==c){if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==o-1){d.push(n(m));break}v++}return d.join("")},decompress:function(r){return null==r?"":""==r?null:i._decompress(r.length,32768,function(o){return r.charCodeAt(o)})},_decompress:function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow(2,2),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 2:return""}for(l[3]=c,i=c,v.push(c);;){if(g.index>o)return"";for(s=0,a=Math.pow(2,d),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(c=s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[c])m=l[c];else{if(c!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),i=m,0==--f&&(f=Math.pow(2,d),d++)}}};return i}();"function"==typeof define&&define.amd?define(function(){return LZString}):"undefined"!=typeof module&&null!=module?module.exports=LZString:"undefined"!=typeof angular&&null!=angular&&angular.module("LZString",[]).factory("LZString",function(){return LZString});
+</script>
+<script>
+(function () {
+  var SAVE_KEYS = ['dogeminer2020', 'dogeminer2017', 'dogeminer_demo2020', 'dogeminer_demo_full2020', 'dm2SteamSaveSlot'];
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { exportObj: null, key: 'dogeminer2020', variant: null };
+
+  function setStatus(id, msg, cls) { var el = $(id); el.textContent = msg; el.className = 'status ' + (cls || ''); }
+
+  function decompressAny(str) {
+    // Mirrors the game's own save parser: try Base64 first, then UTF16.
+    try { var a = LZString.decompressFromBase64(str); if (a) return { json: a, variant: 'base64' }; } catch (e) {}
+    try { var b = LZString.decompressFromUTF16(str); if (b) return { json: b, variant: 'utf16' }; } catch (e) {}
+    return null;
+  }
+
+  function loadCompressed(str, key, sourceLabel) {
+    var out = decompressAny(str);
+    if (!out) { setStatus('loadstatus', 'Could not decompress that save string — is it complete and copied exactly?', 'err'); return; }
+    var obj;
+    try { obj = JSON.parse(out.json); } catch (e) { setStatus('loadstatus', 'Decompressed, but the result is not valid JSON: ' + e.message, 'err'); return; }
+    state.key = key; state.variant = out.variant;
+    $('editor').value = JSON.stringify(obj, null, 2);
+    setStatus('loadstatus', 'Loaded ' + sourceLabel + ' (key "' + key + '", ' + out.variant + ' variant, ' + out.json.length + ' chars decompressed).', 'ok');
+    describeSave(obj);
+    validate();
+  }
+
+  function describeSave(obj) {
+    var bits = [];
+    if (obj && typeof obj === 'object') {
+      bits.push(Object.keys(obj).length + ' top-level fields');
+      if ('dogecoins' in obj) bits.push('dogecoins: ' + obj.dogecoins);
+      if ('savedate' in obj) bits.push('savedate: ' + new Date(obj.savedate).toLocaleString());
+    }
+    $('saveinfo').textContent = bits.join(' · ');
+  }
+
+  function validate() {
+    var txt = $('editor').value;
+    if (!txt.trim()) { setStatus('editstatus', '', ''); $('download').disabled = true; $('copystr').disabled = true; return null; }
+    try {
+      var obj = JSON.parse(txt);
+      setStatus('editstatus', '✓ Valid JSON (' + txt.length + ' chars).', 'ok');
+      $('download').disabled = false; $('copystr').disabled = false;
+      describeSave(obj);
+      return obj;
+    } catch (e) {
+      setStatus('editstatus', '✗ JSON error: ' + e.message, 'err');
+      $('download').disabled = true; $('copystr').disabled = true;
+      return null;
+    }
+  }
+
+  function recompress() {
+    var obj = validate();
+    if (!obj) { setStatus('outstatus', 'Fix the JSON error above first.', 'err'); return null; }
+    return LZString.compressToBase64(JSON.stringify(obj));
+  }
+
+  $('file').addEventListener('change', function () {
+    var f = $('file').files && $('file').files[0];
+    if (!f) return;
+    f.text().then(function (text) {
+      var obj;
+      try { obj = JSON.parse(text); } catch (e) { setStatus('loadstatus', 'That file is not valid JSON.', 'err'); return; }
+      if (!obj || typeof obj.keys !== 'object' || !obj.keys) { setStatus('loadstatus', 'That file is not a Dogeminer 2 save export (no "keys" object).', 'err'); return; }
+      state.exportObj = obj;
+      var present = SAVE_KEYS.filter(function (k) { return typeof obj.keys[k] === 'string'; });
+      if (!present.length) { setStatus('loadstatus', 'The export contains none of the known save keys.', 'err'); return; }
+      var sel = $('keysel');
+      sel.innerHTML = '';
+      present.forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = k; sel.appendChild(o); });
+      $('keyrow').style.display = '';
+      var first = present.indexOf('dogeminer2020') !== -1 ? 'dogeminer2020' : present[0];
+      sel.value = first;
+      $('keyinfo').textContent = 'Export from ' + (obj.exportedAt || 'unknown time') + ' · ' + present.length + ' key(s)';
+      loadCompressed(obj.keys[first], first, 'export file');
+    });
+  });
+  $('keysel').addEventListener('change', function () {
+    if (state.exportObj) loadCompressed(state.exportObj.keys[$('keysel').value], $('keysel').value, 'export file');
+  });
+  $('loadpaste').addEventListener('click', function () {
+    var str = $('paste').value.trim();
+    if (!str) { setStatus('loadstatus', 'Paste a save string first.', 'err'); return; }
+    state.exportObj = null; $('keyrow').style.display = 'none';
+    loadCompressed(str, $('keyname').value.trim() || 'dogeminer2020', 'pasted string');
+  });
+
+  $('editor').addEventListener('input', validate);
+  $('pretty').addEventListener('click', function () {
+    var obj = validate();
+    if (obj) { $('editor').value = JSON.stringify(obj, null, 2); validate(); }
+  });
+
+  $('download').addEventListener('click', function () {
+    var str = recompress();
+    if (str === null) return;
+    var keys = {};
+    if (state.exportObj && state.exportObj.keys) {
+      Object.keys(state.exportObj.keys).forEach(function (k) { keys[k] = state.exportObj.keys[k]; });
+    }
+    keys[state.key] = str;
+    var payload = { app: 'dogeminer2-selfhost', kind: 'dm2-save-export', version: 1, exportedAt: new Date().toISOString(), editedWith: 'save-editor', keys: keys };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'dogeminer2-save-edited.json';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    setStatus('outstatus', 'Downloaded. Import it on the play page with "Import save from a file" — and remember to keep your backup!', 'ok');
+  });
+  $('copystr').addEventListener('click', function () {
+    var str = recompress();
+    if (str === null) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(str).then(function () { setStatus('outstatus', 'Compressed save string copied to clipboard (key "' + state.key + '").', 'ok'); },
+        function () { setStatus('outstatus', 'Clipboard failed — the string is: ' + str, ''); });
+    } else setStatus('outstatus', 'Clipboard unavailable here — the string is: ' + str, '');
+  });
+})();
+</script>
+</body>
+</html>

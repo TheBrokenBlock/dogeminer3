@@ -1,0 +1,12 @@
+{
+  "name": "dogeminer2-selfhost",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted mirror of Dogeminer 2 (from play.dogeminer3.com) with optional local account + cloud saves. No dependencies for local run.",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": { "node": ">=18" }
+}

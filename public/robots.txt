@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://play.dogeminer3.com/sitemap.xml

@@ -1,0 +1,2596 @@
+{
+ "passes": 4,
+ "entries": {
+  "/robots.txt": {
+   "url": "https://play.dogeminer3.com/robots.txt",
+   "status": 200,
+   "bytes": 72,
+   "ctype": "text/plain; charset=utf-8"
+  },
+  "/sitemap.xml": {
+   "url": "https://play.dogeminer3.com/sitemap.xml",
+   "status": 200,
+   "bytes": 318,
+   "ctype": "application/xml"
+  },
+  "/manifest.json": {
+   "url": "https://play.dogeminer3.com/manifest.json",
+   "status": 200,
+   "bytes": 1027,
+   "ctype": "application/json"
+  },
+  "/icon-72x72.png": {
+   "url": "https://play.dogeminer3.com/icon-72x72.png",
+   "status": 200,
+   "bytes": 4909,
+   "ctype": "image/png"
+  },
+  "/": {
+   "url": "https://play.dogeminer3.com/",
+   "status": 200,
+   "bytes": 45026,
+   "ctype": "text/html; charset=utf-8"
+  },
+  "/privacy/": {
+   "url": "https://play.dogeminer3.com/privacy/",
+   "status": 200,
+   "bytes": 5217,
+   "ctype": "text/html; charset=utf-8"
+  },
+  "/icon-96x96.png": {
+   "url": "https://play.dogeminer3.com/icon-96x96.png",
+   "status": 200,
+   "bytes": 7532,
+   "ctype": "image/png"
+  },
+  "/favicon.ico": {
+   "url": "https://play.dogeminer3.com/favicon.ico",
+   "status": 200,
+   "bytes": 15086,
+   "ctype": "image/vnd.microsoft.icon"
+  },
+  "/play/": {
+   "url": "https://play.dogeminer3.com/play/",
+   "status": 200,
+   "bytes": 63983,
+   "ctype": "text/html; charset=utf-8"
+  },
+  "/og-image.jpg": {
+   "url": "https://play.dogeminer3.com/og-image.jpg",
+   "status": 200,
+   "bytes": 129825,
+   "ctype": "image/jpeg"
+  },
+  "/icon-144x144.png": {
+   "url": "https://play.dogeminer3.com/icon-144x144.png",
+   "status": 200,
+   "bytes": 13549,
+   "ctype": "image/png"
+  },
+  "/icon-128x128.png": {
+   "url": "https://play.dogeminer3.com/icon-128x128.png",
+   "status": 200,
+   "bytes": 11456,
+   "ctype": "image/png"
+  },
+  "/icon-152x152.png": {
+   "url": "https://play.dogeminer3.com/icon-152x152.png",
+   "status": 200,
+   "bytes": 14531,
+   "ctype": "image/png"
+  },
+  "/icon-192x192.png": {
+   "url": "https://play.dogeminer3.com/icon-192x192.png",
+   "status": 200,
+   "bytes": 21064,
+   "ctype": "image/png"
+  },
+  "/icon-512x512.png": {
+   "url": "https://play.dogeminer3.com/icon-512x512.png",
+   "status": 200,
+   "bytes": 74647,
+   "ctype": "image/png"
+  },
+  "/icon-384x384.png": {
+   "url": "https://play.dogeminer3.com/icon-384x384.png",
+   "status": 200,
+   "bytes": 60986,
+   "ctype": "image/png"
+  },
+  "/<%= htmlWebpackPlugin.options.scrpt %>": {
+   "url": "https://play.dogeminer3.com/<%= htmlWebpackPlugin.options.scrpt %>",
+   "status": "URL can't contain control characters. '/<%= htmlWebpackPlugin.options.scrpt %>' (found at least ' ')",
+   "bytes": 0
+  },
+  "/assets/steam_logo_white-SoN17HNg.svg": {
+   "url": "https://play.dogeminer3.com/assets/steam_logo_white-SoN17HNg.svg",
+   "status": 200,
+   "bytes": 6656,
+   "ctype": "image/svg+xml"
+  },
+  "/favicon-32x32.png": {
+   "url": "https://play.dogeminer3.com/favicon-32x32.png",
+   "status": 200,
+   "bytes": 2190,
+   "ctype": "image/png"
+  },
+  "/assets/download-save-BnHjKhUk.js": {
+   "url": "https://play.dogeminer3.com/assets/download-save-BnHjKhUk.js",
+   "status": 200,
+   "bytes": 1564,
+   "ctype": "text/javascript; charset=utf-8"
+  },
+  "/assets/logo_text_2x_720-DfJ9imVy.png": {
+   "url": "https://play.dogeminer3.com/assets/logo_text_2x_720-DfJ9imVy.png",
+   "status": 200,
+   "bytes": 17782,
+   "ctype": "image/png"
+  },
+  "/assets/ptreon-PIBWjosv.webp": {
+   "url": "https://play.dogeminer3.com/assets/ptreon-PIBWjosv.webp",
+   "status": 200,
+   "bytes": 4306,
+   "ctype": "image/webp"
+  },
+  "/assets/rolldown-runtime-B9HzOTsb.js": {
+   "url": "https://play.dogeminer3.com/assets/rolldown-runtime-B9HzOTsb.js",
+   "status": 200,
+   "bytes": 1107,
+   "ctype": "text/javascript; charset=utf-8"
+  },
+  "/favicon-16x16.png": {
+   "url": "https://play.dogeminer3.com/favicon-16x16.png",
+   "status": 200,
+   "bytes": 1281,
+   "ctype": "image/png"
+  },
+  "/assets/main-DA5qZkXd.js": {
+   "url": "https://play.dogeminer3.com/assets/main-DA5qZkXd.js",
+   "status": 200,
+   "bytes": 18788,
+   "ctype": "text/javascript; charset=utf-8"
+  },
+  "/assets/main-D8hwWuzm.css": {
+   "url": "https://play.dogeminer3.com/assets/main-D8hwWuzm.css",
+   "status": 200,
+   "bytes": 32661,
+   "ctype": "text/css; charset=utf-8"
+  },
+  "/assets/tweens-BOeUtsEG.js": {
+   "url": "https://play.dogeminer3.com/assets/tweens-BOeUtsEG.js",
+   "status": 200,
+   "bytes": 59743,
+   "ctype": "text/javascript; charset=utf-8"
+  },
+  "/assets/modulepreload-polyfill-B-OkbCus.js": {
+   "url": "https://play.dogeminer3.com/assets/modulepreload-polyfill-B-OkbCus.js",
+   "status": 200,
+   "bytes": 703,
+   "ctype": "text/javascript; charset=utf-8"
+  },
+  "/assets/dogesans-regular-webfont-BtLxL4tF.woff2": {
+   "url": "https://play.dogeminer3.com/assets/dogesans-regular-webfont-BtLxL4tF.woff2",
+   "status": 200,
+   "bytes": 52232,
+   "ctype": "font/woff2"
+  },
+  "/assets/steam-store-link-D4Yw8_iE.js": {
+   "url": "https://play.dogeminer3.com/assets/steam-store-link-D4Yw8_iE.js",
+   "status": 200,
+   "bytes": 3943,
+   "ctype": "text/javascript; charset=utf-8"
+  },
+  "/assets/static-page-QX2qMxe_.css": {
+   "url": "https://play.dogeminer3.com/assets/static-page-QX2qMxe_.css",
+   "status": 200,
+   "bytes": 1069,
+   "ctype": "text/css; charset=utf-8"
+  },
+  "/assets/pixi-D_yiLkjy.js": {
+   "url": "https://play.dogeminer3.com/assets/pixi-D_yiLkjy.js",
+   "status": 200,
+   "bytes": 658970,
+   "ctype": "text/javascript; charset=utf-8"
+  },
+  "/play/img/bg/bg1.jpg": {
+   "url": "https://play.dogeminer3.com/play/img/bg/bg1.jpg",
+   "status": 200,
+   "bytes": 84199,
+   "ctype": "image/jpeg"
+  },
+  "/assets/doge_2x_360-BrA_ZW6R.webp": {
+   "url": "https://play.dogeminer3.com/assets/doge_2x_360-BrA_ZW6R.webp",
+   "status": 200,
+   "bytes": 23340,
+   "ctype": "image/webp"
+  },
+  "/apple-touch-icon.png": {
+   "url": "https://play.dogeminer3.com/apple-touch-icon.png",
+   "status": 200,
+   "bytes": 18371,
+   "ctype": "image/png"
+  },
+  "/assets/play-CvYj7csP.css": {
+   "url": "https://play.dogeminer3.com/assets/play-CvYj7csP.css",
+   "status": 200,
+   "bytes": 58651,
+   "ctype": "text/css; charset=utf-8"
+  },
+  "/assets/vendor-BrgRNERP.js": {
+   "url": "https://play.dogeminer3.com/assets/vendor-BrgRNERP.js",
+   "status": 200,
+   "bytes": 186720,
+   "ctype": "text/javascript; charset=utf-8"
+  },
+  "/assets/play-HLhH8Fj5.js": {
+   "url": "https://play.dogeminer3.com/assets/play-HLhH8Fj5.js",
+   "status": 200,
+   "bytes": 1009639,
+   "ctype": "text/javascript; charset=utf-8"
+  },
+  "/assets/audiosprite_main.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_main.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/titan04.webp": {
+   "url": "https://play.dogeminer3.com/assets/titan04.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/audiosprite_levelxmas2.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_levelxmas2.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/halloween_002.webp": {
+   "url": "https://play.dogeminer3.com/assets/halloween_002.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/xmas.webp": {
+   "url": "https://play.dogeminer3.com/assets/xmas.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/halloween_001.webp": {
+   "url": "https://play.dogeminer3.com/assets/halloween_001.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/bgmoon01.webp": {
+   "url": "https://play.dogeminer3.com/assets/bgmoon01.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/+e.imageUrl+": {
+   "url": "https://play.dogeminer3.com/assets/+e.imageUrl+",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/audiosprite_levelxmas4.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_levelxmas4.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/story.webp": {
+   "url": "https://play.dogeminer3.com/assets/story.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/halloween_009.webp": {
+   "url": "https://play.dogeminer3.com/assets/halloween_009.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/audiosprite_levelxmas1.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_levelxmas1.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/BigDoge.mp3": {
+   "url": "https://play.dogeminer3.com/assets/BigDoge.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/halloween_003.webp": {
+   "url": "https://play.dogeminer3.com/assets/halloween_003.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/winter4.webp": {
+   "url": "https://play.dogeminer3.com/assets/winter4.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/audiosprite_missions-D5utaoEs.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_missions-D5utaoEs.mp3",
+   "status": 200,
+   "bytes": 817154,
+   "ctype": "audio/mpeg"
+  },
+  "/assets/easterbg2.webp": {
+   "url": "https://play.dogeminer3.com/assets/easterbg2.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/winter2.webp": {
+   "url": "https://play.dogeminer3.com/assets/winter2.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/winter3.webp": {
+   "url": "https://play.dogeminer3.com/assets/winter3.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/audiosprite_levelxmas3.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_levelxmas3.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/sound.mp3": {
+   "url": "https://play.dogeminer3.com/assets/sound.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/string": {
+   "url": "https://play.dogeminer3.com/assets/string",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/bgjup03.webp": {
+   "url": "https://play.dogeminer3.com/assets/bgjup03.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/audiosprite_drill.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_drill.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/bg-B8ifC1fA.jpg": {
+   "url": "https://play.dogeminer3.com/assets/bg-B8ifC1fA.jpg",
+   "status": 200,
+   "bytes": 41033,
+   "ctype": "image/jpeg"
+  },
+  "/assets/generalkenobi.webp": {
+   "url": "https://play.dogeminer3.com/assets/generalkenobi.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/halloween_006.webp": {
+   "url": "https://play.dogeminer3.com/assets/halloween_006.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/halloween_004.webp": {
+   "url": "https://play.dogeminer3.com/assets/halloween_004.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/halloween_008.webp": {
+   "url": "https://play.dogeminer3.com/assets/halloween_008.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/image.png": {
+   "url": "https://play.dogeminer3.com/assets/image.png",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/audiosprite_level1.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_level1.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/audiosprite_missions.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_missions.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/patreon_authed.webp": {
+   "url": "https://play.dogeminer3.com/assets/patreon_authed.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/${r}": {
+   "url": "https://play.dogeminer3.com/assets/${r}",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/${t}": {
+   "url": "https://play.dogeminer3.com/assets/${t}",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/easter.webp": {
+   "url": "https://play.dogeminer3.com/assets/easter.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/audiosprite_level3-Ck7NcHHR.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_level3-Ck7NcHHR.mp3",
+   "status": 200,
+   "bytes": 1584946,
+   "ctype": "audio/mpeg"
+  },
+  "/assets/audiosprite_level2.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_level2.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/halloween.webp": {
+   "url": "https://play.dogeminer3.com/assets/halloween.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/audiosprite_drill-BDFGZJ8I.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_drill-BDFGZJ8I.mp3",
+   "status": 200,
+   "bytes": 440130,
+   "ctype": "audio/mpeg"
+  },
+  "/assets/helpers.webp": {
+   "url": "https://play.dogeminer3.com/assets/helpers.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/": {
+   "url": "https://play.dogeminer3.com/assets/",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/titan02.webp": {
+   "url": "https://play.dogeminer3.com/assets/titan02.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/halloween_007.webp": {
+   "url": "https://play.dogeminer3.com/assets/halloween_007.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/audiosprite_level4-hypq0FIs.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_level4-hypq0FIs.mp3",
+   "status": 200,
+   "bytes": 2172701,
+   "ctype": "audio/mpeg"
+  },
+  "/assets/missions.webp": {
+   "url": "https://play.dogeminer3.com/assets/missions.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/${s}": {
+   "url": "https://play.dogeminer3.com/assets/${s}",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/audiosprite_level5-DNUB0s9o.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_level5-DNUB0s9o.mp3",
+   "status": 200,
+   "bytes": 1260818,
+   "ctype": "audio/mpeg"
+  },
+  "/assets/patreonicon.webp": {
+   "url": "https://play.dogeminer3.com/assets/patreonicon.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/dogewow.webp": {
+   "url": "https://play.dogeminer3.com/assets/dogewow.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/audiosprite_level5.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_level5.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/audiosprite_levelxmas3-CiTSrKJw.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_levelxmas3-CiTSrKJw.mp3",
+   "status": 200,
+   "bytes": 2400907,
+   "ctype": "audio/mpeg"
+  },
+  "/assets/bgjup01.webp": {
+   "url": "https://play.dogeminer3.com/assets/bgjup01.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/itemsss.webp": {
+   "url": "https://play.dogeminer3.com/assets/itemsss.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/+e+": {
+   "url": "https://play.dogeminer3.com/assets/+e+",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/audiosprite_levelxmas5.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_levelxmas5.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/easterbg.webp": {
+   "url": "https://play.dogeminer3.com/assets/easterbg.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/audiosprite_level4.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_level4.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/play/img/santahat.png": {
+   "url": "https://play.dogeminer3.com/assets/play/img/santahat.png",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/sound-CG9OuRPw.mp3": {
+   "url": "https://play.dogeminer3.com/assets/sound-CG9OuRPw.mp3",
+   "status": 200,
+   "bytes": 21214,
+   "ctype": "audio/mpeg"
+  },
+  "/assets/santahat.png": {
+   "url": "https://play.dogeminer3.com/assets/santahat.png",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/titan03.webp": {
+   "url": "https://play.dogeminer3.com/assets/titan03.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/halloween_005.webp": {
+   "url": "https://play.dogeminer3.com/assets/halloween_005.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/patreonicon_gray.webp": {
+   "url": "https://play.dogeminer3.com/assets/patreonicon_gray.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/audiosprite_levelxmas5-BhUqz1mu.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_levelxmas5-BhUqz1mu.mp3",
+   "status": 200,
+   "bytes": 1464887,
+   "ctype": "audio/mpeg"
+  },
+  "/assets/patreon_login.webp": {
+   "url": "https://play.dogeminer3.com/assets/patreon_login.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/titan05.webp": {
+   "url": "https://play.dogeminer3.com/assets/titan05.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/bgjup02.webp": {
+   "url": "https://play.dogeminer3.com/assets/bgjup02.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/audiosprite_levelxmas2-CFOhnrMw.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_levelxmas2-CFOhnrMw.mp3",
+   "status": 200,
+   "bytes": 2304671,
+   "ctype": "audio/mpeg"
+  },
+  "/assets/easterbg3.webp": {
+   "url": "https://play.dogeminer3.com/assets/easterbg3.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/${Ii(e": {
+   "url": "https://play.dogeminer3.com/assets/${Ii(e",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/audiosprite_level3.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_level3.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/audiosprite_levelxmas4-D49PyXft.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_levelxmas4-D49PyXft.mp3",
+   "status": 200,
+   "bytes": 2472691,
+   "ctype": "audio/mpeg"
+  },
+  "/assets/BigDoge-CeXugznS.mp3": {
+   "url": "https://play.dogeminer3.com/assets/BigDoge-CeXugznS.mp3",
+   "status": 200,
+   "bytes": 622881,
+   "ctype": "audio/mpeg"
+  },
+  "/assets/audiosprite_level1-B2j-EfqN.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_level1-B2j-EfqN.mp3",
+   "status": 200,
+   "bytes": 2340720,
+   "ctype": "audio/mpeg"
+  },
+  "/assets/audiosprite_level2-xg5Aef_q.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_level2-xg5Aef_q.mp3",
+   "status": 200,
+   "bytes": 1368965,
+   "ctype": "audio/mpeg"
+  },
+  "/assets/audiosprite_main-B2q4jysX.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_main-B2q4jysX.mp3",
+   "status": 200,
+   "bytes": 2113245,
+   "ctype": "audio/mpeg"
+  },
+  "/assets/audiosprite_levelxmas1-DR-F6W9t.mp3": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_levelxmas1-DR-F6W9t.mp3",
+   "status": 200,
+   "bytes": 2112828,
+   "ctype": "audio/mpeg"
+  },
+  "/BigDoge-CeXugznS.mp3": {
+   "url": "https://play.dogeminer3.com/BigDoge-CeXugznS.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/assets/doge_2x_360-BrA_ZW6R.webp": {
+   "url": "https://play.dogeminer3.com/assets/assets/doge_2x_360-BrA_ZW6R.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/assets/dogesans-regular-webfont-BtLxL4tF.woff2": {
+   "url": "https://play.dogeminer3.com/assets/assets/dogesans-regular-webfont-BtLxL4tF.woff2",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/assets/logo_text_2x_720-DfJ9imVy.png": {
+   "url": "https://play.dogeminer3.com/assets/assets/logo_text_2x_720-DfJ9imVy.png",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/assets/main-D8hwWuzm.css": {
+   "url": "https://play.dogeminer3.com/assets/assets/main-D8hwWuzm.css",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/assets/main-DA5qZkXd.js": {
+   "url": "https://play.dogeminer3.com/assets/assets/main-DA5qZkXd.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/assets/modulepreload-polyfill-B-OkbCus.js": {
+   "url": "https://play.dogeminer3.com/assets/assets/modulepreload-polyfill-B-OkbCus.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/assets/ptreon-PIBWjosv.webp": {
+   "url": "https://play.dogeminer3.com/assets/assets/ptreon-PIBWjosv.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/assets/rolldown-runtime-B9HzOTsb.js": {
+   "url": "https://play.dogeminer3.com/assets/assets/rolldown-runtime-B9HzOTsb.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/assets/steam-store-link-D4Yw8_iE.js": {
+   "url": "https://play.dogeminer3.com/assets/assets/steam-store-link-D4Yw8_iE.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/assets/steam_logo_white-SoN17HNg.svg": {
+   "url": "https://play.dogeminer3.com/assets/assets/steam_logo_white-SoN17HNg.svg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/audiosprite_drill-DDRG-BjS.webm": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_drill-DDRG-BjS.webm",
+   "status": 200,
+   "bytes": 251400,
+   "ctype": "audio/webm"
+  },
+  "/assets/audiosprite_level1-BgsEdl8B.webm": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_level1-BgsEdl8B.webm",
+   "status": 200,
+   "bytes": 1980683,
+   "ctype": "video/webm"
+  },
+  "/assets/audiosprite_level2-C9VI0YUq.webm": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_level2-C9VI0YUq.webm",
+   "status": 200,
+   "bytes": 1063076,
+   "ctype": "video/webm"
+  },
+  "/assets/audiosprite_level3-CvN1Umt5.webm": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_level3-CvN1Umt5.webm",
+   "status": 200,
+   "bytes": 1378253,
+   "ctype": "video/webm"
+  },
+  "/assets/audiosprite_level4-Kzmmvn_S.webm": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_level4-Kzmmvn_S.webm",
+   "status": 200,
+   "bytes": 1681436,
+   "ctype": "video/webm"
+  },
+  "/assets/audiosprite_level5-ChCmLc58.webm": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_level5-ChCmLc58.webm",
+   "status": 200,
+   "bytes": 1593973,
+   "ctype": "video/webm"
+  },
+  "/assets/audiosprite_levelxmas1-DfEAM0pC.webm": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_levelxmas1-DfEAM0pC.webm",
+   "status": 200,
+   "bytes": 2056745,
+   "ctype": "video/webm"
+  },
+  "/assets/audiosprite_levelxmas2-D664u9oj.webm": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_levelxmas2-D664u9oj.webm",
+   "status": 200,
+   "bytes": 1790465,
+   "ctype": "video/webm"
+  },
+  "/assets/audiosprite_levelxmas3-CqlVpwGq.webm": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_levelxmas3-CqlVpwGq.webm",
+   "status": 200,
+   "bytes": 2167570,
+   "ctype": "video/webm"
+  },
+  "/assets/audiosprite_levelxmas4-Bss6FAoY.webm": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_levelxmas4-Bss6FAoY.webm",
+   "status": 200,
+   "bytes": 2095689,
+   "ctype": "video/webm"
+  },
+  "/assets/audiosprite_levelxmas5-CKySRm3i.webm": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_levelxmas5-CKySRm3i.webm",
+   "status": 200,
+   "bytes": 1348050,
+   "ctype": "video/webm"
+  },
+  "/assets/audiosprite_main-Df_hhM1b.webm": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_main-Df_hhM1b.webm",
+   "status": 200,
+   "bytes": 700740,
+   "ctype": "video/webm"
+  },
+  "/assets/audiosprite_missions-BD_5-l-C.webm": {
+   "url": "https://play.dogeminer3.com/assets/audiosprite_missions-BD_5-l-C.webm",
+   "status": 200,
+   "bytes": 395412,
+   "ctype": "video/webm"
+  },
+  "/assets/dev-actions-BCqB2VSE.js": {
+   "url": "https://play.dogeminer3.com/assets/dev-actions-BCqB2VSE.js",
+   "status": 200,
+   "bytes": 6549,
+   "ctype": "text/javascript; charset=utf-8"
+  },
+  "/assets/dev-actions-bUIGW3dd.js": {
+   "url": "https://play.dogeminer3.com/assets/dev-actions-bUIGW3dd.js",
+   "status": 200,
+   "bytes": 204,
+   "ctype": "text/javascript; charset=utf-8"
+  },
+  "/assets/dev-asset-wait-DLHsoP1B.js": {
+   "url": "https://play.dogeminer3.com/assets/dev-asset-wait-DLHsoP1B.js",
+   "status": 200,
+   "bytes": 228,
+   "ctype": "text/javascript; charset=utf-8"
+  },
+  "/assets/dev-panel-DUCqOo1h.js": {
+   "url": "https://play.dogeminer3.com/assets/dev-panel-DUCqOo1h.js",
+   "status": 200,
+   "bytes": 19538,
+   "ctype": "text/javascript; charset=utf-8"
+  },
+  "/assets/dogeloader-BXKlrpc-.svg": {
+   "url": "https://play.dogeminer3.com/assets/dogeloader-BXKlrpc-.svg",
+   "status": 200,
+   "bytes": 13982,
+   "ctype": "image/svg+xml"
+  },
+  "/assets/dogeminersave.json": {
+   "url": "https://play.dogeminer3.com/assets/dogeminersave.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/download-save-B785qiee.js": {
+   "url": "https://play.dogeminer3.com/assets/download-save-B785qiee.js",
+   "status": 200,
+   "bytes": 129,
+   "ctype": "text/javascript; charset=utf-8"
+  },
+  "/assets/drill-audio-C4OqOVMh.js": {
+   "url": "https://play.dogeminer3.com/assets/drill-audio-C4OqOVMh.js",
+   "status": 200,
+   "bytes": 11500,
+   "ctype": "text/javascript; charset=utf-8"
+  },
+  "/assets/drill-runtime-c5wEhdJk.js": {
+   "url": "https://play.dogeminer3.com/assets/drill-runtime-c5wEhdJk.js",
+   "status": 200,
+   "bytes": 11247,
+   "ctype": "text/javascript; charset=utf-8"
+  },
+  "/assets/img/bg/bg-new.jpg": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/bg-new.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/bg001.jpg": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/bg001.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/bg003.jpg": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/bg003.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/bg1.jpg": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/bg1.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/bg101.jpg": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/bg101.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/bg102.jpg": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/bg102.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/bg103.jpg": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/bg103.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/bg104.jpg": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/bg104.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/bg105.jpg": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/bg105.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/bg3.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/bg3.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/bg4.jpg": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/bg4.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/bg5.jpg": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/bg5.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/bg6.jpg": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/bg6.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/bg7.jpg": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/bg7.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/bg9.jpg": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/bg9.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/bgjup01.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/bgjup01.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/bgjup02.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/bgjup02.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/bgjup03.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/bgjup03.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/bgmoon01.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/bgmoon01.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/dogewow.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/dogewow.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/easterbg.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/easterbg.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/easterbg2.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/easterbg2.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/easterbg3.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/easterbg3.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/halloween_001.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/halloween_001.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/halloween_002.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/halloween_002.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/halloween_003.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/halloween_003.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/halloween_004.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/halloween_004.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/halloween_005.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/halloween_005.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/halloween_006.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/halloween_006.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/halloween_007.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/halloween_007.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/halloween_008.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/halloween_008.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/halloween_009.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/halloween_009.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/titan02.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/titan02.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/titan03.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/titan03.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/titan04.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/titan04.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/titan05.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/titan05.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/winter2.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/winter2.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/winter3.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/winter3.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/winter4.webp": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/winter4.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/winter5.jpg": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/winter5.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/bg/wintermoon.jpg": {
+   "url": "https://play.dogeminer3.com/assets/img/bg/wintermoon.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/sprites/easter.webp.json": {
+   "url": "https://play.dogeminer3.com/assets/img/sprites/easter.webp.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/sprites/generalkenobi.webp.json": {
+   "url": "https://play.dogeminer3.com/assets/img/sprites/generalkenobi.webp.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/sprites/halloween.webp.json": {
+   "url": "https://play.dogeminer3.com/assets/img/sprites/halloween.webp.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/sprites/helpers.webp.json": {
+   "url": "https://play.dogeminer3.com/assets/img/sprites/helpers.webp.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/sprites/itemsss.webp.json": {
+   "url": "https://play.dogeminer3.com/assets/img/sprites/itemsss.webp.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/sprites/missions.webp.json": {
+   "url": "https://play.dogeminer3.com/assets/img/sprites/missions.webp.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/sprites/story.webp.json": {
+   "url": "https://play.dogeminer3.com/assets/img/sprites/story.webp.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/img/sprites/xmas.webp.json": {
+   "url": "https://play.dogeminer3.com/assets/img/sprites/xmas.webp.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/manifest.json": {
+   "url": "https://play.dogeminer3.com/assets/manifest.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/patreon-bonuses-vdRP4Hv7.js": {
+   "url": "https://play.dogeminer3.com/assets/patreon-bonuses-vdRP4Hv7.js",
+   "status": 200,
+   "bytes": 1000,
+   "ctype": "text/javascript; charset=utf-8"
+  },
+  "/assets/patreon-jn6sa3Ps.js": {
+   "url": "https://play.dogeminer3.com/assets/patreon-jn6sa3Ps.js",
+   "status": 200,
+   "bytes": 2203,
+   "ctype": "text/javascript; charset=utf-8"
+  },
+  "/assets/steamworks.js": {
+   "url": "https://play.dogeminer3.com/assets/steamworks.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/updates.json": {
+   "url": "https://play.dogeminer3.com/assets/updates.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/assets/version.json": {
+   "url": "https://play.dogeminer3.com/assets/version.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_drill-BDFGZJ8I.mp3": {
+   "url": "https://play.dogeminer3.com/audiosprite_drill-BDFGZJ8I.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_drill-DDRG-BjS.webm": {
+   "url": "https://play.dogeminer3.com/audiosprite_drill-DDRG-BjS.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_level1-B2j-EfqN.mp3": {
+   "url": "https://play.dogeminer3.com/audiosprite_level1-B2j-EfqN.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_level1-BgsEdl8B.webm": {
+   "url": "https://play.dogeminer3.com/audiosprite_level1-BgsEdl8B.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_level2-C9VI0YUq.webm": {
+   "url": "https://play.dogeminer3.com/audiosprite_level2-C9VI0YUq.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_level2-xg5Aef_q.mp3": {
+   "url": "https://play.dogeminer3.com/audiosprite_level2-xg5Aef_q.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_level3-Ck7NcHHR.mp3": {
+   "url": "https://play.dogeminer3.com/audiosprite_level3-Ck7NcHHR.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_level3-CvN1Umt5.webm": {
+   "url": "https://play.dogeminer3.com/audiosprite_level3-CvN1Umt5.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_level4-Kzmmvn_S.webm": {
+   "url": "https://play.dogeminer3.com/audiosprite_level4-Kzmmvn_S.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_level4-hypq0FIs.mp3": {
+   "url": "https://play.dogeminer3.com/audiosprite_level4-hypq0FIs.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_level5-ChCmLc58.webm": {
+   "url": "https://play.dogeminer3.com/audiosprite_level5-ChCmLc58.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_level5-DNUB0s9o.mp3": {
+   "url": "https://play.dogeminer3.com/audiosprite_level5-DNUB0s9o.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_levelxmas1-DR-F6W9t.mp3": {
+   "url": "https://play.dogeminer3.com/audiosprite_levelxmas1-DR-F6W9t.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_levelxmas1-DfEAM0pC.webm": {
+   "url": "https://play.dogeminer3.com/audiosprite_levelxmas1-DfEAM0pC.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_levelxmas2-CFOhnrMw.mp3": {
+   "url": "https://play.dogeminer3.com/audiosprite_levelxmas2-CFOhnrMw.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_levelxmas2-D664u9oj.webm": {
+   "url": "https://play.dogeminer3.com/audiosprite_levelxmas2-D664u9oj.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_levelxmas3-CiTSrKJw.mp3": {
+   "url": "https://play.dogeminer3.com/audiosprite_levelxmas3-CiTSrKJw.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_levelxmas3-CqlVpwGq.webm": {
+   "url": "https://play.dogeminer3.com/audiosprite_levelxmas3-CqlVpwGq.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_levelxmas4-Bss6FAoY.webm": {
+   "url": "https://play.dogeminer3.com/audiosprite_levelxmas4-Bss6FAoY.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_levelxmas4-D49PyXft.mp3": {
+   "url": "https://play.dogeminer3.com/audiosprite_levelxmas4-D49PyXft.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_levelxmas5-BhUqz1mu.mp3": {
+   "url": "https://play.dogeminer3.com/audiosprite_levelxmas5-BhUqz1mu.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_levelxmas5-CKySRm3i.webm": {
+   "url": "https://play.dogeminer3.com/audiosprite_levelxmas5-CKySRm3i.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_main-B2q4jysX.mp3": {
+   "url": "https://play.dogeminer3.com/audiosprite_main-B2q4jysX.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_main-Df_hhM1b.webm": {
+   "url": "https://play.dogeminer3.com/audiosprite_main-Df_hhM1b.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_missions-BD_5-l-C.webm": {
+   "url": "https://play.dogeminer3.com/audiosprite_missions-BD_5-l-C.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/audiosprite_missions-D5utaoEs.mp3": {
+   "url": "https://play.dogeminer3.com/audiosprite_missions-D5utaoEs.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/dev-actions-BCqB2VSE.js": {
+   "url": "https://play.dogeminer3.com/dev-actions-BCqB2VSE.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/dev-actions-bUIGW3dd.js": {
+   "url": "https://play.dogeminer3.com/dev-actions-bUIGW3dd.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/dev-asset-wait-DLHsoP1B.js": {
+   "url": "https://play.dogeminer3.com/dev-asset-wait-DLHsoP1B.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/dev-panel-DUCqOo1h.js": {
+   "url": "https://play.dogeminer3.com/dev-panel-DUCqOo1h.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/discord": {
+   "url": "https://play.dogeminer3.com/discord",
+   "status": "<urlopen error timed out>",
+   "bytes": 0
+  },
+  "/dogeminersave.json": {
+   "url": "https://play.dogeminer3.com/dogeminersave.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/dogesans-regular-webfont-BtLxL4tF.woff2": {
+   "url": "https://play.dogeminer3.com/dogesans-regular-webfont-BtLxL4tF.woff2",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/download-save-B785qiee.js": {
+   "url": "https://play.dogeminer3.com/download-save-B785qiee.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/download-save-BnHjKhUk.js": {
+   "url": "https://play.dogeminer3.com/download-save-BnHjKhUk.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/drill-audio-C4OqOVMh.js": {
+   "url": "https://play.dogeminer3.com/drill-audio-C4OqOVMh.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/drill-runtime-c5wEhdJk.js": {
+   "url": "https://play.dogeminer3.com/drill-runtime-c5wEhdJk.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/image.png": {
+   "url": "https://play.dogeminer3.com/image.png",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/bg-new.jpg": {
+   "url": "https://play.dogeminer3.com/img/bg/bg-new.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/bg001.jpg": {
+   "url": "https://play.dogeminer3.com/img/bg/bg001.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/bg003.jpg": {
+   "url": "https://play.dogeminer3.com/img/bg/bg003.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/bg1.jpg": {
+   "url": "https://play.dogeminer3.com/img/bg/bg1.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/bg101.jpg": {
+   "url": "https://play.dogeminer3.com/img/bg/bg101.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/bg102.jpg": {
+   "url": "https://play.dogeminer3.com/img/bg/bg102.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/bg103.jpg": {
+   "url": "https://play.dogeminer3.com/img/bg/bg103.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/bg104.jpg": {
+   "url": "https://play.dogeminer3.com/img/bg/bg104.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/bg105.jpg": {
+   "url": "https://play.dogeminer3.com/img/bg/bg105.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/bg3.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/bg3.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/bg4.jpg": {
+   "url": "https://play.dogeminer3.com/img/bg/bg4.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/bg5.jpg": {
+   "url": "https://play.dogeminer3.com/img/bg/bg5.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/bg6.jpg": {
+   "url": "https://play.dogeminer3.com/img/bg/bg6.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/bg7.jpg": {
+   "url": "https://play.dogeminer3.com/img/bg/bg7.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/bg9.jpg": {
+   "url": "https://play.dogeminer3.com/img/bg/bg9.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/bgjup01.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/bgjup01.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/bgjup02.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/bgjup02.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/bgjup03.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/bgjup03.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/bgmoon01.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/bgmoon01.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/dogewow.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/dogewow.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/easterbg.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/easterbg.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/easterbg2.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/easterbg2.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/easterbg3.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/easterbg3.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/halloween_001.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/halloween_001.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/halloween_002.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/halloween_002.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/halloween_003.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/halloween_003.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/halloween_004.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/halloween_004.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/halloween_005.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/halloween_005.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/halloween_006.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/halloween_006.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/halloween_007.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/halloween_007.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/halloween_008.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/halloween_008.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/halloween_009.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/halloween_009.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/titan02.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/titan02.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/titan03.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/titan03.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/titan04.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/titan04.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/titan05.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/titan05.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/winter2.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/winter2.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/winter3.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/winter3.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/winter4.webp": {
+   "url": "https://play.dogeminer3.com/img/bg/winter4.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/winter5.jpg": {
+   "url": "https://play.dogeminer3.com/img/bg/winter5.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/bg/wintermoon.jpg": {
+   "url": "https://play.dogeminer3.com/img/bg/wintermoon.jpg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/sprites/easter.webp.json": {
+   "url": "https://play.dogeminer3.com/img/sprites/easter.webp.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/sprites/generalkenobi.webp.json": {
+   "url": "https://play.dogeminer3.com/img/sprites/generalkenobi.webp.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/sprites/halloween.webp.json": {
+   "url": "https://play.dogeminer3.com/img/sprites/halloween.webp.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/sprites/helpers.webp.json": {
+   "url": "https://play.dogeminer3.com/img/sprites/helpers.webp.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/sprites/itemsss.webp.json": {
+   "url": "https://play.dogeminer3.com/img/sprites/itemsss.webp.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/sprites/missions.webp.json": {
+   "url": "https://play.dogeminer3.com/img/sprites/missions.webp.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/sprites/story.webp.json": {
+   "url": "https://play.dogeminer3.com/img/sprites/story.webp.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/img/sprites/xmas.webp.json": {
+   "url": "https://play.dogeminer3.com/img/sprites/xmas.webp.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/modulepreload-polyfill-B-OkbCus.js": {
+   "url": "https://play.dogeminer3.com/modulepreload-polyfill-B-OkbCus.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/patreon-bonuses-vdRP4Hv7.js": {
+   "url": "https://play.dogeminer3.com/patreon-bonuses-vdRP4Hv7.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/patreon-jn6sa3Ps.js": {
+   "url": "https://play.dogeminer3.com/patreon-jn6sa3Ps.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/pixi-D_yiLkjy.js": {
+   "url": "https://play.dogeminer3.com/pixi-D_yiLkjy.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/BigDoge-CeXugznS.mp3": {
+   "url": "https://play.dogeminer3.com/play/BigDoge-CeXugznS.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/assets/doge_2x_360-BrA_ZW6R.webp": {
+   "url": "https://play.dogeminer3.com/play/assets/doge_2x_360-BrA_ZW6R.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/assets/dogesans-regular-webfont-BtLxL4tF.woff2": {
+   "url": "https://play.dogeminer3.com/play/assets/dogesans-regular-webfont-BtLxL4tF.woff2",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/assets/logo_text_2x_720-DfJ9imVy.png": {
+   "url": "https://play.dogeminer3.com/play/assets/logo_text_2x_720-DfJ9imVy.png",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/assets/main-D8hwWuzm.css": {
+   "url": "https://play.dogeminer3.com/play/assets/main-D8hwWuzm.css",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/assets/main-DA5qZkXd.js": {
+   "url": "https://play.dogeminer3.com/play/assets/main-DA5qZkXd.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/assets/modulepreload-polyfill-B-OkbCus.js": {
+   "url": "https://play.dogeminer3.com/play/assets/modulepreload-polyfill-B-OkbCus.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/assets/ptreon-PIBWjosv.webp": {
+   "url": "https://play.dogeminer3.com/play/assets/ptreon-PIBWjosv.webp",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/assets/rolldown-runtime-B9HzOTsb.js": {
+   "url": "https://play.dogeminer3.com/play/assets/rolldown-runtime-B9HzOTsb.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/assets/steam-store-link-D4Yw8_iE.js": {
+   "url": "https://play.dogeminer3.com/play/assets/steam-store-link-D4Yw8_iE.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/assets/steam_logo_white-SoN17HNg.svg": {
+   "url": "https://play.dogeminer3.com/play/assets/steam_logo_white-SoN17HNg.svg",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_drill-BDFGZJ8I.mp3": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_drill-BDFGZJ8I.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_drill-DDRG-BjS.webm": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_drill-DDRG-BjS.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_level1-B2j-EfqN.mp3": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_level1-B2j-EfqN.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_level1-BgsEdl8B.webm": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_level1-BgsEdl8B.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_level2-C9VI0YUq.webm": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_level2-C9VI0YUq.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_level2-xg5Aef_q.mp3": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_level2-xg5Aef_q.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_level3-Ck7NcHHR.mp3": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_level3-Ck7NcHHR.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_level3-CvN1Umt5.webm": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_level3-CvN1Umt5.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_level4-Kzmmvn_S.webm": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_level4-Kzmmvn_S.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_level4-hypq0FIs.mp3": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_level4-hypq0FIs.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_level5-ChCmLc58.webm": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_level5-ChCmLc58.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_level5-DNUB0s9o.mp3": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_level5-DNUB0s9o.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_levelxmas1-DR-F6W9t.mp3": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_levelxmas1-DR-F6W9t.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_levelxmas1-DfEAM0pC.webm": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_levelxmas1-DfEAM0pC.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_levelxmas2-CFOhnrMw.mp3": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_levelxmas2-CFOhnrMw.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_levelxmas2-D664u9oj.webm": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_levelxmas2-D664u9oj.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_levelxmas3-CiTSrKJw.mp3": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_levelxmas3-CiTSrKJw.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_levelxmas3-CqlVpwGq.webm": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_levelxmas3-CqlVpwGq.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_levelxmas4-Bss6FAoY.webm": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_levelxmas4-Bss6FAoY.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_levelxmas4-D49PyXft.mp3": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_levelxmas4-D49PyXft.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_levelxmas5-BhUqz1mu.mp3": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_levelxmas5-BhUqz1mu.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_levelxmas5-CKySRm3i.webm": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_levelxmas5-CKySRm3i.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_main-B2q4jysX.mp3": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_main-B2q4jysX.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_main-Df_hhM1b.webm": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_main-Df_hhM1b.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_missions-BD_5-l-C.webm": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_missions-BD_5-l-C.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/audiosprite_missions-D5utaoEs.mp3": {
+   "url": "https://play.dogeminer3.com/play/audiosprite_missions-D5utaoEs.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/dev-actions-BCqB2VSE.js": {
+   "url": "https://play.dogeminer3.com/play/dev-actions-BCqB2VSE.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/dev-actions-bUIGW3dd.js": {
+   "url": "https://play.dogeminer3.com/play/dev-actions-bUIGW3dd.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/dev-asset-wait-DLHsoP1B.js": {
+   "url": "https://play.dogeminer3.com/play/dev-asset-wait-DLHsoP1B.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/dev-panel-DUCqOo1h.js": {
+   "url": "https://play.dogeminer3.com/play/dev-panel-DUCqOo1h.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/dogeminersave.json": {
+   "url": "https://play.dogeminer3.com/play/dogeminersave.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/dogesans-regular-webfont-BtLxL4tF.woff2": {
+   "url": "https://play.dogeminer3.com/play/dogesans-regular-webfont-BtLxL4tF.woff2",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/download-save-B785qiee.js": {
+   "url": "https://play.dogeminer3.com/play/download-save-B785qiee.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/download-save-BnHjKhUk.js": {
+   "url": "https://play.dogeminer3.com/play/download-save-BnHjKhUk.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/drill-audio-C4OqOVMh.js": {
+   "url": "https://play.dogeminer3.com/play/drill-audio-C4OqOVMh.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/drill-runtime-c5wEhdJk.js": {
+   "url": "https://play.dogeminer3.com/play/drill-runtime-c5wEhdJk.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/image.png": {
+   "url": "https://play.dogeminer3.com/play/image.png",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/img/bg/bg-new.jpg": {
+   "url": "https://play.dogeminer3.com/play/img/bg/bg-new.jpg",
+   "status": 200,
+   "bytes": 41176,
+   "ctype": "image/jpeg"
+  },
+  "/play/img/bg/bg001.jpg": {
+   "url": "https://play.dogeminer3.com/play/img/bg/bg001.jpg",
+   "status": 200,
+   "bytes": 78236,
+   "ctype": "image/jpeg"
+  },
+  "/play/img/bg/bg003.jpg": {
+   "url": "https://play.dogeminer3.com/play/img/bg/bg003.jpg",
+   "status": 200,
+   "bytes": 72480,
+   "ctype": "image/jpeg"
+  },
+  "/play/img/bg/bg101.jpg": {
+   "url": "https://play.dogeminer3.com/play/img/bg/bg101.jpg",
+   "status": 200,
+   "bytes": 103925,
+   "ctype": "image/jpeg"
+  },
+  "/play/img/bg/bg102.jpg": {
+   "url": "https://play.dogeminer3.com/play/img/bg/bg102.jpg",
+   "status": 200,
+   "bytes": 39857,
+   "ctype": "image/jpeg"
+  },
+  "/play/img/bg/bg103.jpg": {
+   "url": "https://play.dogeminer3.com/play/img/bg/bg103.jpg",
+   "status": 200,
+   "bytes": 47472,
+   "ctype": "image/jpeg"
+  },
+  "/play/img/bg/bg104.jpg": {
+   "url": "https://play.dogeminer3.com/play/img/bg/bg104.jpg",
+   "status": 200,
+   "bytes": 28150,
+   "ctype": "image/jpeg"
+  },
+  "/play/img/bg/bg105.jpg": {
+   "url": "https://play.dogeminer3.com/play/img/bg/bg105.jpg",
+   "status": 200,
+   "bytes": 46418,
+   "ctype": "image/jpeg"
+  },
+  "/play/img/bg/bg3.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/bg3.webp",
+   "status": 200,
+   "bytes": 30992,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/bg4.jpg": {
+   "url": "https://play.dogeminer3.com/play/img/bg/bg4.jpg",
+   "status": 200,
+   "bytes": 39377,
+   "ctype": "image/jpeg"
+  },
+  "/play/img/bg/bg5.jpg": {
+   "url": "https://play.dogeminer3.com/play/img/bg/bg5.jpg",
+   "status": 200,
+   "bytes": 48435,
+   "ctype": "image/jpeg"
+  },
+  "/play/img/bg/bg6.jpg": {
+   "url": "https://play.dogeminer3.com/play/img/bg/bg6.jpg",
+   "status": 200,
+   "bytes": 68743,
+   "ctype": "image/jpeg"
+  },
+  "/play/img/bg/bg7.jpg": {
+   "url": "https://play.dogeminer3.com/play/img/bg/bg7.jpg",
+   "status": 200,
+   "bytes": 47093,
+   "ctype": "image/jpeg"
+  },
+  "/play/img/bg/bg9.jpg": {
+   "url": "https://play.dogeminer3.com/play/img/bg/bg9.jpg",
+   "status": 200,
+   "bytes": 48451,
+   "ctype": "image/jpeg"
+  },
+  "/play/img/bg/bgjup01.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/bgjup01.webp",
+   "status": 200,
+   "bytes": 120342,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/bgjup02.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/bgjup02.webp",
+   "status": 200,
+   "bytes": 176270,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/bgjup03.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/bgjup03.webp",
+   "status": 200,
+   "bytes": 110262,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/bgmoon01.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/bgmoon01.webp",
+   "status": 200,
+   "bytes": 126136,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/dogewow.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/dogewow.webp",
+   "status": 200,
+   "bytes": 405098,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/easterbg.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/easterbg.webp",
+   "status": 200,
+   "bytes": 227606,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/easterbg2.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/easterbg2.webp",
+   "status": 200,
+   "bytes": 88516,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/easterbg3.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/easterbg3.webp",
+   "status": 200,
+   "bytes": 85588,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/halloween_001.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/halloween_001.webp",
+   "status": 200,
+   "bytes": 30036,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/halloween_002.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/halloween_002.webp",
+   "status": 200,
+   "bytes": 111768,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/halloween_003.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/halloween_003.webp",
+   "status": 200,
+   "bytes": 75482,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/halloween_004.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/halloween_004.webp",
+   "status": 200,
+   "bytes": 44488,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/halloween_005.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/halloween_005.webp",
+   "status": 200,
+   "bytes": 114778,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/halloween_006.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/halloween_006.webp",
+   "status": 200,
+   "bytes": 76420,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/halloween_007.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/halloween_007.webp",
+   "status": 200,
+   "bytes": 123784,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/halloween_008.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/halloween_008.webp",
+   "status": 200,
+   "bytes": 94278,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/halloween_009.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/halloween_009.webp",
+   "status": 200,
+   "bytes": 93184,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/titan02.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/titan02.webp",
+   "status": 200,
+   "bytes": 310954,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/titan03.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/titan03.webp",
+   "status": 200,
+   "bytes": 116856,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/titan04.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/titan04.webp",
+   "status": 200,
+   "bytes": 149618,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/titan05.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/titan05.webp",
+   "status": 200,
+   "bytes": 62018,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/winter2.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/winter2.webp",
+   "status": 200,
+   "bytes": 114050,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/winter3.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/winter3.webp",
+   "status": 200,
+   "bytes": 165138,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/winter4.webp": {
+   "url": "https://play.dogeminer3.com/play/img/bg/winter4.webp",
+   "status": 200,
+   "bytes": 62810,
+   "ctype": "image/webp"
+  },
+  "/play/img/bg/winter5.jpg": {
+   "url": "https://play.dogeminer3.com/play/img/bg/winter5.jpg",
+   "status": 200,
+   "bytes": 247856,
+   "ctype": "image/jpeg"
+  },
+  "/play/img/bg/wintermoon.jpg": {
+   "url": "https://play.dogeminer3.com/play/img/bg/wintermoon.jpg",
+   "status": 200,
+   "bytes": 353455,
+   "ctype": "image/jpeg"
+  },
+  "/play/img/patreon_authed.webp": {
+   "url": "https://play.dogeminer3.com/play/img/patreon_authed.webp",
+   "status": 200,
+   "bytes": 7010,
+   "ctype": "image/webp"
+  },
+  "/play/img/patreon_login.webp": {
+   "url": "https://play.dogeminer3.com/play/img/patreon_login.webp",
+   "status": 200,
+   "bytes": 6706,
+   "ctype": "image/webp"
+  },
+  "/play/img/patreonicon.webp": {
+   "url": "https://play.dogeminer3.com/play/img/patreonicon.webp",
+   "status": 200,
+   "bytes": 2586,
+   "ctype": "image/webp"
+  },
+  "/play/img/patreonicon_gray.webp": {
+   "url": "https://play.dogeminer3.com/play/img/patreonicon_gray.webp",
+   "status": 200,
+   "bytes": 2032,
+   "ctype": "image/webp"
+  },
+  "/play/img/santahat.png": {
+   "url": "https://play.dogeminer3.com/play/img/santahat.png",
+   "status": 200,
+   "bytes": 7472,
+   "ctype": "image/png"
+  },
+  "/play/img/sprites/easter.webp.json": {
+   "url": "https://play.dogeminer3.com/play/img/sprites/easter.webp.json",
+   "status": 200,
+   "bytes": 3780,
+   "ctype": "application/json"
+  },
+  "/play/img/sprites/generalkenobi.webp.json": {
+   "url": "https://play.dogeminer3.com/play/img/sprites/generalkenobi.webp.json",
+   "status": 200,
+   "bytes": 53749,
+   "ctype": "application/json"
+  },
+  "/play/img/sprites/halloween.webp.json": {
+   "url": "https://play.dogeminer3.com/play/img/sprites/halloween.webp.json",
+   "status": 200,
+   "bytes": 2105,
+   "ctype": "application/json"
+  },
+  "/play/img/sprites/helpers.webp.json": {
+   "url": "https://play.dogeminer3.com/play/img/sprites/helpers.webp.json",
+   "status": 200,
+   "bytes": 75787,
+   "ctype": "application/json"
+  },
+  "/play/img/sprites/itemsss.webp.json": {
+   "url": "https://play.dogeminer3.com/play/img/sprites/itemsss.webp.json",
+   "status": 200,
+   "bytes": 16620,
+   "ctype": "application/json"
+  },
+  "/play/img/sprites/missions.webp.json": {
+   "url": "https://play.dogeminer3.com/play/img/sprites/missions.webp.json",
+   "status": 200,
+   "bytes": 1942,
+   "ctype": "application/json"
+  },
+  "/play/img/sprites/story.webp.json": {
+   "url": "https://play.dogeminer3.com/play/img/sprites/story.webp.json",
+   "status": 200,
+   "bytes": 3130,
+   "ctype": "application/json"
+  },
+  "/play/img/sprites/xmas.webp.json": {
+   "url": "https://play.dogeminer3.com/play/img/sprites/xmas.webp.json",
+   "status": 200,
+   "bytes": 2083,
+   "ctype": "application/json"
+  },
+  "/play/manifest.json": {
+   "url": "https://play.dogeminer3.com/play/manifest.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/modulepreload-polyfill-B-OkbCus.js": {
+   "url": "https://play.dogeminer3.com/play/modulepreload-polyfill-B-OkbCus.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/patreon-bonuses-vdRP4Hv7.js": {
+   "url": "https://play.dogeminer3.com/play/patreon-bonuses-vdRP4Hv7.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/patreon-jn6sa3Ps.js": {
+   "url": "https://play.dogeminer3.com/play/patreon-jn6sa3Ps.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/pixi-D_yiLkjy.js": {
+   "url": "https://play.dogeminer3.com/play/pixi-D_yiLkjy.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/play/img/santahat.png": {
+   "url": "https://play.dogeminer3.com/play/play/img/santahat.png",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/rolldown-runtime-B9HzOTsb.js": {
+   "url": "https://play.dogeminer3.com/play/rolldown-runtime-B9HzOTsb.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/sound-CG9OuRPw.mp3": {
+   "url": "https://play.dogeminer3.com/play/sound-CG9OuRPw.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/steam-store-link-D4Yw8_iE.js": {
+   "url": "https://play.dogeminer3.com/play/steam-store-link-D4Yw8_iE.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/steamworks.js": {
+   "url": "https://play.dogeminer3.com/play/steamworks.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/tweens-BOeUtsEG.js": {
+   "url": "https://play.dogeminer3.com/play/tweens-BOeUtsEG.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/updates.json": {
+   "url": "https://play.dogeminer3.com/play/updates.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/vendor-BrgRNERP.js": {
+   "url": "https://play.dogeminer3.com/play/vendor-BrgRNERP.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/play/version.json": {
+   "url": "https://play.dogeminer3.com/play/version.json",
+   "status": 200,
+   "bytes": 21,
+   "ctype": "application/json"
+  },
+  "/rolldown-runtime-B9HzOTsb.js": {
+   "url": "https://play.dogeminer3.com/rolldown-runtime-B9HzOTsb.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/safari-pinned-tab.svg": {
+   "url": "https://play.dogeminer3.com/safari-pinned-tab.svg",
+   "status": 200,
+   "bytes": 19964,
+   "ctype": "image/svg+xml"
+  },
+  "/snd/BigDoge.mp3": {
+   "url": "https://play.dogeminer3.com/snd/BigDoge.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_drill.mp3": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_drill.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_drill.webm": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_drill.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_level1.mp3": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_level1.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_level1.webm": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_level1.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_level2.mp3": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_level2.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_level2.webm": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_level2.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_level3.mp3": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_level3.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_level3.webm": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_level3.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_level4.mp3": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_level4.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_level4.webm": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_level4.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_level5.mp3": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_level5.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_level5.webm": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_level5.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_levelxmas1.mp3": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_levelxmas1.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_levelxmas1.webm": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_levelxmas1.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_levelxmas2.mp3": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_levelxmas2.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_levelxmas2.webm": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_levelxmas2.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_levelxmas3.mp3": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_levelxmas3.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_levelxmas3.webm": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_levelxmas3.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_levelxmas4.mp3": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_levelxmas4.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_levelxmas4.webm": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_levelxmas4.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_levelxmas5.mp3": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_levelxmas5.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_levelxmas5.webm": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_levelxmas5.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_main.mp3": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_main.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_main.webm": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_main.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_missions.mp3": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_missions.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/audiosprite_missions.webm": {
+   "url": "https://play.dogeminer3.com/snd/audiosprite_missions.webm",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/snd/sound.mp3": {
+   "url": "https://play.dogeminer3.com/snd/sound.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/sound-CG9OuRPw.mp3": {
+   "url": "https://play.dogeminer3.com/sound-CG9OuRPw.mp3",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/steam-store-link-D4Yw8_iE.js": {
+   "url": "https://play.dogeminer3.com/steam-store-link-D4Yw8_iE.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/steamworks.js": {
+   "url": "https://play.dogeminer3.com/steamworks.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/tweens-BOeUtsEG.js": {
+   "url": "https://play.dogeminer3.com/tweens-BOeUtsEG.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/updates.json": {
+   "url": "https://play.dogeminer3.com/updates.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/vendor-BrgRNERP.js": {
+   "url": "https://play.dogeminer3.com/vendor-BrgRNERP.js",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "/version.json": {
+   "url": "https://play.dogeminer3.com/version.json",
+   "status": "HTTP Error 404: Not Found",
+   "bytes": 0
+  },
+  "apple-touch-icon.png": {
+   "url": "https://play.dogeminer3.comapple-touch-icon.png",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "assets/dogeloader-BXKlrpc-.svg": {
+   "url": "https://play.dogeminer3.comassets/dogeloader-BXKlrpc-.svg",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "assets/dogesans-regular-webfont-BtLxL4tF.woff2": {
+   "url": "https://play.dogeminer3.comassets/dogesans-regular-webfont-BtLxL4tF.woff2",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "assets/download-save-BnHjKhUk.js": {
+   "url": "https://play.dogeminer3.comassets/download-save-BnHjKhUk.js",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "assets/modulepreload-polyfill-B-OkbCus.js": {
+   "url": "https://play.dogeminer3.comassets/modulepreload-polyfill-B-OkbCus.js",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "assets/pixi-D_yiLkjy.js": {
+   "url": "https://play.dogeminer3.comassets/pixi-D_yiLkjy.js",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "assets/play-CvYj7csP.css": {
+   "url": "https://play.dogeminer3.comassets/play-CvYj7csP.css",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "assets/play-HLhH8Fj5.js": {
+   "url": "https://play.dogeminer3.comassets/play-HLhH8Fj5.js",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "assets/rolldown-runtime-B9HzOTsb.js": {
+   "url": "https://play.dogeminer3.comassets/rolldown-runtime-B9HzOTsb.js",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "assets/static-page-QX2qMxe_.css": {
+   "url": "https://play.dogeminer3.comassets/static-page-QX2qMxe_.css",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "assets/tweens-BOeUtsEG.js": {
+   "url": "https://play.dogeminer3.comassets/tweens-BOeUtsEG.js",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "assets/vendor-BrgRNERP.js": {
+   "url": "https://play.dogeminer3.comassets/vendor-BrgRNERP.js",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "favicon-16x16.png": {
+   "url": "https://play.dogeminer3.comfavicon-16x16.png",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "favicon-32x32.png": {
+   "url": "https://play.dogeminer3.comfavicon-32x32.png",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "favicon.ico": {
+   "url": "https://play.dogeminer3.comfavicon.ico",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "manifest.json": {
+   "url": "https://play.dogeminer3.commanifest.json",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "play/img/bg/bg1.jpg": {
+   "url": "https://play.dogeminer3.complay/img/bg/bg1.jpg",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/BigDoge.mp3": {
+   "url": "https://play.dogeminer3.comsnd/BigDoge.mp3",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_drill.mp3": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_drill.mp3",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_drill.webm": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_drill.webm",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_level1.mp3": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_level1.mp3",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_level1.webm": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_level1.webm",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_level2.mp3": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_level2.mp3",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_level2.webm": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_level2.webm",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_level3.mp3": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_level3.mp3",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_level3.webm": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_level3.webm",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_level4.mp3": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_level4.mp3",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_level4.webm": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_level4.webm",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_level5.mp3": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_level5.mp3",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_level5.webm": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_level5.webm",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_levelxmas1.mp3": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_levelxmas1.mp3",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_levelxmas1.webm": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_levelxmas1.webm",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_levelxmas2.mp3": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_levelxmas2.mp3",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_levelxmas2.webm": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_levelxmas2.webm",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_levelxmas3.mp3": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_levelxmas3.mp3",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_levelxmas3.webm": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_levelxmas3.webm",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_levelxmas4.mp3": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_levelxmas4.mp3",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_levelxmas4.webm": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_levelxmas4.webm",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_levelxmas5.mp3": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_levelxmas5.mp3",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_levelxmas5.webm": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_levelxmas5.webm",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_main.mp3": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_main.mp3",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_main.webm": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_main.webm",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_missions.mp3": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_missions.mp3",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/audiosprite_missions.webm": {
+   "url": "https://play.dogeminer3.comsnd/audiosprite_missions.webm",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  },
+  "snd/sound.mp3": {
+   "url": "https://play.dogeminer3.comsnd/sound.mp3",
+   "status": "Remote end closed connection without response",
+   "bytes": 0
+  }
+ }
+}

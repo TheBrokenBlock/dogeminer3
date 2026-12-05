@@ -1,0 +1,8 @@
+{
+  "name": "dogeminer2-selfhost",
+  "framework": "Other",
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "devCommand": "node server.js"
+}

@@ -1,0 +1,1 @@
+async function e(e){let r;try{return await Promise.race([e,new Promise((e,t)=>{r=setTimeout(()=>t(new Error("Return assets are still loading. Try again shortly.")),2e4)})])}finally{clearTimeout(r)}}export{e as waitForDevAssets};
