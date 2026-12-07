@@ -114,6 +114,7 @@ html = html.replace(cssTag[0], '<style>/* ' + cssName + ' inlined for file:// mo
 html = html.replace('var svgDoc = mySvg.contentDocument;', 'var svgDoc = mySvg.contentDocument; if (!svgDoc) return;');
 html = html
   .replace('src="/dm2-sync.js"', 'src="../dm2-sync.js"')
+  .split('href="/download/dogeminer2-local.html"').join('href="https://dogeminer2-dm6l.onrender.com/download/dogeminer2-local.html"')
   .split('href="/apple-touch-icon.png"').join('href="../apple-touch-icon.png"')
   .split('href="/favicon-16x16.png"').join('href="../favicon-16x16.png"')
   .split('href="/favicon-32x32.png"').join('href="../favicon-32x32.png"')

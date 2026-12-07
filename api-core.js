@@ -38,4 +38,26 @@ function sessionUser(db, token) {
   if (s.expires < Date.now()) { delete db.sessions[token]; return null; }
   return s.username;
 }
-module.exports = { loadDB, saveDB, hashPassword, verifyPassword, validCreds, newSession, sessionUser, DB_PATH };
+/* Bearer tokens for cross-origin clients (file:// pages send Origin: null and
+   cannot use the session cookie). Only the SHA-256 hash of a token is stored,
+   under db.tokens, so a leaked DB does not leak usable tokens. Existing DBs
+   without a tokens map are migrated lazily (loadDB callers just see {}). */
+function hashToken(token) { return crypto.createHash('sha256').update(String(token)).digest('hex'); }
+function newToken(db, username) {
+  if (!db.tokens) db.tokens = {};
+  const token = crypto.randomBytes(32).toString('hex');
+  db.tokens[hashToken(token)] = { username, expires: Date.now() + 1000 * 60 * 60 * 24 * 30 };
+  return token;
+}
+function tokenUser(db, token) {
+  if (!token || !db.tokens) return null;
+  const key = hashToken(token);
+  const t = db.tokens[key];
+  if (!t) return null;
+  if (t.expires < Date.now()) { delete db.tokens[key]; return null; }
+  return t.username;
+}
+function revokeToken(db, token) {
+  if (token && db.tokens) delete db.tokens[hashToken(token)];
+}
+module.exports = { loadDB, saveDB, hashPassword, verifyPassword, validCreds, newSession, sessionUser, newToken, tokenUser, revokeToken, DB_PATH };

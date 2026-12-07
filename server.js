@@ -4,7 +4,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { loadDB, saveDB, hashPassword, verifyPassword, validCreds, newSession, sessionUser } = require('./api-core');
+const { loadDB, saveDB, hashPassword, verifyPassword, validCreds, newSession, sessionUser, newToken, tokenUser, revokeToken } = require('./api-core');
 
 const PORT = process.env.PORT || 8080;
 const PUBLIC = path.join(__dirname, 'public');
@@ -24,52 +24,84 @@ function json(res, code, obj, headers = {}) {
 }
 const cookieFor = token => `dm2sess=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${60 * 60 * 24 * 30}`;
 
+/* CORS for cross-origin API clients: the file:// build (Origin: "null") and
+   the Cloud Run proxy origin. The hosted site itself is same-origin and does
+   not need CORS, but echoing an allowed Origin is harmless there. Anything
+   else gets no CORS headers, so browsers keep it blocked. */
+const CORS_ORIGINS = ['null', 'https://dm2proxy-786493551756.us-central1.run.app'];
+function corsHeaders(req) {
+  const origin = req.headers.origin;
+  if (!origin) return {};
+  let ok = CORS_ORIGINS.includes(origin);
+  if (!ok) { try { ok = new URL(origin).host === req.headers.host; } catch { ok = false; } } // same-host (any scheme/port the server is reached on)
+  if (!ok) return {};
+  return {
+    'Access-Control-Allow-Origin': origin,
+    'Access-Control-Allow-Credentials': 'true',
+    'Access-Control-Allow-Methods': 'GET, POST, PUT, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Access-Control-Max-Age': '86400',
+    'Vary': 'Origin'
+  };
+}
+function bearerOf(req) {
+  const h = req.headers.authorization || '';
+  return h.startsWith('Bearer ') ? h.slice(7).trim() : null;
+}
+
 async function api(req, res, url) {
+  const cors = corsHeaders(req);
+  if (req.method === 'OPTIONS') { res.writeHead(204, cors); return res.end(); }
   const db = loadDB();
   const cookies = parseCookies(req);
-  const me = sessionUser(db, cookies.dm2sess);
+  const bearer = bearerOf(req);
+  const me = sessionUser(db, cookies.dm2sess) || tokenUser(db, bearer);
+  const reply = (code, obj, headers = {}) => json(res, code, obj, { ...cors, ...headers });
   if (url.pathname === '/api/auth/signup' && req.method === 'POST') {
     const { username, password } = await readBody(req);
-    if (!validCreds(username, password)) return json(res, 400, { error: 'Username 3-32 chars (letters, numbers, _.-) and password 6+ chars required.' });
-    if (db.users[username]) return json(res, 409, { error: 'Username already taken.' });
+    if (!validCreds(username, password)) return reply(400, { error: 'Username 3-32 chars (letters, numbers, _.-) and password 6+ chars required.' });
+    if (db.users[username]) return reply(409, { error: 'Username already taken.' });
     const { salt, hash } = hashPassword(password);
     db.users[username] = { salt, hash, save: null, created: Date.now() };
-    const token = newSession(db, username); saveDB(db);
-    return json(res, 201, { username }, { 'Set-Cookie': cookieFor(token) });
+    const session = newSession(db, username);
+    const token = newToken(db, username); saveDB(db);
+    return reply(201, { username, token }, { 'Set-Cookie': cookieFor(session) });
   }
   if (url.pathname === '/api/auth/login' && req.method === 'POST') {
     const { username, password } = await readBody(req);
     const user = typeof username === 'string' && db.users[username];
-    if (!user || typeof password !== 'string' || !verifyPassword(password, user)) return json(res, 401, { error: 'Wrong username or password.' });
-    const token = newSession(db, username); saveDB(db);
-    return json(res, 200, { username }, { 'Set-Cookie': cookieFor(token) });
+    if (!user || typeof password !== 'string' || !verifyPassword(password, user)) return reply(401, { error: 'Wrong username or password.' });
+    const session = newSession(db, username);
+    const token = newToken(db, username); saveDB(db);
+    return reply(200, { username, token }, { 'Set-Cookie': cookieFor(session) });
   }
   if (url.pathname === '/api/auth/logout' && req.method === 'POST') {
     if (cookies.dm2sess) delete db.sessions[cookies.dm2sess];
+    revokeToken(db, bearer);
     saveDB(db);
-    return json(res, 200, { ok: true }, { 'Set-Cookie': 'dm2sess=; HttpOnly; Path=/; Max-Age=0' });
+    return reply(200, { ok: true }, { 'Set-Cookie': 'dm2sess=; HttpOnly; Path=/; Max-Age=0' });
   }
   if (url.pathname === '/api/auth/me' && req.method === 'GET') {
-    return json(res, 200, { username: me || null });
+    return reply(200, { username: me || null });
   }
   if (url.pathname === '/api/save' && req.method === 'GET') {
-    if (!me) return json(res, 401, { error: 'Not signed in.' });
-    return json(res, 200, { save: db.users[me].save || null });
+    if (!me) return reply(401, { error: 'Not signed in.' });
+    return reply(200, { save: db.users[me].save || null });
   }
   if (url.pathname === '/api/save' && req.method === 'PUT') {
-    if (!me) return json(res, 401, { error: 'Not signed in.' });
+    if (!me) return reply(401, { error: 'Not signed in.' });
     const body = await readBody(req);
-    if (!body || typeof body !== 'object' || !body.keys || typeof body.keys !== 'object') return json(res, 400, { error: 'Body must be {keys:{...}, updatedAt}' });
+    if (!body || typeof body !== 'object' || !body.keys || typeof body.keys !== 'object') return reply(400, { error: 'Body must be {keys:{...}, updatedAt}' });
     db.users[me].save = { keys: body.keys, updatedAt: body.updatedAt || Date.now() };
     saveDB(db);
-    return json(res, 200, { ok: true, updatedAt: db.users[me].save.updatedAt });
+    return reply(200, { ok: true, updatedAt: db.users[me].save.updatedAt });
   }
   if (url.pathname.startsWith('/api/patreon')) {
     // Original Patreon OAuth backend lived on dogeminer2.com. Offline stub:
     // the game's patreon chunk treats a JSON response without tokens as "not logged in".
-    return json(res, 200, { error: 'patreon_unavailable_offline' });
+    return reply(200, { error: 'patreon_unavailable_offline' });
   }
-  return json(res, 404, { error: 'not found' });
+  return reply(404, { error: 'not found' });
 }
 
 const server = http.createServer(async (req, res) => {
@@ -85,7 +117,9 @@ const server = http.createServer(async (req, res) => {
       if (!path.extname(p)) file = path.join(PUBLIC, 'index.html');
       else { res.writeHead(404, { 'Content-Type': 'text/plain' }); return res.end('Not Found'); }
     }
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+    const headers = { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-cache' };
+    if (p === '/download/dogeminer2-local.html') headers['Content-Disposition'] = 'attachment; filename="dogeminer2-local.html"';
+    res.writeHead(200, headers);
     fs.createReadStream(file).pipe(res);
   } catch (e) { json(res, 500, { error: String(e && e.message || e) }); }
 });
