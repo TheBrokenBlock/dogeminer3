@@ -82,16 +82,21 @@ bundle = mustReplace(bundle,
   'var __DM2_META_URL__=location.href.replace(/[^\\/]*$/, "") + "assets/doge-virtual-chunk.js";',
   'bundle banner patch');
 
-/* MODS (requested by Cayden 2026-12-08) — now applied at the source so they
-   cover the hosted site AND this single file: the game-logic patches (timeline-3
-   any-spare dual wielding in the pickaxe pair-finder; Mystery Box cooldown
-   flattened to 18e4 ms = 3 min, including the new-save default) are baked into
-   public/assets/play-*.js directly, and build-file-mode.js carries them into
-   play-file-bundle.js. The flag/popup/clamp helper is public/assets/dm2-mods.js,
-   inlined below from its script tag. Verify the mods actually survived the
-   rebundle — fail loudly rather than ship a silently-vanilla single file. */
-if (!/findIndex\(\((\w+), (\w+)\) => \2 !== \w+ && \1 && \(String\(\1\[0\]\) === String\(\w+\) \|\|/.test(bundle))
-  throw new Error('mod check failed: timeline-3 dual-wield patch missing from the file bundle (re-run tools/build-file-mode.js against the patched play-*.js)');
+/* MODS (requested by Cayden 2026-12-08) — applied at the source so they
+   cover the hosted site AND this single file: the Mystery Box cooldown
+   flattened to 18e4 ms = 3 min (including the new-save default) plus the
+   diamond/auto-reopen Mystery Box mods are baked into public/assets/play-*.js
+   directly, and build-file-mode.js carries them into play-file-bundle.js.
+   The flag/popup/clamp helper is public/assets/dm2-mods.js, inlined below
+   from its script tag. The dual-wield pair-finder is deliberately VANILLA
+   (Cayden corrected this 2026-12-08: timeline 3 only discovers/announces
+   dual wielding; pairing still requires two of the same pickaxe) — verify
+   both that state and the cooldown mod survived the rebundle, and fail
+   loudly rather than ship a silently-wrong single file. */
+if (!/findIndex\(\((\w+), (\w+)\) => \2 !== \w+ && \1 && String\(\1\[0\]\) === String\(\w+\)\)/.test(bundle))
+  throw new Error('mod check failed: vanilla pickaxe pair-finder missing from the file bundle (re-run tools/build-file-mode.js against play-*.js)');
+if (/TL\d*\s*>=\s*3/.test(bundle))
+  throw new Error('mod check failed: timeline-3 any-spare dual-wield patch is present but Cayden reverted it — pairing must require twins');
 if (!bundle.includes('.mb = 18e4'))
   throw new Error('mod check failed: 3-minute mystery box cooldown missing from the file bundle');
 
