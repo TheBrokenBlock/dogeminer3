@@ -43,7 +43,7 @@ function inlineSafe(js, label) {
 }
 
 /* ---------- 1. extended data map ---------- */
-const MIME = { '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.json': 'application/json', '.webm': 'audio/webm', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.woff2': 'font/woff2', '.fnt': 'text/xml' };
+const MIME = { '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.json': 'application/json', '.webm': 'audio/webm', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.woff2': 'font/woff2', '.fnt': 'text/xml', '.mp4': 'video/mp4' };
 function include(rel) {
   const ext = path.extname(rel).toLowerCase();
   if (!MIME[ext]) return false;
@@ -81,6 +81,32 @@ bundle = mustReplace(bundle,
   'var __DM2_META_URL__=(document.currentScript&&document.currentScript.src)||location.href;',
   'var __DM2_META_URL__=location.href.replace(/[^\\/]*$/, "") + "assets/doge-virtual-chunk.js";',
   'bundle banner patch');
+
+/* MOD (single-file only, requested by Cayden 2026-12-08): dual wielding.
+   Vanilla Vm2 (the pickaxe pair-finder) only pairs a pickaxe with a twin of
+   itself. From timeline 3 on, ANY spare pickaxe counts as the off-hand pick
+   (equipped staff still excluded; the ascended staff already returns null
+   above). The discovery flag + announcement popup live in modPatch below. */
+bundle = mustReplace(bundle,
+  'const o10 = t32.findIndex((e73, t33) => t33 !== n8 && e73 && String(e73[0]) === String(i8));',
+  'const o10 = t32.findIndex((e73, t33) => t33 !== n8 && e73 && (String(e73[0]) === String(i8) || (e72?.timeline >= 3 && "staff" !== i8)));',
+  'Vm2 timeline-3 dual wield patch');
+
+/* MOD (single-file only): Mystery Box cooldown is a flat 3 minutes.
+   Vanilla sets mb = Vf2 + 3e4*mbnum on every open (Vf2 = 12e5 = 20 min, plus
+   30 s per box in the streak) and mb = Vf2 when the streak resets. mb is a
+   millisecond countdown to the next box. 18e4 ms = 3 min. The 2X streak
+   counter (mbnum) is untouched. A cooldown already in progress is clamped
+   to 3 min by modPatch below. */
+bundle = mustReplace(bundle,
+  '$n3.mb = Vf2 + 3e4 * $n3.mbnum, $n3.mbnum > 10 && ($n3.mbnum = 0, $n3.mb = Vf2)',
+  '$n3.mb = 18e4, $n3.mbnum > 10 && ($n3.mbnum = 0, $n3.mb = 18e4)',
+  'mystery box 3-minute cooldown patch');
+/* …and the same for a brand-new save's starting cooldown (default 9e5 = 15 min). */
+bundle = mustReplace(bundle,
+  'mb: 9e5, mbad: 0',
+  'mb: 18e4, mbad: 0',
+  'mystery box new-save cooldown patch');
 
 /* DOM-media patch: swap sibling-file srcs on img/audio/source elements for
    blob URLs built from the data map (the files do not exist next to a lone
@@ -137,6 +163,47 @@ const mediaPatch = `
 })();
 `;
 
+/* MOD patch (single-file only, pairs with the bundle patches above):
+   - clamps any in-progress Mystery Box cooldown to the new 3-minute cap;
+   - the moment the player reaches timeline 3, sets dualWieldDiscovered and
+     shows a one-time popup announcing the unlock (the actual any-spare-pick
+     mechanic is the Vm2 bundle patch). Polls the live player object the
+     game itself exposes as dogeminer.player. */
+const modPatch = `
+/* single-file build mods: timeline-3 dual-wield unlock + mystery box cap */
+(function () {
+  if (location.protocol !== 'file:') return;
+  var announced = false;
+  function showPopup() {
+    var wrap = document.createElement('div');
+    wrap.setAttribute('style', 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999;display:flex;align-items:center;justify-content:center;font-family:sans-serif;');
+    var card = document.createElement('div');
+    card.setAttribute('style', 'background:#fff9ce;color:#333;border:3px solid #8a6d3b;border-radius:14px;max-width:430px;padding:22px 26px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.5);');
+    card.innerHTML = '<div style="font-size:22px;font-weight:800;margin-bottom:8px">⚔️ Dual Wielding Unlocked!</div>' +
+      '<div style="font-size:15px;line-height:1.45">You reached <b>Timeline 3</b> — dual wielding is now unlocked for good.<br><br>' +
+      'From now on, <b>any spare pickaxe</b> in your inventory works in your off-hand. It no longer has to be a twin of the one you are holding — just equip a pickaxe and keep any other one in your inventory.</div>';
+    var btn = document.createElement('button');
+    btn.textContent = 'Much wow!';
+    btn.setAttribute('style', 'margin-top:16px;padding:9px 22px;border-radius:8px;border:2px solid #8a6d3b;background:#ffe9a8;color:#333;font-weight:700;font-size:15px;cursor:pointer;');
+    btn.addEventListener('click', function () { wrap.remove(); });
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) wrap.remove(); });
+    card.appendChild(btn);
+    wrap.appendChild(card);
+    document.body.appendChild(wrap);
+  }
+  setInterval(function () {
+    var p = window.dogeminer && window.dogeminer.player;
+    if (!p) return;
+    if (typeof p.mb === 'number' && p.mb > 180000) p.mb = 180000;
+    if (!announced && typeof p.timeline === 'number' && p.timeline >= 3 && !p.dualWieldDiscovered) {
+      p.dualWieldDiscovered = true;
+      announced = true;
+      showPopup();
+    }
+  }, 2000);
+})();
+`;
+
 /* ---------- 3. assemble ---------- */
 /* FIRST drop references to sibling files that cannot work in a lone file
    (favicons, manifest, bg preload) and fix self-links. This line filter must
@@ -152,7 +219,7 @@ html = html.split('href="../index.html"').join('href="https://dogeminer2-dm6l.on
 html = mustReplace(html, '<script src="../assets/dm2-file-data.js"></script>',
   '<script>window.__DM2_FILE_DATA__=' + dataJson + ';</script>', 'data script tag');
 html = mustReplace(html, '<script src="../assets/dm2-file-shim.js"></script>',
-  '<script>\n' + inlineSafe(shim, 'shim') + '\n</script>\n<script>\n' + mediaPatch + '\n</script>', 'shim script tag');
+  '<script>\n' + inlineSafe(shim, 'shim') + '\n</script>\n<script>\n' + mediaPatch + '\n</script>\n<script>\n' + modPatch + '\n</script>', 'shim script tag');
 html = mustReplace(html, '<script defer src="../assets/play-file-bundle.js"></script>',
   '<script>window.__DM2_RUN_BUNDLE__=function(){\n' + inlineSafe(bundle, 'bundle') + '\n};</script>', 'bundle script tag');
 html = mustReplace(html, '<script src="../dm2-sync.js"></script>',
