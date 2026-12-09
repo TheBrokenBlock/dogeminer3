@@ -1,0 +1,40 @@
+{
+  "file": "dogeminer2-local.html",
+  "totalSize": 75696428,
+  "sha256": "0126324d15b8b89fc90e17d485dabe0066a9c20c18cfdd0adfb5e3298b10459e",
+  "partSize": 10485760,
+  "parts": [
+    {
+      "name": "dogeminer2-local.html.part01",
+      "size": 10485760
+    },
+    {
+      "name": "dogeminer2-local.html.part02",
+      "size": 10485760
+    },
+    {
+      "name": "dogeminer2-local.html.part03",
+      "size": 10485760
+    },
+    {
+      "name": "dogeminer2-local.html.part04",
+      "size": 10485760
+    },
+    {
+      "name": "dogeminer2-local.html.part05",
+      "size": 10485760
+    },
+    {
+      "name": "dogeminer2-local.html.part06",
+      "size": 10485760
+    },
+    {
+      "name": "dogeminer2-local.html.part07",
+      "size": 10485760
+    },
+    {
+      "name": "dogeminer2-local.html.part08",
+      "size": 2296108
+    }
+  ]
+}
