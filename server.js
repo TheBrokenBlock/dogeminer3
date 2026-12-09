@@ -118,10 +118,53 @@ async function api(req, res, url) {
   return reply(404, { error: 'not found' });
 }
 
+/* The single-file download is stored in the repo as ~10 MB parts plus a
+   manifest (GitHub's web-upload limit is 25 MB per file, the whole file is
+   ~76 MB); this reassembles the parts on the fly so the download URL still
+   serves one whole file. Returns false when no manifest exists so the
+   caller falls through to the plain static file. When a manifest exists
+   but a part is missing or the wrong size, it fails loudly instead of
+   serving a corrupt download. */
+const DOWNLOAD_DIR = path.join(PUBLIC, 'download');
+function serveAssembledDownload(req, res) {
+  const manifestPath = path.join(DOWNLOAD_DIR, 'dogeminer2-local.parts.json');
+  if (!fs.existsSync(manifestPath)) return false;
+  let manifest;
+  try { manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')); }
+  catch { res.writeHead(500, { 'Content-Type': 'text/plain' }); res.end('Download parts manifest is unreadable.'); return true; }
+  const partPaths = [];
+  for (const part of manifest.parts || []) {
+    const pp = path.join(DOWNLOAD_DIR, part.name);
+    if (!fs.existsSync(pp) || fs.statSync(pp).size !== part.size) {
+      res.writeHead(500, { 'Content-Type': 'text/plain' });
+      res.end('Download part missing or incomplete: ' + part.name);
+      return true;
+    }
+    partPaths.push(pp);
+  }
+  res.writeHead(200, {
+    'Content-Type': 'text/html; charset=utf-8',
+    'Cache-Control': 'no-cache',
+    'Content-Disposition': 'attachment; filename="dogeminer2-local.html"'
+  });
+  if (req.method === 'HEAD') { res.end(); return true; }
+  let i = 0;
+  const next = () => {
+    if (i >= partPaths.length) return res.end();
+    const st = fs.createReadStream(partPaths[i++]);
+    st.on('error', () => res.destroy());
+    st.pipe(res, { end: false });
+    st.on('end', next);
+  };
+  next();
+  return true;
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   try {
     if (url.pathname.startsWith('/api/')) return await api(req, res, url);
+    if (url.pathname === '/download/dogeminer2-local.html' && (req.method === 'GET' || req.method === 'HEAD') && serveAssembledDownload(req, res)) return;
     let p = decodeURIComponent(url.pathname);
     if (p.endsWith('/')) p += 'index.html';
     let file = path.join(PUBLIC, p);
