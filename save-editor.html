@@ -6,28 +6,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   body { font-family: sans-serif; background: #2b2b2b; color: #eee; margin: 0; padding: 24px; }
-  main { max-width: 900px; margin: 0 auto; }
-  h1 { font-size: 22px; } h2 { font-size: 16px; margin-top: 28px; }
+  main { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 22px; } h2 { font-size: 17px; margin-top: 30px; } h3 { font-size: 15px; margin: 18px 0 6px; }
   .warn { background: #5a1f1f; border: 2px solid #c0392b; border-radius: 10px; padding: 12px 16px; }
   .card { background: #3a3a3a; border: 1px solid #555; border-radius: 10px; padding: 14px 16px; margin-top: 14px; }
   textarea { width: 100%; box-sizing: border-box; background: #1e1e1e; color: #d6ffd6; border: 1px solid #666; border-radius: 6px; font-family: monospace; font-size: 12.5px; padding: 10px; }
-  #editor { height: 380px; }
+  #editor { height: 340px; }
   #paste { height: 90px; color: #ffe9a8; }
   button { padding: 8px 14px; margin: 4px 4px 4px 0; border-radius: 6px; border: 1px solid #8a6d3b; background: #fff9ce; color: #333; cursor: pointer; font-weight: 600; }
   button:disabled { opacity: .45; cursor: default; }
-  input[type="text"], select { padding: 7px; border-radius: 6px; border: 1px solid #666; background: #1e1e1e; color: #eee; }
+  button.small { padding: 4px 9px; font-size: 12.5px; }
+  button.danger { background: #f3c1c1; border-color: #a33; }
+  input[type="text"], input[type="number"], select { padding: 7px; border-radius: 6px; border: 1px solid #666; background: #1e1e1e; color: #eee; }
+  input[type="number"] { width: 150px; }
+  input[type="range"] { vertical-align: middle; }
   .status { min-height: 1.3em; margin: 8px 0; }
   .ok { color: #8be89b; } .err { color: #ff9c9c; } .dim { color: #bbb; font-size: 90%; }
   code { background: #222; padding: 1px 5px; border-radius: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .chip { background: #2e2e2e; border: 1px solid #666; border-radius: 999px; padding: 5px 12px; font-size: 13.5px; }
+  .chip b { color: #ffe9a8; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px 22px; }
+  .field { display: flex; flex-direction: column; gap: 2px; margin: 6px 0; }
+  .field label { font-weight: 600; font-size: 14px; }
+  .field .hint { color: #bbb; font-size: 12.5px; }
+  .check { display: block; margin: 7px 0; font-size: 14.5px; }
+  .check input { transform: scale(1.15); margin-right: 7px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid #4c4c4c; font-size: 14px; vertical-align: middle; }
+  th { color: #ffe9a8; }
+  td input[type="number"] { width: 84px; }
+  .item { background: #333; border: 1px solid #5a5a5a; border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
+  .itemhead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .itemhead .nm { font-weight: 700; font-size: 15px; }
+  .badge { background: #6b5b1e; color: #ffe9a8; border-radius: 4px; padding: 1px 7px; font-size: 12px; font-weight: 700; }
+  .qchip { border-radius: 4px; padding: 1px 7px; font-size: 12px; font-weight: 700; background: #444; }
+  .stats { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; }
+  .stat { display: flex; align-items: center; gap: 6px; font-size: 13.5px; }
+  .stat input[type="number"] { width: 92px; padding: 5px; }
+  .hidden { display: none; }
+  ul.changes { margin: 6px 0 6px 18px; padding: 0; }
+  details summary { cursor: pointer; font-weight: 700; margin-top: 10px; }
 </style>
 </head>
 <body>
 <main>
   <h1>🐕 Dogeminer 2 — Save Editor</h1>
-  <p class="dim">A private, fully offline tool. Everything happens in this page — nothing is uploaded anywhere. It understands the game's own save format (LZString-compressed JSON, the exact variant the game itself writes) and the export files made by the <em>Export save</em> button on the play page.</p>
+  <p class="dim">A private, fully offline tool — nothing is uploaded anywhere. Open a save, change things with the plain-English form below (no JSON knowledge needed), then download the edited save and import it back into the game. The raw JSON is still available at the bottom under “Advanced” if you ever want it.</p>
 
   <div class="warn">
-    <strong>⚠ Warning:</strong> invalid edits <em>can corrupt your save</em> and the game may refuse to load it (or worse, load it weirdly). <strong>Always keep a backup</strong> — export an untouched copy of your save first and keep it somewhere safe before importing an edited one. If an edited save breaks the game, re-import your backup.
+    <strong>⚠ Warning:</strong> invalid edits <em>can corrupt your save</em>. <strong>Always keep a backup</strong> — after opening a save, use the “Download a backup of the original” button first. If an edited save breaks the game, re-import your backup.
   </div>
 
   <h2>1. Open a save</h2>
@@ -40,25 +68,106 @@
     <p>…or paste a <strong>raw save string</strong> (e.g. the value of <code>dogeminer2020</code> from the game's local storage, or a <code>.DOGE</code> download's contents):</p>
     <textarea id="paste" placeholder="Paste the compressed save string here…"></textarea>
     <p>Key name for a pasted string: <input type="text" id="keyname" value="dogeminer2020" size="24">
-      <button id="loadpaste">Decompress pasted string</button></p>
+      <button id="loadpaste">Decompress pasted string</button>
+      <button id="backup" disabled>Download a backup of the original</button></p>
     <p class="status" id="loadstatus"></p>
   </div>
 
-  <h2>2. Edit the save JSON</h2>
+  <div id="formwrap" class="hidden">
+  <h2>2. Edit your save</h2>
+
   <div class="card">
-    <textarea id="editor" placeholder="Decompressed save JSON will appear here…" spellcheck="false"></textarea>
-    <p class="status" id="editstatus"></p>
-    <button id="pretty">Pretty-print</button>
-    <span class="dim" id="saveinfo"></span>
+    <h3 style="margin-top:0">At a glance</h3>
+    <div class="chips" id="glance"></div>
+    <p class="dim" id="saveinfo"></p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Money &amp; lifetime stats</h3>
+    <div class="grid" id="money"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Progress</h3>
+    <div class="grid">
+      <div class="field"><label>Current planet</label>
+        <select id="level"></select>
+        <span class="hint">Where you are right now. 1 Earth · 2 Moon · 3 Mars · 4 Jupiter · 5 Titan.</span></div>
+      <div class="field"><label>Furthest planet reached</label>
+        <select id="maxlevel"></select>
+        <span class="hint">The game uses this for loot tiers and several unlocks. Don't set it lower than your current planet.</span></div>
+      <div class="field"><label>Timeline</label>
+        <input type="number" id="timeline" min="1" step="1">
+        <span class="hint">Which prestige timeline you're on. Starts at 1.</span></div>
+    </div>
+    <h3>Planets unlocked for travel</h3>
+    <div id="locunlock"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Helpers</h3>
+    <p class="dim">How many of each helper you own, and its upgrade tier. Set a count to 0 to remove it. Locked helpers normally need the listed base — the game may re-lock things it thinks you haven't earned.</p>
+    <div style="overflow-x:auto"><table id="helpers"><thead><tr><th>Helper</th><th>Requires</th><th>Count</th><th>Tier</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Pickaxes</h3>
+    <p class="dim">Every pickaxe you own. Edit its stats, <strong>add brand-new stats it never had</strong> (the “Add a stat” row under each one — pick from all 33 stats the game defines), remove stats with the × button, equip it, duplicate it, or remove it entirely. <strong>Tip:</strong> owning two copies of the same pickaxe (equip one, keep the spare) is what unlocks dual wielding — the “Duplicate” button is the easy way.</p>
+    <div id="pickaxes"></div>
+    <p><select id="addpick"></select> <button class="small" id="addpickbtn">Add this pickaxe</button>
+      <span class="dim">New pickaxes start with middle-of-the-range stats for their type; edit them after adding.</span></p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Fortunes</h3>
+    <p class="dim">Your passive fortune items. Same deal: edit stats, add new stats, duplicate, remove, or add whole new fortunes.</p>
+    <div id="fortunes"></div>
+    <p><select id="addfort"></select> <button class="small" id="addfortbtn">Add this fortune</button></p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Mystery Box</h3>
+    <div class="grid">
+      <div class="field"><label>Total boxes opened</label><input type="number" id="mbtot" min="0" step="1"><span class="hint">Lifetime counter (mbtot).</span></div>
+      <div class="field"><label>Boxes toward the 2X reward</label><input type="number" id="mbnum" min="0" max="10" step="1"><span class="hint">Every 10th box gives double rewards. Set to 9 and your next box is the double one… roughly — the game also tracks a timer we leave alone.</span></div>
+    </div>
+    <label class="check"><input type="checkbox" id="mbfound"> Mystery Box has been found/unlocked (mbfound)</label>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Unlocks &amp; one-time flags</h3>
+    <div id="flags"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Settings</h3>
+    <div id="settings"></div>
+    <h3>Volumes</h3>
+    <div class="grid" id="volumes"></div>
+  </div>
   </div>
 
   <h2>3. Get your edited save</h2>
   <div class="card">
-    <button id="download" disabled>Download new export file</button>
-    <button id="copystr" disabled>Copy compressed string</button>
+    <div id="changes" class="dim">Open a save first — a list of everything you changed will appear here before you download.</div>
+    <p>
+      <button id="download" disabled>Download new export file</button>
+      <button id="copystr" disabled>Copy compressed string</button>
+    </p>
     <p class="dim">The downloaded file is in the same format as the play page's Export, so you can import it there with <em>Import save from a file</em>. If you opened an export file, its other save keys are carried over untouched — only the key you edited changes. The compressed string is re-encoded with <code>LZString.compressToBase64</code>, the exact format the game itself writes.</p>
     <p class="status" id="outstatus"></p>
   </div>
+
+  <details>
+    <summary>Advanced: raw JSON</summary>
+    <div class="card">
+      <textarea id="editor" placeholder="Decompressed save JSON will appear here…" spellcheck="false"></textarea>
+      <p class="status" id="editstatus"></p>
+      <button id="pretty">Pretty-print</button>
+      <button id="reloadform">Reload form from JSON</button>
+      <span class="dim">Form edits update this JSON automatically. If you edit the JSON by hand, use “Reload form from JSON” to push it back into the form.</span>
+    </div>
+  </details>
 </main>
 
 <script>/* LZString 1.5.0 (pieroxy/lz-string, MIT) — vendored inline so this file works offline.
@@ -66,64 +175,461 @@
 var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",e={};function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}var i={compressToBase64:function(r){if(null==r)return"";var n=i._compress(r,6,function(r){return o.charAt(r)});switch(n.length%4){default:case 0:return n;case 1:return n+"===";case 2:return n+"==";case 3:return n+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(n){return t(o,r.charAt(n))})},compressToUTF16:function(o){return null==o?"":i._compress(o,15,function(o){return r(o+32)})+" "},decompressFromUTF16:function(r){return null==r?"":""==r?null:i._decompress(r.length,16384,function(o){return r.charCodeAt(o)-32})},compressToUint8Array:function(r){for(var o=i.compress(r),n=new Uint8Array(2*o.length),e=0,t=o.length;e<t;e++){var s=o.charCodeAt(e);n[2*e]=s>>>8,n[2*e+1]=s%256}return n},decompressFromUint8Array:function(o){if(null==o)return i.decompress(o);for(var n=new Array(o.length/2),e=0,t=n.length;e<t;e++)n[e]=256*o[2*e]+o[2*e+1];var s=[];return n.forEach(function(o){s.push(r(o))}),i.decompress(s.join(""))},compressToEncodedURIComponent:function(r){return null==r?"":i._compress(r,6,function(r){return n.charAt(r)})},decompressFromEncodedURIComponent:function(r){return null==r?"":""==r?null:(r=r.replace(/ /g,"+"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))},compress:function(o){return i._compress(o,16,function(o){return r(o)})},_compress:function(r,o,n){if(null==r)return"";var e,t,i,s={},u={},a="",p="",c="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i),Object.prototype.hasOwnProperty.call(s,a)||(s[a]=f++,u[a]=!0),p=c+a,Object.prototype.hasOwnProperty.call(s,p))c=p;else{if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++),s[p]=f++,c=String(a)}if(""!==c){if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==o-1){d.push(n(m));break}v++}return d.join("")},decompress:function(r){return null==r?"":""==r?null:i._decompress(r.length,32768,function(o){return r.charCodeAt(o)})},_decompress:function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow(2,2),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 2:return""}for(l[3]=c,i=c,v.push(c);;){if(g.index>o)return"";for(s=0,a=Math.pow(2,d),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(c=s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[c])m=l[c];else{if(c!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),i=m,0==--f&&(f=Math.pow(2,d),d++)}}};return i}();"function"==typeof define&&define.amd?define(function(){return LZString}):"undefined"!=typeof module&&null!=module?module.exports=LZString:"undefined"!=typeof angular&&null!=angular&&angular.module("LZString",[]).factory("LZString",function(){return LZString});
 </script>
 <script>
+var TABLES = {"pickaxes":{"pickaxepaw":{"n":"Paw","q":0,"a":{"click":[1.0,1.0]}},"pickaxeeguitar":{"n":"Electric Guitar","q":3,"a":{"click":[69.0,95.0],"luck":[30.0,40.0],"wow":[20.0,25.0],"loot":[25.0,35.0]}},"pickaxeislandstatue":{"n":"Portable Easter Island Statue","q":3,"a":{"click":[99.0,129.0],"wow":[11.0,15.0],"loot":[10.0,15.0],"spirit":[765.0,964.0]}},"pickaxe1":{"n":"Normal Pickaxe","q":0,"a":{"click":[1.0,1.0]}},"pickaxe2":{"n":"Stronger Pickaxe","q":0,"a":{"click":[3.0,3.0],"loot":[4.0,9.0]}},"pickaxelucky":{"n":"Lucky Pickaxe","q":1,"a":{"click":[1.0,1.0],"luck":[4.0,9.0],"happy":[5.0,35.0]}},"pickaxe3":{"n":"Golden Pickaxe","q":1,"a":{"click":[2.0,2.0],"luck":[2.0,7.0],"mystery":[5.0,8.0],"happy":[15.0,60.0]}},"pickaxeluckygold":{"n":"Lucky Golden Pickaxe","q":1,"a":{"click":[2.0,2.0],"wow":[5.0,10.0],"luck":[5.0,12.0],"karma":[100.0,1000001.0],"happy":[55.0,125.0]}},"pickaxe4":{"n":"T.A.R.P.I.S.","q":3,"a":{"click":[1.0,1.0],"luck":[10.0,60.0],"crit":[6.0,14.0],"discipline":[31.0,88.0],"mystery":[25.0,125.0],"happy":[50.0,150.0]}},"pickaxe5":{"n":"GPU-Pickaxe","q":3,"a":{"click":[1.0,1.0],"crit":[15.0,30.0],"loot":[15.0,35.0],"karma":[100.0,10001.0]}},"pickaxesli":{"n":"Dual GPU-Pickaxe","q":3,"a":{"click":[1.0,1.0],"crit":[20.0,35.0],"highground":[22.0,44.0],"loot":[35.0,45.0],"karma":[200.0,100001.0]}},"pickaxeslioc":{"n":"Dual GPU-Pickaxe OC","q":4,"a":{"click":[1.0,1.0],"crit":[30.0,38.0],"loot":[33.0,75.0],"highground":[22.0,44.0],"karma":[100.0,100001.0]}},"pickaxe6":{"n":"Rocket Powered GPU-Pickaxe","q":4,"a":{"click":[1.0,1.0],"crit":[35.0,50.0],"wow":[10.0,30.0],"loot":[33.0,75.0],"luck":[33.0,75.0]}},"pickaxe7":{"n":"Purple Lollipop","q":2,"a":{"click":[1.0,1.0],"luck":[12.0,65.0],"mystery":[35.0,69.0],"happy":[22.0,101.0],"sad":[111.0,333.0],"wow":[10.0,15.0]}},"pickaxelolligreen":{"n":"Green Lollipop","q":1,"a":{"click":[1.0,1.0],"luck":[1.0,65.0],"mystery":[35.0,69.0],"happy":[22.0,101.0],"sad":[111.0,333.0]}},"pickaxelollired":{"n":"Red Lollipop","q":0,"a":{"click":[1.0,1.0],"luck":[1.0,65.0],"mystery":[35.0,69.0],"happy":[22.0,101.0],"sad":[111.0,333.0]}},"pickaxe8":{"n":"Cod of Duty","q":2,"a":{"click":[1.0,1.0],"crit":[5.0,9.0],"wow":[10.0,20.0],"sad":[111.0,333.0],"loot":[33.0,66.0],"luck":[33.0,66.0]}},"pickaxe9":{"n":"Live Rocket","q":3,"a":{"click":[1.0,1.0],"luck":[25.0,50.0],"highground":[11.0,34.0],"happy":[99.0,399.0]}},"pickaxeusedrocket":{"n":"Used Rocket","q":1,"a":{"click":[1.0,1.0],"sad":[50.0,250.0],"wow":[1.0,12.0]}},"pickaxe10":{"n":"Cool Glowstick","q":0,"a":{"click":[1.0,1.0],"crit":[15.0,20.0],"mystery":[25.0,55.0],"wow":[9.0,14.0],"loot":[33.0,66.0]}},"pickaxe11":{"n":"Strange Glowstick","q":1,"a":{"click":[1.0,1.0],"crit":[22.0,30.0],"luck":[22.0,66.0],"mystery":[25.0,55.0],"wow":[12.0,20.0]}},"pickaxe12":{"n":"Party Pickaxe","q":2,"a":{"click":[1.0,1.0],"luck":[1.0,66.0],"mystery":[55.0,125.0],"wow":[11.0,25.0],"loot":[44.0,77.0]}},"pickaxe13":{"n":"F.E.L.P.S.","q":3,"a":{"click":[1.0,1.0],"crit":[15.0,20.0],"mystery":[77.0,148.0],"wow":[10.0,19.0],"luck":[1.0,76.0],"happy":[22.0,101.0],"sad":[111.0,333.0]}},"pickaxeaxe":{"n":"Battle-Axe","q":2,"a":{"click":[1.0,100.0],"crit":[5.0,25.0],"wow":[10.0,20.0]}},"pickaxesharpaxe":{"n":"Sharpened Battle-Axe","q":3,"a":{"click":[1.0,100.0],"crit":[5.0,25.0],"wow":[15.0,25.0]}},"pickaxebone":{"n":"Fashioned Bone-Axe","q":0,"a":{"click":[1.0,4.0],"crit":[5.0,20.0],"wow":[7.0,14.0]}},"pickaxesticks":{"n":"Crude Stick-Axe","q":0,"a":{"click":[2.0,2.0]}},"pickaxegoldenhammer":{"n":"Hammer of Boom","q":4,"a":{"click":[666.0,1000.0],"dps":[900.0,1000.0],"happy":[1.0,1000.0],"loot":[50.0,80.0],"luck":[50.0,80.0]}},"pickaxerocketaxe":{"n":"Rocket-Powered Battle-Axe","q":3,"a":{"click":[1.0,300.0],"crit":[25.0,32.0],"freedom":[1.0,1000.0]}},"pickaxenitrorocketaxe":{"n":"Nitro-Fueled Rocket-Axe","q":4,"a":{"click":[1.0,1000.0],"crit":[27.0,37.0],"freedom":[1.0,1000.0],"loot":[50.0,80.0],"luck":[50.0,80.0]}},"pickaxesticky":{"n":"Sticky Glowstick","q":2,"a":{"click":[1.0,1.0],"crit":[15.0,35.0],"mystery":[50.0,120.0],"wow":[10.0,20.0]}},"pickaxesmelly":{"n":"Smelly Glowstick","q":3,"a":{"click":[1.0,1.0],"crit":[5.0,41.0],"luck":[44.0,66.0],"mystery":[30.0,90.0],"wow":[10.0,19.0]}},"pickaxemagma":{"n":"Superheated Magmastick","q":3,"a":{"click":[1.0,200.0],"mystery":[66.0,140.0],"wow":[35.0,80.0]}},"pickaxebonegreen":{"n":"Improved Bone-Axe","q":1,"a":{"click":[1.0,2.0],"crit":[5.0,10.0],"wow":[10.0,19.0]}},"pickaxegoldenbone":{"n":"Golden Bone-Axe","q":2,"a":{"click":[1.0,15.0],"luck":[15.0,66.0],"loot":[15.0,55.0]}},"pickaxecruderocket":{"n":"Crude Rocket-Axe","q":3,"a":{"click":[1.0,30.0],"crit":[1.0,30.0]}},"pickaxenuke":{"n":"Nuclear-Tipped Rocket","q":3,"a":{"click":[1.0,200.0],"luck":[30.0,75.0],"wow":[30.0,68.0],"highground":[88.0,143.0],"freedom":[260.0,1555.0],"loot":[15.0,55.0]}},"pickaxebronze":{"n":"Bronze Pickaxe","q":0,"a":{"click":[1.0,3.0],"luck":[2.0,7.0],"dancing":[1.0,100.0],"discipline":[1.0,100.0]}},"pickaxeblue":{"n":"Blue Pickaxe","q":1,"a":{"click":[1.0,5.0],"discipline":[1.0,100.0],"crit":[1.0,15.0]}},"pickaxecoin":{"n":"Fashioned Coin-Axe","q":0,"a":{"click":[1.0,10.0],"sad":[1.0,300.0]}},"pickaxemartian":{"n":"Martian Pickaxe","q":0,"a":{"click":[1.0,100.0],"dancing":[1.0,600.0],"loot":[15.0,55.0]}},"pickaxemoonrock":{"n":"Moon Rock-Axe","q":0,"a":{"click":[1.0,12.0],"crit":[1.0,15.0]}},"pickaxecloud":{"n":"Cloud-Axe","q":0,"a":{"click":[1.0,500.0],"crit":[5.0,20.0]}},"pickaxerecord":{"n":"Broken Record-Axe","q":1,"a":{"click":[1.0,100.0],"dancing":[10.0,600.0],"luck":[1.0,65.0]}},"pickaxegoldenrecord":{"n":"Golden Record-Axe","q":3,"a":{"click":[10.0,200.0],"dancing":[10.0,800.0],"luck":[35.0,90.0],"loot":[15.0,55.0]}},"pickaxedrill":{"n":"Huge Drill","q":1,"a":{"click":[5.0,50.0],"freedom":[15.0,1500.0],"wow":[10.0,26.0]}},"pickaxegoldendrill":{"n":"Huge Golden Drill","q":3,"a":{"click":[1.0,400.0],"happy":[1.0,300.0],"freedom":[15.0,1500.0],"wow":[25.0,60.0],"loot":[15.0,55.0]}},"pickaxegoldensmall":{"n":"Gold-Bronze Pickaxe","q":3,"a":{"click":[1.0,200.0],"happy":[1.0,300.0],"luck":[20.0,55.0]}},"pickaxecarbine":{"n":"Gas Carbine","q":2,"a":{"click":[1.0,25.0],"angry":[1.0,300.0],"luck":[1.0,70.0],"freedom":[1.0,421.0],"defkit":[1.0,1.0]}},"pickaxestaff":{"n":"Staff of the SunDoge","q":3,"a":{"dpsp":[10.0,15.0]}},"pickaxestaffascended":{"n":"Ascended Staff of the SunDoge","q":4,"a":{"dpsp":[100.0,150.0]}},"pickaxesmalldrill":{"n":"Unstable Drill","q":1,"a":{"click":[1.0,25.0],"freedom":[1.0,5.0]}},"pickaxedagger":{"n":"Gold-Bronzed Dagger","q":1,"a":{"click":[1.0,100.0],"crit":[10.0,25.0],"wow":[20.0,25.0]}},"pickaxeknife":{"n":"Tactical Knife","q":1,"a":{"click":[1.0,100.0],"crit":[10.0,25.0],"wow":[20.0,25.0],"loot":[15.0,55.0],"luck":[15.0,55.0]}},"pickaxebarbell":{"n":"Barbell","q":1,"a":{"click":[1.0,25.0],"gains":[55.0,110.0],"loot":[15.0,25.0],"luck":[15.0,25.0]}},"pickaxebarbell2":{"n":"Loaded Barbell","q":2,"a":{"click":[20.0,40.0],"gains":[51.0,120.0],"loot":[25.0,55.0],"luck":[25.0,55.0]}},"pickaxebarbell3":{"n":"Very Loaded Barbell","q":3,"a":{"click":[44.0,55.0],"gains":[50.0,1120.0],"loot":[55.0,65.0],"luck":[55.0,65.0]}},"pickaxesaw":{"n":"Improvised Saw-Axe","q":1,"a":{"click":[5.0,50.0],"crit":[5.0,10.0],"wow":[10.0,19.0]}},"pickaxesaw2":{"n":"Improved Saw-Axe","q":2,"a":{"click":[25.0,100.0],"crit":[10.0,20.0],"wow":[15.0,25.0]}},"pickaxesaw3":{"n":"Very Improved Saw-Axe","q":4,"a":{"click":[100.0,1000.0],"crit":[15.0,30.0],"wow":[20.0,30.0],"loot":[25.0,55.0],"luck":[25.0,55.0]}},"pickaxefireaxe":{"n":"Firefighter's Axe","q":1,"a":{"click":[2.0,30.0],"crit":[5.0,10.0],"wow":[10.0,19.0],"freedom":[5.0,15.0],"highground":[34.0,77.0]}},"pickaxefireaxegold":{"n":"Gold-Tipped FireAxe","q":2,"a":{"click":[2.0,30.0],"crit":[5.0,10.0],"wow":[10.0,19.0],"freedom":[1.0,5.0],"highground":[88.0,143.0],"loot":[25.0,45.0],"luck":[25.0,45.0]}},"pickaxegoldsword":{"n":"The Golden Avenger","q":2,"a":{"click":[2.0,15.0],"crit":[5.0,10.0],"wow":[11.0,22.0],"mystery":[66.0,140.0],"karma":[20.0,45000.0],"lives":[1.0,4.0]}},"pickaxediamondsword":{"n":"The Diamond Avenger","q":3,"a":{"click":[2.0,15.0],"crit":[15.0,15.0],"wow":[15.0,35.0],"mystery":[66.0,140.0],"karma":[20.0,45000.0],"lives":[1.0,4.0],"loot":[48.0,75.0],"luck":[48.0,75.0]}},"pickaxesupersword":{"n":"The Superior Avenger","q":4,"a":{"click":[20000.0,44000.0],"crit":[33.0,44.0],"mystery":[1000.0,25000.0],"loot":[75.0,85.0],"luck":[75.0,85.0]}},"pickaxecleaver":{"n":"Meat Cleaver","q":0,"a":{"click":[2.0,15.0],"luck":[2.0,50.0],"discipline":[1.0,130.0],"angry":[2.0,150.0]}},"pickaxecleavergold":{"n":"Golden Meat Cleaver","q":1,"a":{"click":[15.0,33.0],"luck":[5.0,50.0],"wow":[5.0,15.0],"discipline":[5.0,130.0],"mystery":[150.0,3500.0]}},"pickaxebighammer":{"n":"Hammer of Smashing","q":2,"a":{"click":[2.0,15.0],"wow":[11.0,22.0],"luck":[2.0,50.0],"mystery":[66.0,140.0],"angry":[2.0,150.0]}},"pickaxebighammer2":{"n":"Hammer of Destruction","q":4,"a":{"click":[2.0,15.0],"wow":[22.0,44.0],"luck":[15.0,88.0],"mystery":[1000.0,3000.0],"angry":[25.0,3000.0]}},"pickaxebigaxe":{"n":"Axe of Greatness","q":3,"a":{"click":[2.0,15.0],"wow":[11.0,22.0],"luck":[2.0,50.0],"mystery":[66.0,140.0],"angry":[2.0,150.0]}},"pickaxebigaxe2":{"n":"Axe of Magnificence","q":4,"a":{"click":[2.0,15.0],"wow":[22.0,44.0],"luck":[15.0,88.0],"mystery":[1000.0,3000.0],"angry":[25.0,3000.0]}},"pickaxeshotgun":{"n":"Pump Shotgun","q":2,"a":{"click":[1.0,25.0],"luck":[1.0,70.0],"wow":[1.0,70.0],"freedom":[1.0,421.0]}},"pickaxerick":{"n":"Pickaxe Rick","q":2,"a":{"click":[1.0,25.0],"luck":[1.0,70.0],"wow":[1.0,70.0],"happy":[1.0,421.0],"loot":[5.0,60.0]}},"pickaxelightaxe":{"n":"Light-blade Pickaxe","q":3,"a":{"click":[1.0,25.0],"dps":[50.0,250.0],"loot":[66.0,140.0],"mystery":[66.0,140.0],"highground":[15.0,99.0]}},"pickaxeancient":{"n":"Ancient Golden Axe","q":1,"a":{"click":[2.0,15.0],"loot":[10.0,25.0],"mystery":[66.0,140.0],"karma":[20.0,45000.0]}},"pickaxemodern":{"n":"Modern High-Tech Pickaxe","q":1,"a":{"click":[3.0,16.0],"crit":[5.0,10.0],"wow":[10.0,19.0],"luck":[10.0,19.0],"happy":[150.0,200.0]}},"pickaxexmastree":{"n":"Dogecorated Christmas Tree","q":2,"a":{"click":[33.0,45.0],"luck":[10.0,75.0],"wow":[15.0,25.0],"loot":[75.0,160.0],"spirit":[10.0,133.0]}},"pickaxeredcane":{"n":"Red Candy Cane","q":1,"a":{"click":[2.0,5.0],"luck":[10.0,75.0],"wow":[15.0,25.0],"loot":[75.0,160.0],"spirit":[10.0,133.0]}},"pickaxepinkcane":{"n":"Pinkest Candy Cane","q":3,"a":{"click":[125.0,255.0],"luck":[10.0,75.0],"wow":[15.0,25.0],"spirit":[200.0,420.0]}},"pickaxepoolnoodle":{"n":"Pool Noodle","q":1,"a":{"click":[3.0,17.0],"luck":[16.0,68.0],"loot":[16.0,57.0],"wow":[10.0,49.0]}},"pickaxecactus":{"n":"Potted Cactus","q":1,"a":{"click":[3.0,17.0],"luck":[7.0,22.0],"loot":[7.0,22.0],"wow":[5.0,19.0]}},"pickaxebigboot":{"n":"Das Big Boot","q":2,"a":{"click":[25.0,38.0],"wow":[10.0,49.0],"crit":[8.0,19.0],"mystery":[69.0,169.0]}},"pickaxesunscepter":{"n":"Scepter De La Sol","q":2,"a":{"click":[3.0,17.0],"luck":[16.0,68.0],"loot":[16.0,57.0],"wow":[10.0,49.0],"crit":[7.0,17.0],"karma":[49.0,70.0]}},"pickaxefryingpan":{"n":"Large Frying Pan","q":2,"a":{"click":[30.0,47.0],"wow":[10.0,49.0],"persec":[9.0,15.0],"cooking":[11.0,26.0]}},"pickaxebunny":{"n":"Tasty Easter Bunny Pickaxe","q":1,"a":{"click":[15.0,47.0],"loot":[10.0,25.0],"luck":[10.0,25.0],"spirit":[21.0,89.0]}},"pickaxebasket":{"n":"Easter Basket","q":3,"a":{"click":[47.0,72.0],"luck":[20.0,29.0],"wow":[21.0,29.0],"loot":[20.0,29.0],"spirit":[333.0,666.0]}},"pickaxecandlepick":{"n":"Easter Candle","q":1,"a":{"click":[25.0,35.0],"luck":[10.0,15.0],"wow":[11.0,15.0],"loot":[10.0,15.0],"spirit":[10.0,133.0]}},"pickaxebroom":{"n":"Witch Broom","q":2,"a":{"click":[33.0,120.0],"luck":[10.0,15.0],"wow":[10.0,20.0],"spirit":[200.0,420.0]}},"pickaxebatwand":{"n":"Bat on a Stick","q":1,"a":{"click":[33.0,45.0],"luck":[6.0,15.0],"wow":[5.0,15.0],"loot":[25.0,35.0],"spirit":[44.0,133.0]}},"pickaxewand":{"n":"Old Magic Wand","q":2,"a":{"click":[4.0,5.0],"luck":[10.0,25.0],"wow":[15.0,25.0],"loot":[15.0,25.0],"spirit":[10.0,133.0]}}},"fortunes":{"fortune1":{"n":"Bronze Doge Fortune","q":0,"a":{}},"fortune2":{"n":"Silver Doge Fortune","q":1,"a":{}},"fortune3":{"n":"Golden Doge Fortune","q":2,"a":{}},"fortune4":{"n":"Snoop Fortune","q":4,"a":{}},"fortune5":{"n":"Sagan of the Universe","q":4,"a":{}},"fortune6":{"n":"Coinminator","q":3,"a":{}},"fortune7":{"n":"Kirk of the Mountain","q":3,"a":{}},"fortune8":{"n":"Bronze Moon Fortune","q":1,"a":{}},"fortune9":{"n":"Silver Moon Fortune","q":2,"a":{}},"fortune10":{"n":"Golden Moon Fortune","q":3,"a":{}},"fortune11":{"n":"Bronze Mars Fortune","q":1,"a":{}},"fortune12":{"n":"Silver Mars Fortune","q":2,"a":{}},"fortune13":{"n":"Golden Mars Fortune","q":3,"a":{}},"fortuneflying":{"n":"Star Doge Fortune","q":2,"a":{}},"fortunesweet":{"n":"Fortune of the Sweet","q":0,"a":{}},"fortuneflight":{"n":"Fortune of Rocket Flight","q":2,"a":{"rockets":[5.0,5.0],"loot":[16.0,16.0],"mystery":[42.0,42.0]}},"fortunecool":{"n":"Fortune of the Baller","q":1,"a":{}},"fortuneparty":{"n":"Party Fortune","q":1,"a":{}},"fortuneeuphoria":{"n":"Fortune of Euphoria","q":1,"a":{}},"fortunekittens":{"n":"Kitten Tribute Fortune","q":1,"a":{}},"fortuneunknown":{"n":"Unknown Fortune","q":3,"a":{"mystery":[100.0,100000.0]}},"fortuneaxes":{"n":"Fortune of the Pickaxe","q":0,"a":{}},"fortunedisco":{"n":"Disco Fortune","q":1,"a":{}},"fortunebling":{"n":"Fortune of the Đ","q":2,"a":{}},"fortunewebs":{"n":"Fortune of Fast Interwebs","q":1,"a":{}},"fortunelaser":{"n":"Laser Fortune","q":2,"a":{}},"fortunecunning":{"n":"Fortune of Cunning","q":1,"a":{}},"fortunesignal":{"n":"Fortune of Unstoppable Signals","q":1,"a":{}},"fortunewoof":{"n":"Fortune of Woof","q":0,"a":{}},"fortunelion":{"n":"Fortune of the Lion","q":3,"a":{}},"fortuneequation":{"n":"Equation Matrix Fortune","q":0,"a":{}},"fortuneblue":{"n":"Fortune of Blue Flames","q":2,"a":{}},"fortuneastro":{"n":"Fortune of the AstroDoge","q":2,"a":{}},"fortunecollar":{"n":"Collar of Stone Fortune","q":1,"a":{}},"fortunesupreme":{"n":"Supreme Doge Fortune","q":3,"a":{}},"fortunederpy":{"n":"Fortune of Derp","q":0,"a":{}},"fortunevengeance":{"n":"Fortune of Vengeance","q":2,"a":{}},"fortunerecord":{"n":"Broken Record Fortune","q":0,"a":{}},"fortuneharmony":{"n":"Fortune of Harmony","q":1,"a":{}},"fortunenuclear":{"n":"Fortune of Radiation","q":1,"a":{}},"fortunehammer":{"n":"Fortune of Might","q":3,"a":{}},"fortuneantique":{"n":"Antique Doge Fortune","q":3,"a":{}},"fortuneshibe":{"n":"Fortune of the Shibe","q":2,"a":{}},"fortunediesel":{"n":"Fortune of Diesel","q":2,"a":{}},"fortuneinsulate":{"n":"Fortune of Insulation","q":0,"a":{}},"fortuneobedience":{"n":"Fortune of Obedience","q":0,"a":{}},"fortuneplanet":{"n":"Fortune of the Planet","q":2,"a":{}},"fortunebalance":{"n":"Fortune of Balance","q":1,"a":{}},"fortunemysterybox":{"n":"Mystery Box","q":2,"a":{}},"fortuneemerald":{"n":"Emerald Doge Fortune","q":4,"a":{"persec":[44.0,66.0],"crit":[1.0,5.0]}},"fortunehero":{"n":"Hero Cape","q":3,"a":{}},"fortuneilluminati":{"n":"Fortune of the Watchers","q":1,"a":{}},"fortunering":{"n":"Ring of Doge","q":4,"a":{"persec":[50.0,150.0],"income":[5.0,15.0],"crit":[2.0,6.0]}},"fortunecam":{"n":"The Camera","q":2,"a":{}},"fortunesuper1":{"n":"Super Fortune","q":4,"a":{}},"fortunediawow":{"n":"D.I.A. Badge (Wow)","q":2,"a":{"wow":[75.0,75.0]}},"fortunedialuck":{"n":"D.I.A. Badge (Luck)","q":2,"a":{"luck":[75.0,75.0]}},"fortunedialoot":{"n":"D.I.A. Badge (Loot)","q":2,"a":{"loot":[75.0,75.0]}},"fortunering2":{"n":"Ring of D-struction","q":2,"a":{}},"fortunedbox":{"n":"Mysterious Diamond Box","q":3,"a":{}},"fortunesupreme1":{"n":"Very Golden Doge Fortune","q":2,"a":{}},"fortunesupreme2":{"n":"Diamond Doge Fortune","q":3,"a":{}},"fortunesupreme3":{"n":"Special Doge Fortune","q":4,"a":{}},"fortunepbdg":{"n":"Badge of Patronage","q":4,"a":{"patronage":[100.0,100.0],"loot":[15.0,15.0],"luck":[15.0,15.0],"wow":[15.0,15.0]}},"fortunespecbars":{"n":"Special Non-Gold Bars","q":4,"a":{}},"fortunegldrkt":{"n":"Golden Rocket Fortune","q":1,"a":{}},"fortunedmndrkt":{"n":"Diamond Rocket Fortune","q":2,"a":{}},"fortunering3":{"n":"Ring of Good Boyes","q":1,"a":{}},"fortunedragon":{"n":"Mythic DogeDragon Sigil","q":2,"a":{}},"fortuneneedle":{"n":"Needle Fortune of Healing","q":1,"a":{}},"fortunepin1":{"n":"Magic Planet Pin","q":1,"a":{}},"fortunepin2":{"n":"Stormy Magic Planet Pin","q":3,"a":{}},"fortunepin3":{"n":"Dimensional Ripping Planet Pin","q":4,"a":{}},"fortunechunk":{"n":"Chunk of Molten Rock","q":1,"a":{}},"fortunestone":{"n":"Dogefinity Stone","q":4,"a":{}},"fortunedmnd":{"n":"Very Large Diamond","q":3,"a":{}},"fortunecndy":{"n":"Piece of Candy","q":1,"a":{}},"fortunebean":{"n":"Magic Golden Bean","q":1,"a":{}},"fortunejelly":{"n":"Cake of Jelly","q":1,"a":{}},"fortunebombshll":{"n":"Ancient Munitions Shell","q":1,"a":{}},"fortuneshld":{"n":"Fortification Fortune","q":3,"a":{}},"fortunescream":{"n":"Screaming Man Fortune","q":2,"a":{}},"fortunechart":{"n":"Ancient Star Chart","q":2,"a":{}},"fortunestone1":{"n":"A Dogfinity Stone","q":4,"a":{}},"fortunestone2":{"n":"A Dogfinity Stone","q":4,"a":{}},"fortunesnow":{"n":"A Pristine Snowflake","q":2,"a":{}},"fortunemball":{"n":"Molten Ball of Lava","q":3,"a":{}},"fortuneflowers":{"n":"A Bouquet of Flowers","q":1,"a":{}},"fortunefist":{"n":"Fortune of The Brofist","q":3,"a":{}},"fortunehat":{"n":"A Wizards Hat","q":2,"a":{}},"fortunerobe":{"n":"Wizard Robe","q":2,"a":{}},"fortunememes":{"n":"Book of Memes","q":1,"a":{}},"fortunepaper":{"n":"An empty parchment","q":0,"a":{}},"fortuneemptybottle":{"n":"Empty Bottle","q":0,"a":{}},"fortunefullbottle":{"n":"Filled Bottle","q":1,"a":{}},"fortunegoldscales":{"n":"Golden Scales","q":3,"a":{}},"fortunereallyscales":{"n":"Harder Scales","q":4,"a":{}},"fortunegoldwood":{"n":"Glowing piece of Wood-Gold","q":2,"a":{}},"fortuneessence":{"n":"Strange Purple Essence","q":3,"a":{}},"fortunesmalldrill":{"n":"Pencil-size Specialized Drill","q":2,"a":{}},"fortunemap2":{"n":"Dogecoin Mining Site Map","q":0,"a":{}},"fortuneredgem":{"n":"Enchanted Red Gem","q":3,"a":{}},"fortuneyellowgem":{"n":"Enchanted Yellow Gem","q":3,"a":{}},"fortunegreengem":{"n":"Enchanted Green Gem","q":3,"a":{}},"fortunelargegem":{"n":"Huge Enchanted Green Gem","q":4,"a":{}},"fortuneworncoin":{"n":"Old Worn Coin","q":1,"a":{}},"fortuneemptysalt":{"n":"Empty Salt Shaker","q":1,"a":{}},"fortunegunther":{"n":"Fortune of Günther","q":2,"a":{}},"fortunexmascoin":{"n":"Holiday Coin","q":0,"a":{"happy":[100.0,400.0],"charity":[100.0,400.0]}},"fortunebabydoge":{"n":"Spirit of Baby Doge","q":1,"a":{"wow":[10.0,17.0],"luck":[10.0,17.0],"spirit":[50.0,419.0]}},"fortunedanktruck":{"n":"Truck of Musk","q":2,"a":{}},"fortunedogecola":{"n":"Delivery of Doge Holiday-Drinks","q":2,"a":{}},"fortunedogegrinch":{"n":"Captured Doge-Grinch","q":1,"a":{}},"fortunesantashobbe":{"n":"Special portrait of Santa","q":3,"a":{}},"fortuneelfdoge":{"n":"Helpful Doge-Elf","q":1,"a":{}},"fortunestonedoge":{"n":"Stone Doge Fortune","q":2,"a":{"wow":[10.0,17.0],"luck":[10.0,17.0],"spirit":[50.0,365.0]}},"fortuneeasterfire":{"n":"Osterfeuer Fortune","q":1,"a":{"wow":[4.0,10.0],"luck":[4.0,10.0],"spirit":[20.0,250.0]}},"fortuneeasterfntn":{"n":"Easter Fountain Fortune","q":2,"a":{"wow":[10.0,15.0],"luck":[10.0,15.0],"spirit":[110.0,400.0]}},"fortuneeggbskt":{"n":"Basket of Colored Eggs","q":1,"a":{"wow":[4.0,10.0],"luck":[4.0,10.0],"spirit":[20.0,250.0]}},"fortunebronzeegg":{"n":"Bronze Dogecoin Egg","q":2,"a":{"wow":[5.0,11.0],"luck":[5.0,11.0],"spirit":[90.0,300.0],"mystery":[200.0,800.0]}},"fortuneeasterisland":{"n":"Small Easter Island Map","q":1,"a":{"wow":[5.0,10.0],"luck":[5.0,10.0],"spirit":[90.0,270.0],"mystery":[100.0,600.0]}},"fortuneflowerbasket":{"n":"Easter Flower Basket","q":0,"a":{"luck":[5.0,11.0],"spirit":[90.0,300.0],"love":[70.0,125.0]}},"fortunerainbowegg":{"n":"Rainbow Dogecoin Egg","q":2,"a":{"wow":[6.0,12.0],"luck":[6.0,12.0],"spirit":[100.0,400.0],"mystery":[300.0,900.0]}},"fortunesilveregg":{"n":"Silver Dogecoin Egg","q":1,"a":{"wow":[5.0,11.0],"luck":[5.0,11.0],"spirit":[90.0,300.0],"karma":[200.0,800.0]}},"fortunebrain":{"n":"Zombie Brain Sample","q":1,"a":{"wow":[10.0,20.0],"loot":[15.0,25.0],"charity":[100.0,400.0],"spirit":[50.0,90.0]}},"fortunemonster":{"n":"Monster Container","q":2,"a":{"wow":[10.0,20.0],"luck":[20.0,30.0],"loot":[20.0,30.0],"spirit":[120.0,419.0]}},"fortunemummy":{"n":"Mummified Rapper Figurine","q":2,"a":{"wow":[10.0,20.0],"luck":[20.0,30.0],"loot":[20.0,30.0],"spirit":[120.0,419.0]}},"fortunewitchrune":{"n":"Witches' Rune Stone","q":2,"a":{}},"fortuneapple":{"n":"Poisoned Apple","q":1,"a":{"luck":[20.0,30.0],"loot":[20.0,30.0],"spirit":[120.0,419.0]}}},"helpers":{"1":{"n":"Mining Shibe","lock":null},"2":{"n":"Doge Kennels","lock":null},"3":{"n":"Streamer Kittens","lock":null},"4":{"n":"Space Rocket","lock":null},"5":{"n":"Moon Base","lock":null},"6":{"n":"Time Machine Mining Rig","lock":"HAS NOT BEEN INVENTED YET."},"7":{"n":"Moon Shibe","lock":"REQUIRES MOON BASE"},"8":{"n":"Doge Car","lock":"REQUIRES MOON BASE"},"10":{"n":"Lander Shibe","lock":"REQUIRES MOON BASE"},"11":{"n":"Mars Base","lock":null},"12":{"n":"Infinite Dogebility Drive","lock":"REQUIRES FURTHER PROGRESS"},"13":{"n":"Party Shibe","lock":"REQUIRES MARS BASE"},"14":{"n":"CuriousiDoge","lock":"REQUIRES MARS BASE"},"15":{"n":"DJ Kittenz","lock":"REQUIRES MARS BASE"},"16":{"n":"Space Bass","lock":"REQUIRES SOMETHING"},"18":{"n":"Time Travel Ð-Rex","lock":"REQUIRES TIME TRAVEL TECH"},"19":{"n":"Mars Rocket","lock":"REQUIRES LANDER SHIBE"},"20":{"n":"Jupiter Rocket","lock":"REQUIRES SPACE BASS"},"21":{"n":"Cloud Base","lock":null},"22":{"n":"Super Shibe","lock":"REQUIRES CLOUD BASE"},"24":{"n":"DogeStar","lock":"REQUIRES CLOUD BASE"},"25":{"n":"Doge Gate","lock":"REQUIRES FURTHER PROGRESS"},"27":{"n":"Flying Doggo","lock":"REQUIRES CLOUD BASE"},"29":{"n":"Doge Air Ship","lock":"REQUIRES CLOUD BASE"},"30":{"n":"TARDogeIS","lock":"REQUIRES CLOUD BASE"},"31":{"n":"Robo Shibe","lock":"REQUIRES TITAN BASE"},"32":{"n":"Heavy Doge Walker","lock":"REQUIRES TITAN BASE"},"33":{"n":"Coin Seeker 5000","lock":"REQUIRES TITAN BASE"},"34":{"n":"Johnny Silverpaw","lock":"REQUIRES TITAN BASE"},"35":{"n":"Titan Base","lock":null}}};
+</script>
+<script>
 (function () {
+  'use strict';
   var SAVE_KEYS = ['dogeminer2020', 'dogeminer2017', 'dogeminer_demo2020', 'dogeminer_demo_full2020', 'dm2SteamSaveSlot'];
   var $ = function (id) { return document.getElementById(id); };
-  var state = { exportObj: null, key: 'dogeminer2020', variant: null };
+  var state = { exportObj: null, key: 'dogeminer2020', variant: null, obj: null, original: null };
+
+  var PLANETS = [null, 'Earth', 'Moon', 'Mars', 'Jupiter', 'Titan'];
+  var QUALITY_NAMES = ['Common', 'Improved', 'Rare', 'Epic', 'Legendary'];
+  // Every stat the game itself defines (its own attribute table), grouped the way the game groups them.
+  var STATS = {
+    click: { label: 'Click power', t: 'primary' }, dps: { label: 'DPS (flat)', t: 'primary' },
+    dpsp: { label: 'DPS %', t: 'primary' }, defkit: { label: 'Defuse Kit', t: 'primary' },
+    patronage: { label: 'Patronage', t: 'primary' },
+    crit: { label: 'Critical Chance %', t: 'secondary' }, luck: { label: 'Luck %', t: 'secondary' },
+    loot: { label: 'Loot Find %', t: 'secondary' }, income: { label: 'Helper DPS %', t: 'secondary' },
+    morale: { label: 'Helper Morale', t: 'secondary' }, wow: { label: 'Wow %', t: 'secondary' },
+    persec: { label: 'DPS (Đ per sec)', t: 'secondary' }, rockets: { label: 'Space Rocket Costs %', t: 'secondary' },
+    away: { label: 'Max Away Mining Time', t: 'secondary' }, cat: { label: 'Kittens Income Bonus', t: 'secondary' },
+    poison: { label: 'Poison Damage', t: 'secondary' }, power: { label: 'Pickaxe Power', t: 'secondary' },
+    upgrade: { label: 'Upgrade Scouting Skill', t: 'secondary' },
+    karma: { label: 'Karma', t: 'tertiary' }, gains: { label: 'Gainz', t: 'tertiary' },
+    mystery: { label: 'Mystery Bonus', t: 'tertiary' }, happy: { label: 'Happiness', t: 'tertiary' },
+    love: { label: 'Love', t: 'tertiary' }, sad: { label: 'Sadness', t: 'tertiary' },
+    angry: { label: 'Angriness', t: 'tertiary' }, highground: { label: 'Higher Ground', t: 'tertiary' },
+    spirit: { label: 'Holiday Spirit', t: 'tertiary' }, charity: { label: 'Charity', t: 'tertiary' },
+    cooking: { label: 'Cooking Skill', t: 'tertiary' }, dancing: { label: 'Dancing Skills', t: 'tertiary' },
+    discipline: { label: 'Discipline', t: 'tertiary' }, freedom: { label: 'Freedom', t: 'tertiary' },
+    lives: { label: 'Lives', t: 'tertiary' }
+  };
+  function statLabel(k) { return STATS[k] ? STATS[k].label : k; }
+
+  var MONEY_FIELDS = [
+    ['coins', 'Dogecoins', 'Your spendable Dogecoin right now.'],
+    ['diamonds', 'Doge diamonds', 'Your spendable diamonds (the premium currency).'],
+    ['alltimecoins', 'All-time Dogecoins', 'Total Dogecoin earned across your whole career. Some unlocks peek at this.'],
+    ['alltimediamonds', 'All-time diamonds', 'Total diamonds ever earned.'],
+    ['bonuscoins', 'Bonus coins', 'Banked bonus coins from bonuscoin drops.'],
+    ['dogebags', 'Doge bags', 'Dogebags collected in the current timeline.'],
+    ['clicks', 'Total clicks', 'Lifetime manual clicks. Just a stat.'],
+    ['rocksbroken', 'Rocks broken', 'Lifetime rocks broken. Just a stat.'],
+    ['timeplayed', 'Time played (seconds)', 'Total play time in seconds. 3600 = one hour.'],
+    ['highestcrit', 'Highest crit', 'Your biggest single crit ever (stored under records.highestcrit).']
+  ];
+  var FLAG_FIELDS = [
+    ['dualWieldDiscovered', 'Dual wielding discovered', 'The “Discovered: Dual-Wielding” toast has played. (You still need an actual matching pair of pickaxes to dual wield.)'],
+    ['sundogeFusionDiscovered', 'SunDoge fusion discovered', 'The staff-fusion discovery has played.'],
+    ['unlocked.prestige', 'Prestige unlocked', 'The prestige/timeline feature is unlocked.'],
+    ['done.seenmoonvideo', 'Moon launch video seen', 'Skips the Moon launch cinematic prompt.'],
+    ['done.seenmarsvideo', 'Mars launch video seen', 'Skips the Mars launch cinematic prompt.'],
+    ['done.seenjupitervideo', 'Jupiter launch video seen', 'Skips the Jupiter launch cinematic prompt.'],
+    ['done.seentitanvideo', 'Titan launch video seen', 'Skips the Titan launch cinematic prompt.'],
+    ['done.gotbonuscoin', 'First bonus coin collected', 'One-time tutorial flag.'],
+    ['done.inventory', 'Inventory opened', 'One-time flag: you have opened the inventory at least once.'],
+    ['done.viewedupgrades', 'Upgrades viewed', 'One-time flag.'],
+    ['done.loctabs', 'Location tabs viewed', 'One-time flag.'],
+    ['found.tmap', 'Treasure map found', 'The treasure map quest item.'],
+    ['found.drawing', 'Drawing found', 'A quest collectible.'],
+    ['found.bp', 'Blueprint found', 'A quest collectible.']
+  ];
+  var SETTING_FIELDS = [
+    ['music', 'Music on'], ['sounds', 'Sound effects on'], ['rocksounds', 'Rock sounds on'],
+    ['holidays', 'Holiday events on'], ['popups', 'Popups on'], ['hints', 'Hints on'],
+    ['autoequip', 'Auto-equip new pickaxes'], ['autopickup', 'Auto-pickup loot'],
+    ['highperformance', 'High performance mode'], ['limitfps', 'Limit FPS']
+  ];
+  var VOLUME_FIELDS = [
+    ['volume', 'Master volume'], ['musicvolume', 'Music volume'], ['rockvolume', 'Rock volume'], ['fxvolume', 'Effects volume']
+  ];
 
   function setStatus(id, msg, cls) { var el = $(id); el.textContent = msg; el.className = 'status ' + (cls || ''); }
+  function fmt(n) { if (typeof n !== 'number' || !isFinite(n)) return String(n); return n.toLocaleString('en-US'); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function getPath(obj, path) { var p = path.split('.'), cur = obj; for (var i = 0; i < p.length; i++) { if (cur == null) return undefined; cur = cur[p[i]]; } return cur; }
+  function setPath(obj, path, val) { var p = path.split('.'), cur = obj; for (var i = 0; i < p.length - 1; i++) { if (cur[p[i]] == null || typeof cur[p[i]] !== 'object') cur[p[i]] = {}; cur = cur[p[i]]; } cur[p[p.length - 1]] = val; }
 
   function decompressAny(str) {
-    // Mirrors the game's own save parser: try Base64 first, then UTF16.
     try { var a = LZString.decompressFromBase64(str); if (a) return { json: a, variant: 'base64' }; } catch (e) {}
     try { var b = LZString.decompressFromUTF16(str); if (b) return { json: b, variant: 'utf16' }; } catch (e) {}
     return null;
   }
 
+  /* ---------- item name resolution ---------- */
+  function itemInfo(kind, id) {
+    // The game stores item ids as suffixes: its lookup is data["pickaxe" + id]
+    // (so a save may hold 3, "bunny", "staff", "sli", ...). Resolve those, and
+    // also accept a full table key just in case.
+    var table = TABLES[kind] || {};
+    var prefix = kind === 'pickaxes' ? 'pickaxe' : 'fortune';
+    var candidates = [prefix + String(id), String(id)];
+    for (var i = 0; i < candidates.length; i++) {
+      if (table[candidates[i]]) return { key: candidates[i], name: table[candidates[i]].n, quality: table[candidates[i]].q, attrs: table[candidates[i]].a || {} };
+    }
+    return { key: null, name: 'Unknown (' + String(id) + ')', quality: null, attrs: {} };
+  }
+  function suffixOf(kind, key) {
+    var prefix = kind === 'pickaxes' ? 'pickaxe' : 'fortune';
+    var s = key.indexOf(prefix) === 0 ? key.slice(prefix.length) : key;
+    return /^\d+$/.test(s) ? Number(s) : s;
+  }
+
+  /* ---------- loading ---------- */
   function loadCompressed(str, key, sourceLabel) {
     var out = decompressAny(str);
     if (!out) { setStatus('loadstatus', 'Could not decompress that save string — is it complete and copied exactly?', 'err'); return; }
     var obj;
     try { obj = JSON.parse(out.json); } catch (e) { setStatus('loadstatus', 'Decompressed, but the result is not valid JSON: ' + e.message, 'err'); return; }
-    state.key = key; state.variant = out.variant;
-    $('editor').value = JSON.stringify(obj, null, 2);
-    setStatus('loadstatus', 'Loaded ' + sourceLabel + ' (key "' + key + '", ' + out.variant + ' variant, ' + out.json.length + ' chars decompressed).', 'ok');
-    describeSave(obj);
-    validate();
+    state.key = key; state.variant = out.variant; state.obj = obj;
+    state.original = JSON.parse(JSON.stringify(obj));
+    $('formwrap').classList.remove('hidden');
+    $('backup').disabled = false;
+    syncEditorFromObj();
+    renderAll();
+    setStatus('loadstatus', 'Loaded ' + sourceLabel + ' (key "' + key + '", ' + out.variant + ' variant, ' + out.json.length + ' chars decompressed). Make a backup, then edit away.', 'ok');
   }
 
-  function describeSave(obj) {
-    var bits = [];
-    if (obj && typeof obj === 'object') {
-      bits.push(Object.keys(obj).length + ' top-level fields');
-      if ('dogecoins' in obj) bits.push('dogecoins: ' + obj.dogecoins);
-      if ('savedate' in obj) bits.push('savedate: ' + new Date(obj.savedate).toLocaleString());
-    }
+  function syncEditorFromObj() {
+    $('editor').value = JSON.stringify(state.obj, null, 2);
+    setStatus('editstatus', '✓ Valid JSON (' + $('editor').value.length + ' chars).', 'ok');
+    $('download').disabled = false; $('copystr').disabled = false;
+  }
+
+  function afterEdit() { syncEditorFromObj(); renderGlance(); renderChanges(); }
+
+  /* ---------- glance + changes ---------- */
+  function renderGlance() {
+    var o = state.obj; if (!o) return;
+    var helpers = (o.helpers || []).reduce(function (s, h) { return s + (h[1] || 0); }, 0);
+    var chips = [
+      ['Dogecoins', fmt(o.coins || 0)], ['Diamonds', fmt(o.diamonds || 0)],
+      ['Planet', (PLANETS[o.level] || o.level) + ' (furthest: ' + (PLANETS[o.maxlevel] || o.maxlevel) + ')'],
+      ['Timeline', o.timeline || 1], ['Helpers owned', helpers],
+      ['Pickaxes', (o.pickaxes || []).length], ['Fortunes', (o.fortunes || []).length],
+      ['Boxes opened', o.mbtot || 0]
+    ];
+    $('glance').innerHTML = chips.map(function (c) { return '<span class="chip">' + esc(c[0]) + ': <b>' + esc(c[1]) + '</b></span>'; }).join('');
+    var bits = ['Save date: ' + (o.savedate ? new Date(o.savedate).toLocaleString() : 'unknown'), 'save version ' + (o.version != null ? o.version : '?')];
+    if (typeof o.timeplayed === 'number') bits.push('played ≈ ' + Math.floor(o.timeplayed / 3600) + 'h ' + Math.floor((o.timeplayed % 3600) / 60) + 'm');
     $('saveinfo').textContent = bits.join(' · ');
   }
 
-  function validate() {
-    var txt = $('editor').value;
-    if (!txt.trim()) { setStatus('editstatus', '', ''); $('download').disabled = true; $('copystr').disabled = true; return null; }
-    try {
-      var obj = JSON.parse(txt);
-      setStatus('editstatus', '✓ Valid JSON (' + txt.length + ' chars).', 'ok');
-      $('download').disabled = false; $('copystr').disabled = false;
-      describeSave(obj);
-      return obj;
-    } catch (e) {
-      setStatus('editstatus', '✗ JSON error: ' + e.message, 'err');
-      $('download').disabled = true; $('copystr').disabled = true;
-      return null;
+  function diffList(a, b, path, out) {
+    if (a === b) return;
+    if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) { out.push(path + ': ' + fmt(a) + ' → ' + fmt(b)); return; }
+    if (Array.isArray(a) && Array.isArray(b)) {
+      if (JSON.stringify(a) !== JSON.stringify(b)) out.push(path + ': changed (' + a.length + ' → ' + b.length + ' entries)');
+      return;
     }
+    var keys = {}, k;
+    for (k in a) keys[k] = 1; for (k in b) keys[k] = 1;
+    for (k in keys) diffList(a[k], b[k], path ? path + '.' + k : k, out);
+  }
+  function renderChanges() {
+    if (!state.obj || !state.original) { $('changes').textContent = 'Open a save first — a list of everything you changed will appear here before you download.'; return; }
+    var out = [];
+    diffList(state.original, state.obj, '', out);
+    if (!out.length) { $('changes').innerHTML = '<span class="ok">No changes yet.</span>'; return; }
+    $('changes').innerHTML = '<strong>What you changed:</strong><ul class="changes">' + out.slice(0, 40).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + (out.length > 40 ? '<li>…and ' + (out.length - 40) + ' more</li>' : '') + '</ul>';
   }
 
+  /* ---------- form rendering ---------- */
+  function numField(path, label, hint, val, step) {
+    return '<div class="field"><label>' + esc(label) + '</label>' +
+      '<input type="number" step="' + (step || 'any') + '" data-bind="' + esc(path) + '" value="' + (val == null ? '' : val) + '">' +
+      (hint ? '<span class="hint">' + esc(hint) + '</span>' : '') + '</div>';
+  }
+
+  function renderMoney() {
+    var o = state.obj;
+    $('money').innerHTML = MONEY_FIELDS.map(function (f) {
+      var v = f[0] === 'highestcrit' ? getPath(o, 'records.highestcrit') : o[f[0]];
+      var path = f[0] === 'highestcrit' ? 'records.highestcrit' : f[0];
+      return numField(path, f[1], f[2], v);
+    }).join('');
+  }
+
+  function planetOptions(sel) {
+    var h = '';
+    for (var i = 1; i <= 5; i++) h += '<option value="' + i + '"' + (sel === i ? ' selected' : '') + '>' + i + ' — ' + PLANETS[i] + '</option>';
+    return h;
+  }
+  function renderProgress() {
+    var o = state.obj;
+    $('level').innerHTML = planetOptions(o.level || 1);
+    $('maxlevel').innerHTML = planetOptions(o.maxlevel || 1);
+    $('timeline').value = o.timeline != null ? o.timeline : 1;
+    var un = (o.unlocked && o.unlocked.locations) || [];
+    var h = '';
+    for (var i = 1; i <= 5; i++) h += '<label class="check"><input type="checkbox" data-loc="' + i + '"' + (un.indexOf(i) !== -1 ? ' checked' : '') + '> ' + PLANETS[i] + ' (planet ' + i + ')</label>';
+    $('locunlock').innerHTML = h;
+  }
+
+  function renderHelpers() {
+    var o = state.obj;
+    var byId = {};
+    (o.helpers || []).forEach(function (h) { byId[h[0]] = h; });
+    var ids = Object.keys(TABLES.helpers).map(Number).sort(function (a, b) { return a - b; });
+    Object.keys(byId).forEach(function (id) { if (ids.indexOf(Number(id)) === -1) ids.push(Number(id)); });
+    var rows = ids.map(function (id) {
+      var info = TABLES.helpers[String(id)];
+      var name = info ? info.n : 'Helper #' + id;
+      var lock = info && info.lock ? esc(info.lock.replace(/^REQUIRES /i, '')) : '—';
+      var e = byId[id];
+      return '<tr><td>' + esc(name) + '</td><td class="dim">' + lock + '</td>' +
+        '<td><input type="number" min="0" step="1" data-helper-count="' + id + '" value="' + (e ? e[1] : 0) + '"></td>' +
+        '<td><input type="number" min="0" step="1" data-helper-tier="' + id + '" value="' + (e && e[2] != null ? e[2] : 0) + '"></td></tr>';
+    }).join('');
+    $('helpers').querySelector('tbody').innerHTML = rows;
+  }
+
+  function statInputs(kind, idx, inst) {
+    var stats = inst[1] || [];
+    var present = {};
+    stats.forEach(function (s) { present[s[0]] = 1; });
+    var rows = stats.map(function (s) {
+      return '<span class="stat">' + esc(statLabel(s[0])) +
+        ' <input type="number" step="any" data-stat-input="' + kind + ':' + idx + '" data-stat="' + esc(s[0]) + '" value="' + s[1] + '">' +
+        ' <button class="small danger" data-delstat="' + kind + ':' + idx + ':' + esc(s[0]) + '" title="Remove this stat">×</button></span>';
+    }).join('');
+    var groups = { primary: [], secondary: [], tertiary: [] };
+    Object.keys(STATS).forEach(function (k) { if (!present[k]) groups[STATS[k].t].push(k); });
+    var groupNames = { primary: 'Main stats', secondary: 'Secondary stats', tertiary: 'Fun / tertiary stats' };
+    var opts = ['primary', 'secondary', 'tertiary'].map(function (g) {
+      if (!groups[g].length) return '';
+      var o = groups[g].sort(function (a, b) { return STATS[a].label.localeCompare(STATS[b].label); }).map(function (k) {
+        return '<option value="' + k + '">' + esc(STATS[k].label) + '</option>';
+      }).join('');
+      return '<optgroup label="' + groupNames[g] + '">' + o + '</optgroup>';
+    }).join('');
+    var addRow = '<div style="margin-top:8px"><span class="dim">Add a stat:</span> ' +
+      '<select data-addsel="' + kind + ':' + idx + '">' + opts + '</select> ' +
+      '<input type="number" step="any" value="10" style="width:92px" data-addval="' + kind + ':' + idx + '"> ' +
+      '<button class="small" data-addstat="' + kind + ':' + idx + '">Add stat</button></div>';
+    return (rows ? '<div class="stats">' + rows + '</div>' : '<p class="dim" style="margin:4px 0">No stats on this one yet.</p>') + addRow;
+  }
+
+  function renderItems(kind, containerId, addSelId) {
+    var o = state.obj;
+    var list = o[kind] || [];
+    var html = list.map(function (inst, i) {
+      var info = itemInfo(kind, inst[0]);
+      var q = info.quality != null ? '<span class="qchip">' + esc(QUALITY_NAMES[info.quality] || ('Quality ' + info.quality)) + '</span>' : '';
+      var eq = kind === 'pickaxes' && o.equipped && o.equipped.pick === i ? '<span class="badge">EQUIPPED</span>' : '';
+      var equipBtn = kind === 'pickaxes' && !(o.equipped && o.equipped.pick === i) ? '<button class="small" data-equip="' + i + '">Equip</button>' : '';
+      return '<div class="item"><div class="itemhead"><span class="nm">' + esc(info.name) + '</span>' + q + eq +
+        '<span style="flex:1"></span>' + equipBtn +
+        '<button class="small" data-dup="' + kind + ':' + i + '">Duplicate</button>' +
+        '<button class="small danger" data-del="' + kind + ':' + i + '">Remove</button></div>' +
+        statInputs(kind, i, inst) + '</div>';
+    }).join('');
+    $(containerId).innerHTML = html || '<p class="dim">None yet — add one below.</p>';
+    var table = TABLES[kind];
+    var opts = Object.keys(table).sort(function (a, b) { return table[a].n.localeCompare(table[b].n); }).map(function (k) {
+      return '<option value="' + esc(k) + '">' + esc(table[k].n) + (table[k].q != null ? ' (' + (QUALITY_NAMES[table[k].q] || 'Q' + table[k].q) + ')' : '') + '</option>';
+    }).join('');
+    $(addSelId).innerHTML = opts;
+    $(addSelId).setAttribute('data-kind', kind);
+  }
+
+  function renderFlags() {
+    var o = state.obj;
+    $('flags').innerHTML = FLAG_FIELDS.map(function (f) {
+      var v = getPath(o, f[0]);
+      return '<label class="check"><input type="checkbox" data-flag="' + esc(f[0]) + '"' + (v ? ' checked' : '') + '> <strong>' + esc(f[1]) + '</strong> — <span class="dim">' + esc(f[2]) + '</span></label>';
+    }).join('');
+  }
+  function renderSettings() {
+    var o = state.obj;
+    $('settings').innerHTML = SETTING_FIELDS.map(function (f) {
+      return '<label class="check"><input type="checkbox" data-setting="' + esc(f[0]) + '"' + (o[f[0]] ? ' checked' : '') + '> ' + esc(f[1]) + '</label>';
+    }).join('');
+    $('volumes').innerHTML = VOLUME_FIELDS.map(function (f) {
+      var v = typeof o[f[0]] === 'number' ? o[f[0]] : 1;
+      return '<div class="field"><label>' + esc(f[1]) + ': <span id="vol-' + f[0] + '">' + Math.round(v * 100) + '%</span></label>' +
+        '<input type="range" min="0" max="1" step="0.05" data-volume="' + f[0] + '" value="' + v + '"></div>';
+    }).join('');
+  }
+
+  function renderAll() {
+    renderGlance(); renderMoney(); renderProgress(); renderHelpers();
+    renderItems('pickaxes', 'pickaxes', 'addpick');
+    renderItems('fortunes', 'fortunes', 'addfort');
+    $('mbtot').value = state.obj.mbtot || 0;
+    $('mbnum').value = state.obj.mbnum || 0;
+    $('mbfound').checked = !!state.obj.mbfound;
+    renderFlags(); renderSettings(); renderChanges();
+  }
+
+  /* ---------- editing (delegated) ---------- */
+  function parseNum(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+
+  document.addEventListener('change', function (ev) {
+    if (!state.obj) return;
+    var t = ev.target, o = state.obj, dirty = false, structural = false;
+    if (t.hasAttribute('data-bind')) { setPath(o, t.getAttribute('data-bind'), parseNum(t.value)); dirty = true; }
+    else if (t.id === 'level') { o.level = parseNum(t.value); dirty = true; }
+    else if (t.id === 'maxlevel') { o.maxlevel = parseNum(t.value); dirty = true; }
+    else if (t.id === 'timeline') { o.timeline = parseNum(t.value); dirty = true; }
+    else if (t.id === 'mbtot') { o.mbtot = parseNum(t.value); dirty = true; }
+    else if (t.id === 'mbnum') { o.mbnum = parseNum(t.value); dirty = true; }
+    else if (t.id === 'mbfound') { o.mbfound = t.checked; dirty = true; }
+    else if (t.hasAttribute('data-loc')) {
+      var loc = parseNum(t.getAttribute('data-loc'));
+      o.unlocked = o.unlocked || {}; o.unlocked.locations = o.unlocked.locations || [];
+      var ix = o.unlocked.locations.indexOf(loc);
+      if (t.checked && ix === -1) o.unlocked.locations.push(loc);
+      if (!t.checked && ix !== -1) o.unlocked.locations.splice(ix, 1);
+      o.unlocked.locations.sort(); dirty = true;
+    }
+    else if (t.hasAttribute('data-helper-count') || t.hasAttribute('data-helper-tier')) {
+      var hid = parseNum(t.getAttribute('data-helper-count') || t.getAttribute('data-helper-tier'));
+      var row = t.closest('tr');
+      var count = parseNum(row.querySelector('[data-helper-count]').value);
+      var tier = parseNum(row.querySelector('[data-helper-tier]').value);
+      o.helpers = o.helpers || [];
+      var hi = -1;
+      o.helpers.forEach(function (h, i2) { if (h[0] === hid) hi = i2; });
+      if (count <= 0) { if (hi !== -1) o.helpers.splice(hi, 1); }
+      else if (hi !== -1) { o.helpers[hi][1] = count; o.helpers[hi][2] = tier; }
+      else o.helpers.push([hid, count, tier]);
+      dirty = true; structural = true;
+    }
+    else if (t.hasAttribute('data-stat-input')) {
+      var sp = t.getAttribute('data-stat-input').split(':');
+      var skind = sp[0], sidx = parseNum(sp[1]);
+      var stat = t.getAttribute('data-stat');
+      var inst = (o[skind] || [])[sidx];
+      if (inst) { (inst[1] || []).forEach(function (s) { if (s[0] === stat) s[1] = parseNum(t.value); }); dirty = true; }
+    }
+    else if (t.hasAttribute('data-flag')) { setPath(o, t.getAttribute('data-flag'), t.checked); dirty = true; }
+    else if (t.hasAttribute('data-setting')) { o[t.getAttribute('data-setting')] = t.checked; dirty = true; }
+    else if (t.hasAttribute('data-volume')) {
+      var vf = t.getAttribute('data-volume'); o[vf] = parseNum(t.value);
+      var lbl = $('vol-' + vf); if (lbl) lbl.textContent = Math.round(o[vf] * 100) + '%';
+      dirty = true;
+    }
+    if (dirty) { if (structural) renderHelpers(); afterEdit(); }
+  });
+
+  document.addEventListener('click', function (ev) {
+    if (!state.obj) return;
+    var t = ev.target, o = state.obj;
+    if (t.hasAttribute('data-dup') || t.hasAttribute('data-del')) {
+      var parts = (t.getAttribute('data-dup') || t.getAttribute('data-del')).split(':');
+      var kind = parts[0], idx = parseNum(parts[1]), list = o[kind] || [];
+      if (t.hasAttribute('data-dup')) list.push(JSON.parse(JSON.stringify(list[idx])));
+      else {
+        list.splice(idx, 1);
+        if (kind === 'pickaxes' && o.equipped) {
+          if (idx === o.equipped.pick) { o.equipped.pick = 0; setStatus('outstatus', 'You removed the equipped pickaxe — the first remaining one is now equipped.', 'err'); }
+          else if (idx < o.equipped.pick) o.equipped.pick -= 1;
+        }
+      }
+      renderItems(kind, kind, kind === 'pickaxes' ? 'addpick' : 'addfort');
+      afterEdit();
+    }
+    else if (t.hasAttribute('data-equip')) {
+      o.equipped = o.equipped || { pick: 0, char: 1 };
+      o.equipped.pick = parseNum(t.getAttribute('data-equip'));
+      renderItems('pickaxes', 'pickaxes', 'addpick');
+      afterEdit();
+    }
+    else if (t.hasAttribute('data-addstat')) {
+      var ap = t.getAttribute('data-addstat').split(':');
+      var akind = ap[0], aidx = parseNum(ap[1]);
+      var card = t.closest('.item');
+      var sel = card.querySelector('[data-addsel="' + akind + ':' + aidx + '"]');
+      var val = card.querySelector('[data-addval="' + akind + ':' + aidx + '"]');
+      var ainst = (o[akind] || [])[aidx];
+      if (ainst && sel && sel.value) {
+        ainst[1] = ainst[1] || [];
+        ainst[1].push([sel.value, parseNum(val ? val.value : 1)]);
+        renderItems(akind, akind, akind === 'pickaxes' ? 'addpick' : 'addfort');
+        afterEdit();
+      }
+    }
+    else if (t.hasAttribute('data-delstat')) {
+      var dp = t.getAttribute('data-delstat').split(':');
+      var dkind = dp[0], didx = parseNum(dp[1]), dstat = dp.slice(2).join(':');
+      var dinst = (o[dkind] || [])[didx];
+      if (dinst && dinst[1]) {
+        dinst[1] = dinst[1].filter(function (s) { return s[0] !== dstat; });
+        renderItems(dkind, dkind, dkind === 'pickaxes' ? 'addpick' : 'addfort');
+        afterEdit();
+      }
+    }
+  });
+
+  function midStats(kind, key) {
+    var info = TABLES[kind][key];
+    var stats = [];
+    if (info && info.a) Object.keys(info.a).forEach(function (s) {
+      var r = info.a[s];
+      stats.push([s, Math.round((r[0] + r[1]) / 2)]);
+    });
+    return stats;
+  }
+  $('addpickbtn').addEventListener('click', function () {
+    if (!state.obj) return;
+    var key = $('addpick').value;
+    state.obj.pickaxes = state.obj.pickaxes || [];
+    state.obj.pickaxes.push([suffixOf('pickaxes', key), midStats('pickaxes', key)]);
+    renderItems('pickaxes', 'pickaxes', 'addpick'); afterEdit();
+  });
+  $('addfortbtn').addEventListener('click', function () {
+    if (!state.obj) return;
+    var key = $('addfort').value;
+    state.obj.fortunes = state.obj.fortunes || [];
+    state.obj.fortunes.push([suffixOf('fortunes', key), midStats('fortunes', key)]);
+    renderItems('fortunes', 'fortunes', 'addfort'); afterEdit();
+  });
+
+  /* ---------- output ---------- */
+  function validateObj() {
+    if (!state.obj) { setStatus('outstatus', 'Open a save first.', 'err'); return false; }
+    try { JSON.stringify(state.obj); return true; } catch (e) { setStatus('outstatus', 'Save object is not serializable: ' + e.message, 'err'); return false; }
+  }
   function recompress() {
-    var obj = validate();
-    if (!obj) { setStatus('outstatus', 'Fix the JSON error above first.', 'err'); return null; }
-    return LZString.compressToBase64(JSON.stringify(obj));
+    if (!validateObj()) return null;
+    return LZString.compressToBase64(JSON.stringify(state.obj));
   }
+  function downloadPayload(keys, filename, statusMsg) {
+    var payload = { app: 'dogeminer2-selfhost', kind: 'dm2-save-export', version: 1, exportedAt: new Date().toISOString(), editedWith: 'save-editor', keys: keys };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    if (statusMsg) setStatus('outstatus', statusMsg, 'ok');
+  }
+  $('backup').addEventListener('click', function () {
+    if (!state.original) return;
+    var keys = {};
+    if (state.exportObj && state.exportObj.keys) Object.keys(state.exportObj.keys).forEach(function (k) { keys[k] = state.exportObj.keys[k]; });
+    keys[state.key] = LZString.compressToBase64(JSON.stringify(state.original));
+    downloadPayload(keys, 'dogeminer2-save-BACKUP-original.json', 'Backup of your untouched save downloaded. Keep it safe!');
+  });
+  $('download').addEventListener('click', function () {
+    var str = recompress(); if (str === null) return;
+    var keys = {};
+    if (state.exportObj && state.exportObj.keys) Object.keys(state.exportObj.keys).forEach(function (k) { keys[k] = state.exportObj.keys[k]; });
+    keys[state.key] = str;
+    downloadPayload(keys, 'dogeminer2-save-edited.json', 'Downloaded. Import it on the play page with "Import save from a file" — and remember to keep your backup!');
+  });
+  $('copystr').addEventListener('click', function () {
+    var str = recompress(); if (str === null) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(str).then(function () { setStatus('outstatus', 'Compressed save string copied to clipboard (key "' + state.key + '").', 'ok'); },
+        function () { setStatus('outstatus', 'Clipboard failed — the string is: ' + str, ''); });
+    } else setStatus('outstatus', 'Clipboard unavailable here — the string is: ' + str, '');
+  });
 
+  /* ---------- loading wiring (same as before) ---------- */
   $('file').addEventListener('change', function () {
     var f = $('file').files && $('file').files[0];
     if (!f) return;
@@ -136,7 +642,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       if (!present.length) { setStatus('loadstatus', 'The export contains none of the known save keys.', 'err'); return; }
       var sel = $('keysel');
       sel.innerHTML = '';
-      present.forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = k; sel.appendChild(o); });
+      present.forEach(function (k) { var op = document.createElement('option'); op.value = k; op.textContent = k; sel.appendChild(op); });
       $('keyrow').style.display = '';
       var first = present.indexOf('dogeminer2020') !== -1 ? 'dogeminer2020' : present[0];
       sel.value = first;
@@ -153,37 +659,26 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     state.exportObj = null; $('keyrow').style.display = 'none';
     loadCompressed(str, $('keyname').value.trim() || 'dogeminer2020', 'pasted string');
   });
-
-  $('editor').addEventListener('input', validate);
+  $('editor').addEventListener('input', function () {
+    var txt = $('editor').value;
+    if (!txt.trim()) { setStatus('editstatus', '', ''); return; }
+    try { JSON.parse(txt); setStatus('editstatus', '✓ Valid JSON. Use “Reload form from JSON” to push it into the form.', 'ok'); }
+    catch (e) { setStatus('editstatus', '✗ JSON error: ' + e.message, 'err'); }
+  });
   $('pretty').addEventListener('click', function () {
-    var obj = validate();
-    if (obj) { $('editor').value = JSON.stringify(obj, null, 2); validate(); }
+    try { $('editor').value = JSON.stringify(JSON.parse($('editor').value), null, 2); setStatus('editstatus', '✓ Pretty-printed.', 'ok'); }
+    catch (e) { setStatus('editstatus', '✗ JSON error: ' + e.message, 'err'); }
   });
-
-  $('download').addEventListener('click', function () {
-    var str = recompress();
-    if (str === null) return;
-    var keys = {};
-    if (state.exportObj && state.exportObj.keys) {
-      Object.keys(state.exportObj.keys).forEach(function (k) { keys[k] = state.exportObj.keys[k]; });
-    }
-    keys[state.key] = str;
-    var payload = { app: 'dogeminer2-selfhost', kind: 'dm2-save-export', version: 1, exportedAt: new Date().toISOString(), editedWith: 'save-editor', keys: keys };
-    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'dogeminer2-save-edited.json';
-    document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
-    setStatus('outstatus', 'Downloaded. Import it on the play page with "Import save from a file" — and remember to keep your backup!', 'ok');
-  });
-  $('copystr').addEventListener('click', function () {
-    var str = recompress();
-    if (str === null) return;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(str).then(function () { setStatus('outstatus', 'Compressed save string copied to clipboard (key "' + state.key + '").', 'ok'); },
-        function () { setStatus('outstatus', 'Clipboard failed — the string is: ' + str, ''); });
-    } else setStatus('outstatus', 'Clipboard unavailable here — the string is: ' + str, '');
+  $('reloadform').addEventListener('click', function () {
+    try {
+      var obj = JSON.parse($('editor').value);
+      if (!state.original) state.original = JSON.parse(JSON.stringify(obj));
+      state.obj = obj;
+      $('formwrap').classList.remove('hidden');
+      $('backup').disabled = false;
+      renderAll(); afterEdit();
+      setStatus('editstatus', '✓ Form reloaded from JSON.', 'ok');
+    } catch (e) { setStatus('editstatus', '✗ JSON error: ' + e.message, 'err'); }
   });
 })();
 </script>

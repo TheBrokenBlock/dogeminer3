@@ -207,14 +207,19 @@ fully self-contained tool — open it from disk; it makes no external requests.
 
 - Open an export file (above) and pick a save key, or paste a raw
   `dogeminer2020` save string (e.g. from the game's own `.DOGE` download).
-- It decompresses the save to editable JSON (the game stores saves as
-  `LZString.compressToBase64(JSON)`; the editor vendors LZString 1.5.0,
-  verified byte-identical to the implementation inside the game's bundles),
-  pretty-prints it, and validates JSON live as you type.
-- **Download new export file** re-compresses with the game's exact format and
-  produces a file the play page's Import accepts; other keys from the opened
-  export are carried over untouched. There's also a *Copy compressed string*
-  button.
+- Edit with plain-English forms — no JSON knowledge needed: an at-a-glance
+  summary, money & lifetime stats, current/furthest planet, helpers (count +
+  upgrade tier), pickaxes and fortunes (edit stats, equip, duplicate, remove,
+  or add new ones from the game's own catalogue of 90 pickaxes / 129
+  fortunes, with names, quality tiers and stat ranges), Mystery Box counters,
+  one-time flags (incl. dual-wield discovery and the launch-video flags), and
+  settings/volumes. A "What you changed" list appears before you download.
+- **Download a backup of the original** first (button next to the paste box),
+  then **Download new export file** — it re-compresses with the game's exact
+  format (`LZString.compressToBase64(JSON)`) and produces a file the play
+  page's Import accepts; other keys from the opened export are carried over
+  untouched. There's also a *Copy compressed string* button, and the raw JSON
+  is still available under "Advanced" with a "Reload form from JSON" button.
 - ⚠ Invalid edits can corrupt a save. Keep an untouched backup export before
   importing an edited one.
 

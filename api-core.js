@@ -8,12 +8,38 @@ const path = require('path');
 const DB_PATH = process.env.DM2_DB_PATH || path.join(__dirname, 'data', 'db.json');
 
 function loadDB() {
-  try { return JSON.parse(fs.readFileSync(DB_PATH, 'utf8')); }
-  catch { return { users: {}, sessions: {} }; }
+  // Fall back to the .bak copy if the main file is missing/corrupt (e.g. the
+  // process was stopped mid-write): losing every account to one bad write
+  // is how "password is wrong" + "signed out" + "can re-register" happens.
+  for (const p of [DB_PATH, DB_PATH + '.bak']) {
+    try {
+      const db = JSON.parse(fs.readFileSync(p, 'utf8'));
+      if (db && typeof db === 'object' && db.users) {
+        if (!db.sessions) db.sessions = {};
+        if (!db.tokens) db.tokens = {};
+        return db;
+      }
+    } catch { /* try the next copy */ }
+  }
+  return { users: {}, sessions: {}, tokens: {} };
 }
 function saveDB(db) {
+  // Atomic replace: write a temp file, rotate the current DB to .bak, then
+  // rename the temp into place. A crash at any point leaves a readable DB.
   fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
-  fs.writeFileSync(DB_PATH, JSON.stringify(db, null, 1));
+  const tmp = DB_PATH + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify(db, null, 1));
+  try { if (fs.existsSync(DB_PATH)) fs.renameSync(DB_PATH, DB_PATH + '.bak'); } catch { /* keep going */ }
+  fs.renameSync(tmp, DB_PATH);
+}
+// Usernames are case-insensitive: returns the stored key for a typed name,
+// so "Cayden" and "cayden" are one account, never two.
+function findUserKey(db, username) {
+  if (typeof username !== 'string') return null;
+  if (db.users[username]) return username;
+  const lower = username.toLowerCase();
+  for (const key of Object.keys(db.users)) if (key.toLowerCase() === lower) return key;
+  return null;
 }
 function hashPassword(password, salt = crypto.randomBytes(16).toString('hex')) {
   const hash = crypto.scryptSync(password, salt, 64).toString('hex');
@@ -60,4 +86,4 @@ function tokenUser(db, token) {
 function revokeToken(db, token) {
   if (token && db.tokens) delete db.tokens[hashToken(token)];
 }
-module.exports = { loadDB, saveDB, hashPassword, verifyPassword, validCreds, newSession, sessionUser, newToken, tokenUser, revokeToken, DB_PATH };
+module.exports = { loadDB, saveDB, hashPassword, verifyPassword, validCreds, newSession, sessionUser, newToken, tokenUser, revokeToken, findUserKey, DB_PATH };

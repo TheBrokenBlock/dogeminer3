@@ -4,7 +4,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { loadDB, saveDB, hashPassword, verifyPassword, validCreds, newSession, sessionUser, newToken, tokenUser, revokeToken } = require('./api-core');
+const { loadDB, saveDB, hashPassword, verifyPassword, validCreds, newSession, sessionUser, newToken, tokenUser, revokeToken, findUserKey } = require('./api-core');
 
 const PORT = process.env.PORT || 8080;
 const PUBLIC = path.join(__dirname, 'public');
@@ -52,15 +52,21 @@ function bearerOf(req) {
 async function api(req, res, url) {
   const cors = corsHeaders(req);
   if (req.method === 'OPTIONS') { res.writeHead(204, cors); return res.end(); }
-  const db = loadDB();
   const cookies = parseCookies(req);
   const bearer = bearerOf(req);
-  const me = sessionUser(db, cookies.dm2sess) || tokenUser(db, bearer);
   const reply = (code, obj, headers = {}) => json(res, code, obj, { ...cors, ...headers });
+  /* CONCURRENCY RULE: the DB is loaded only AFTER the request body has been
+     fully read, and load -> mutate -> save then runs with no awaits in
+     between, so it is atomic against other requests. Loading first and
+     awaiting the body afterwards (the old shape) let a slow auto-save PUT
+     overwrite accounts and tokens created while its body was in flight —
+     accounts "disappeared", passwords read as wrong, users got signed out. */
+  const whoami = db => sessionUser(db, cookies.dm2sess) || tokenUser(db, bearer);
   if (url.pathname === '/api/auth/signup' && req.method === 'POST') {
     const { username, password } = await readBody(req);
     if (!validCreds(username, password)) return reply(400, { error: 'Username 3-32 chars (letters, numbers, _.-) and password 6+ chars required.' });
-    if (db.users[username]) return reply(409, { error: 'Username already taken.' });
+    const db = loadDB();
+    if (findUserKey(db, username)) return reply(409, { error: 'Username already taken.' });
     const { salt, hash } = hashPassword(password);
     db.users[username] = { salt, hash, save: null, created: Date.now() };
     const session = newSession(db, username);
@@ -69,28 +75,36 @@ async function api(req, res, url) {
   }
   if (url.pathname === '/api/auth/login' && req.method === 'POST') {
     const { username, password } = await readBody(req);
-    const user = typeof username === 'string' && db.users[username];
+    const db = loadDB();
+    const key = findUserKey(db, username);
+    const user = key && db.users[key];
     if (!user || typeof password !== 'string' || !verifyPassword(password, user)) return reply(401, { error: 'Wrong username or password.' });
-    const session = newSession(db, username);
-    const token = newToken(db, username); saveDB(db);
-    return reply(200, { username, token }, { 'Set-Cookie': cookieFor(session) });
+    const session = newSession(db, key);
+    const token = newToken(db, key); saveDB(db);
+    return reply(200, { username: key, token }, { 'Set-Cookie': cookieFor(session) });
   }
   if (url.pathname === '/api/auth/logout' && req.method === 'POST') {
+    const db = loadDB();
     if (cookies.dm2sess) delete db.sessions[cookies.dm2sess];
     revokeToken(db, bearer);
     saveDB(db);
     return reply(200, { ok: true }, { 'Set-Cookie': 'dm2sess=; HttpOnly; Path=/; Max-Age=0' });
   }
   if (url.pathname === '/api/auth/me' && req.method === 'GET') {
-    return reply(200, { username: me || null });
+    const db = loadDB();
+    return reply(200, { username: whoami(db) || null });
   }
   if (url.pathname === '/api/save' && req.method === 'GET') {
-    if (!me) return reply(401, { error: 'Not signed in.' });
+    const db = loadDB();
+    const me = whoami(db);
+    if (!me || !db.users[me]) return reply(401, { error: 'Not signed in.' });
     return reply(200, { save: db.users[me].save || null });
   }
   if (url.pathname === '/api/save' && req.method === 'PUT') {
-    if (!me) return reply(401, { error: 'Not signed in.' });
     const body = await readBody(req);
+    const db = loadDB();
+    const me = whoami(db);
+    if (!me || !db.users[me]) return reply(401, { error: 'Not signed in.' });
     if (!body || typeof body !== 'object' || !body.keys || typeof body.keys !== 'object') return reply(400, { error: 'Body must be {keys:{...}, updatedAt}' });
     db.users[me].save = { keys: body.keys, updatedAt: body.updatedAt || Date.now() };
     saveDB(db);
