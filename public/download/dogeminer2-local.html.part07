@@ -242,10 +242,10 @@ var __DM2_META_URL__=location.href.replace(/[^\/]*$/, "") + "assets/doge-virtual
       __defProp(target, name, { get: all[name], enumerable: true });
   };
 
-  // ../../../../tmp/dm2-bundle-CHutxn/rolldown-runtime-B9HzOTsb.js
+  // ../../../../tmp/dm2-bundle-ycLddd/rolldown-runtime-B9HzOTsb.js
   var e, r, t, n, o, u, i, l, a, p;
   var init_rolldown_runtime_B9HzOTsb = __esm({
-    "../../../../tmp/dm2-bundle-CHutxn/rolldown-runtime-B9HzOTsb.js"() {
+    "../../../../tmp/dm2-bundle-ycLddd/rolldown-runtime-B9HzOTsb.js"() {
       e = Object.create;
       r = Object.defineProperty;
       t = Object.getOwnPropertyDescriptor;
@@ -269,9 +269,9 @@ var __DM2_META_URL__=location.href.replace(/[^\/]*$/, "") + "assets/doge-virtual
     }
   });
 
-  // ../../../../tmp/dm2-bundle-CHutxn/modulepreload-polyfill-B-OkbCus.js
+  // ../../../../tmp/dm2-bundle-ycLddd/modulepreload-polyfill-B-OkbCus.js
   var init_modulepreload_polyfill_B_OkbCus = __esm({
-    "../../../../tmp/dm2-bundle-CHutxn/modulepreload-polyfill-B-OkbCus.js"() {
+    "../../../../tmp/dm2-bundle-ycLddd/modulepreload-polyfill-B-OkbCus.js"() {
       !(function() {
         const e72 = document.createElement("link").relList;
         if (!(e72 && e72.supports && e72.supports("modulepreload"))) {
@@ -293,7 +293,7 @@ var __DM2_META_URL__=location.href.replace(/[^\/]*$/, "") + "assets/doge-virtual
     }
   });
 
-  // ../../../../tmp/dm2-bundle-CHutxn/pixi-D_yiLkjy.js
+  // ../../../../tmp/dm2-bundle-ycLddd/pixi-D_yiLkjy.js
   function F(e72 = "default") {
     return void 0 === k[e72] && (k[e72] = -1), ++k[e72];
   }
@@ -2684,7 +2684,7 @@ ${a10}
   }
   var s, i2, n2, a2, o2, h, l2, u2, c, d, p2, f, m, g, _, x, y, v, b, T, S, w, C, E, A, P, M, R, B, k, I, G, U, O, D, L, W, V, $, X, Y, j, q, K, Z, J, ee, te, re, se, ie, ne, ae, oe, he, le, ue, ce, de, pe, fe, me, ge, _e, xe, ye, ve, be, Te, Se, we, Ce, Ee, Ae, Pe, Me, Re, Be, Fe, Ie, Ge, Ue, De, Le, Ne, ze, He, We, Ve, $e, Xe, Ye, Qe, tt, nt, at, ot, ht, ut, ct, dt, pt, ft, mt, gt, xt, yt, bt, Tt, St, wt, Ct, Et, At, Pt, kt, Ft, It, Gt, Ut, Ot, Dt, Lt, Nt, zt, Ht, Wt, $t, Xt, Yt, jt, qt, Zt, er, sr, ir, nr, ar, or, hr, ur, cr, dr, pr, fr, mr, gr, _r, xr, yr, vr, br, Tr, Sr, wr, Cr, Er, Ar, Pr, Rr, Br, kr, Fr, Ir, Gr, Ur, Nr, zr, Hr, Wr, Vr, $r, Xr, jr, qr, Qr, Jr, es, ts, rs, is, ns, as, os, hs, ls, us, cs, ds, ps, fs, ms, gs, _s, xs, ys, vs, bs, Ts, Ss, Zs, Qs, Js, ei, ti, ri, si, ii, ni, ai, oi, hi, li, ui, ci, di, fi, mi, gi, _i, yi, vi, bi, Ti, Si, wi, Ai, Pi, Mi, Ri, Bi, ki, Fi, Gi, Ui, Oi, Di, Ni, zi, Vi, $i, Xi, Yi, ji, qi, Zi, Ji, tn, rn, nn, hn, ln, un, cn, dn, mn, gn, _n, xn, yn, bn, Tn, Sn, wn, En, kn, Fn, In, Ln, Nn, Wn, Vn, $n, qn, Qn, Jn, ea, ra, sa, ia, na, aa, ha, la, ua, ca, da, pa, xa, ya, va, ba, Ta, Sa, wa, Aa, Pa, Ma, Ba, ka, Fa, Ua, Oa, Da, La, Na, Xa, Ya, ja, Ka, Qa, Ja, eo, lo, _o, xo, Eo, Ao, Po, Mo, ko, Fo, Io, Go, Uo, Oo, Do, Lo, No, zo, Ho, Wo, Vo, $o, Yo, jo, qo, Ko, Zo, Qo, Jo, eh, th, rh, sh, ih, nh, ah, oh, hh, lh, uh, ph, fh, gh, xh, vh, Sh, wh, Ch, Eh, Ah, Ph, Mh, Rh, kh, Fh, Ih, Gh, Uh, Oh, Dh, Lh, Nh, zh, Hh, Wh, Vh, $h, Xh, Yh, jh, qh, Zh, Qh, Jh, el, tl, rl, sl, il, nl, al, ol, hl, ll, ul, cl, dl, pl, fl, ml, gl, _l, xl, yl, vl, bl, Tl, Sl, wl, Cl, Al, Pl, kl, Ol, Dl, Ll, Nl, zl, Hl, Ql, tu, su, iu, nu, au, hu, uu, du, pu, fu, mu, xu, yu, vu, bu, Tu, Su, wu, Cu, Eu, Au, Mu, Ru, Bu, ku, Iu, Gu, Uu, Ou, Du, Lu, Nu, zu, Hu, Wu, Yu, ju, qu, Ku, Zu, Qu, Ju, tc, rc, nc, ac, oc, hc, lc, uc, cc, dc, pc, fc, mc, gc, _c, xc, yc, vc, bc, Cc, Ec, Ac, Pc, Mc, Rc, Bc, Fc, Ic, Gc, Uc, Oc, Dc, Wc, Vc, $c, Xc, jc, Qc, Jc, ed, td, rd, sd, id, nd, ad, od, hd, ld, dd, pd, fd, md, gd, _d, xd, yd, vd, bd, Td, Sd, wd, Cd, Ad, Pd, Md, Rd, Bd, kd, Fd, Id, Gd, Ud, Od, Dd, Ld, Nd, zd, Hd, Wd, Vd, $d, Xd, jd, qd, Kd, Zd, Jd, ep, tp, rp, sp, ip, np, ap, op, hp, lp, up, cp, dp, fp, _p, xp, bp, Tp, Sp, wp, Cp, Ep, Rp, Bp, kp, Op, Dp, Lp, Np, zp, Hp, Wp, Vp, $p, Xp, Yp, jp, qp, Kp, Zp, Qp, Jp, ef, tf, nf, af, of, hf, lf, uf, df, pf, ff, mf, gf, _f, xf, yf, vf, bf, Tf, Sf, wf, Cf, Ef, Af, Pf, Mf, Rf, Bf, kf, Ff, If, Gf, Lf, Nf, zf, Hf, Wf, Vf, $f, jf, qf, Zf, Qf, Jf, em, tm, rm, sm, im, nm, am, om, hm, lm, um, cm, dm, pm, mm, gm, _m, xm, ym, vm, bm, Tm, Sm, wm, Cm, Em, Am, Pm, Mm, km, Fm, Im, Gm, Um, Om, Dm, Lm, Nm, zm, Hm, Wm, Vm, $m, Xm, Ym, jm, qm, Km;
   var init_pixi_D_yiLkjy = __esm({
-    "../../../../tmp/dm2-bundle-CHutxn/pixi-D_yiLkjy.js"() {
+    "../../../../tmp/dm2-bundle-ycLddd/pixi-D_yiLkjy.js"() {
       init_rolldown_runtime_B9HzOTsb();
       s = ((e72) => (e72.Application = "application", e72.WebGLPipes = "webgl-pipes", e72.WebGLPipesAdaptor = "webgl-pipes-adaptor", e72.WebGLSystem = "webgl-system", e72.WebGLLoader = "webgl-loader", e72.WebGPUPipes = "webgpu-pipes", e72.WebGPUPipesAdaptor = "webgpu-pipes-adaptor", e72.WebGPUSystem = "webgpu-system", e72.WebGPULoader = "webgpu-loader", e72.CanvasSystem = "canvas-system", e72.CanvasPipesAdaptor = "canvas-pipes-adaptor", e72.CanvasPipes = "canvas-pipes", e72.CanvasLoader = "canvas-loader", e72.Asset = "asset", e72.LoadParser = "load-parser", e72.ResolveParser = "resolve-parser", e72.CacheParser = "cache-parser", e72.DetectionParser = "detection-parser", e72.MaskEffect = "mask-effect", e72.BlendMode = "blend-mode", e72.TextureSource = "texture-source", e72.TextureUploaderWebGL = "texture-uploader-webgl", e72.TextureUploaderWebGPU = "texture-uploader-webgpu", e72.Environment = "environment", e72.ShapeBuilder = "shape-builder", e72.Batcher = "batcher", e72))(s || {});
       i2 = (e72) => {
