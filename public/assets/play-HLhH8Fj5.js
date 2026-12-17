@@ -182,13 +182,15 @@ function DM2SearchTabBtn(container){
     type:"info",onClick:function(){}});
     try{btn.destroy({children:!0})}catch(e){}
   });
-  btn.name="dm2searchbtn";
+  btn.name="dm2searchbtn";btn.zIndex=999;
   if("phone"===dogeminer.device){
     btn.position.x=Math.max(4,(data.area.width-w)/2);
     btn.position.y=ub.height+24;
   }else{
     btn.position.x=5+Math.max(0,(ub.width-w)/2);
-    btn.position.y=3*(ub.height+ub.margins)+16;
+    /* the 3 boxes exactly fill the tab height, so sit at the visible
+       bottom of the tab instead of below the third box (off-screen) */
+    btn.position.y=((typeof KG!=="undefined"&&KG>0)?KG:596)-46;
   }
   container.addChild(btn);
 }
