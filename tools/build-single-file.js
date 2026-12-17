@@ -99,6 +99,11 @@ if (/TL\d*\s*>=\s*3/.test(bundle))
   throw new Error('mod check failed: timeline-3 any-spare dual-wield patch is present but Cayden reverted it — pairing must require twins');
 if (!bundle.includes('.mb = 18e4'))
   throw new Error('mod check failed: 3-minute mystery box cooldown missing from the file bundle');
+/* Lootbox mods (Cayden 2026-12-16): auto-open upgrade + open-multiple,
+   baked into play-*.js by tools/patch-lootbox-mods.py. */
+for (const marker of ['DM2OpenMultiple', 'DM2Auto', 'mbautoopen', 'DM2OpenOnce'])
+  if (!bundle.includes(marker))
+    throw new Error('mod check failed: lootbox mod marker ' + marker + ' missing from the file bundle (re-run tools/patch-lootbox-mods.py, then tools/build-file-mode.js)');
 
 /* DOM-media patch: swap sibling-file srcs on img/audio/source elements for
    blob URLs built from the data map (the files do not exist next to a lone
