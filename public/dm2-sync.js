@@ -48,6 +48,7 @@
     return any ? { keys: keys, updatedAt: Date.now() } : null;
   }
   function applySave(save) {
+    if (window.__dm2DevPresetActive) { setStatus('Dev test preset is active — save import/sync is disabled until you reload.'); return; }
     SAVE_KEYS.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
     Object.keys(save.keys || {}).forEach(function (k) { if (SAVE_KEYS.indexOf(k) !== -1) try { localStorage.setItem(k, save.keys[k]); } catch (e) {} });
   }
@@ -345,6 +346,7 @@
   function autoStatus(msg) { var el = $('dm2-autosave'); if (el) el.textContent = msg; }
   function autoBaseline(save) { auto.lastPushed = save ? JSON.stringify(save.keys || null) : null; }
   function autoPush(flush) {
+    if (window.__dm2DevPresetActive) return Promise.resolve(false);
     if (!auto.enabled || auto.conflict || auto.busy) return Promise.resolve(false);
     var local = localSave();
     if (!local) return Promise.resolve(false);
@@ -407,6 +409,7 @@
 
   /* ================= export / import (both modes) ================= */
   function exportSave() {
+    if (window.__dm2DevPresetActive) { setStatus('Dev test preset is active — save export is disabled until you reload.'); return; }
     var local = localSave();
     if (!local) { setStatus('No local save to export yet — play a little first.'); return; }
     var payload = { app: 'dogeminer2-selfhost', kind: 'dm2-save-export', version: 1, exportedAt: new Date().toISOString(), keys: local.keys };
@@ -420,6 +423,7 @@
     setStatus('Save exported — keep the file somewhere safe. It contains your save in the game\u2019s own format.');
   }
   function importSaveFromFile(file) {
+    if (window.__dm2DevPresetActive) { setStatus('Dev test preset is active — save import is disabled until you reload.'); return; }
     if (!file) return;
     file.text().then(function (text) {
       var obj;

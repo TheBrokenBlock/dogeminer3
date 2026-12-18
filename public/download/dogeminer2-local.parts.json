@@ -1,7 +1,7 @@
 {
   "file": "dogeminer2-local.html",
-  "totalSize": 75715042,
-  "sha256": "0129633f2d9409d01f3cd5923fb157c1f4b9ef396e4858ab4c4d247ca83af4e8",
+  "totalSize": 75727189,
+  "sha256": "fd835f9d76216433dfe13129c37b442c30a753b6d343437efd947c3fa67a6184",
   "partSize": 10485760,
   "parts": [
     {
@@ -34,7 +34,7 @@
     },
     {
       "name": "dogeminer2-local.html.part08",
-      "size": 2314722
+      "size": 2326869
     }
   ]
 }
