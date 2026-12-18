@@ -156,13 +156,20 @@
   }
 
   /* ---- UI: hidden circle + dev panel ---- */
+  /* Circle lives INSIDE the settings overlay (created by dm2-sync.js), so
+     it is only present while the Settings tab overlay is open. The outer
+     div is a 56px invisible touch target; the visible dot is 16px. */
   var circle = document.createElement('div');
   circle.id = 'dm2-dev-circle';
   circle.title = '';
-  circle.setAttribute('style', 'position:fixed;right:10px;bottom:10px;width:16px;height:16px;border-radius:50%;background:rgba(255,233,168,.28);border:1px solid rgba(138,109,59,.35);z-index:100000;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;');
+  circle.setAttribute('style', 'position:fixed;right:2px;bottom:2px;width:56px;height:56px;z-index:2147483002;cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;');
+  var dot = document.createElement('div');
+  dot.id = 'dm2-dev-dot';
+  dot.setAttribute('style', 'position:absolute;right:10px;bottom:10px;width:16px;height:16px;border-radius:50%;background:rgba(255,233,168,.28);border:1px solid rgba(138,109,59,.35);pointer-events:none;');
+  circle.appendChild(dot);
   var panel = document.createElement('div');
   panel.id = 'dm2-dev-panel';
-  panel.setAttribute('style', 'display:none;position:fixed;right:10px;bottom:36px;width:270px;max-width:92vw;background:#fff9ce;color:#333;border:3px solid #8a6d3b;border-radius:12px;padding:14px 16px;z-index:100001;font-family:sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.5);');
+  panel.setAttribute('style', 'display:none;position:fixed;right:10px;bottom:64px;width:270px;max-width:92vw;background:#fff9ce;color:#333;border:3px solid #8a6d3b;border-radius:12px;padding:14px 16px;z-index:2147483002;font-family:sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.5);');
   function field(label, id) {
     return '<label style="display:block;margin:7px 0;font-size:13px;font-weight:700">' + label +
       '<input id="' + id + '" type="number" step="any" style="display:block;width:100%;box-sizing:border-box;margin-top:2px;padding:7px;border:2px solid #8a6d3b;border-radius:7px;font-size:14px"></label>';
@@ -222,40 +229,56 @@
     lockSaves();
     if (!applyPreset()) return;
     active = true;
-    circle.style.background = 'rgba(255,180,0,.85)';
-    circle.style.borderColor = '#8a6d3b';
+    dot.style.background = 'rgba(255,180,0,.85)';
+    dot.style.borderColor = '#8a6d3b';
     fillPanel();
     panel.style.display = 'block';
   }
   function cancelHold() {
     if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
     if (raf) { cancelAnimationFrame(raf); raf = null; }
-    if (!active) circle.style.background = 'rgba(255,233,168,.28)';
+    if (!active) dot.style.background = 'rgba(255,233,168,.28)';
   }
-  circle.addEventListener('pointerdown', function (e) {
-    e.preventDefault();
-    if (active) return;
+  var holding = false, suppressClickUntil = 0;
+  function startHold(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (active || holding) return;
+    holding = true;
+    try { if (e && e.pointerId !== undefined && circle.setPointerCapture) circle.setPointerCapture(e.pointerId); } catch (err) {}
     holdStart = Date.now();
     var tick = function () {
+      if (!holding) return;
       var pct = Math.min(100, (Date.now() - holdStart) / HOLD_MS * 100);
-      circle.style.background = 'conic-gradient(rgba(255,180,0,.95) ' + pct + '%, rgba(255,233,168,.28) ' + pct + '%)';
+      dot.style.background = 'conic-gradient(rgba(255,180,0,.95) ' + pct + '%, rgba(255,233,168,.28) ' + pct + '%)';
       if (pct < 100) raf = requestAnimationFrame(tick);
     };
     tick();
-    holdTimer = setTimeout(function () { cancelHold(); activate(); }, HOLD_MS);
-  });
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) {
-    circle.addEventListener(ev, function () { if (!active) cancelHold(); });
-  });
+    holdTimer = setTimeout(function () {
+      holding = false; suppressClickUntil = Date.now() + 1000;
+      cancelHold(); activate();
+    }, HOLD_MS);
+  }
+  function endHold(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (!holding) return;
+    holding = false;
+    if (!active) cancelHold();
+  }
+  circle.addEventListener('pointerdown', startHold);
+  circle.addEventListener('touchstart', startHold, { passive: false });
+  ['pointerup', 'pointercancel'].forEach(function (ev) { circle.addEventListener(ev, endHold); });
+  ['touchend', 'touchcancel'].forEach(function (ev) { circle.addEventListener(ev, endHold, { passive: false }); });
+  circle.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   circle.addEventListener('click', function () {
-    if (!active) return;
+    if (!active || Date.now() < suppressClickUntil) return;
     fillPanel();
     panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
   });
   function mount() {
-    if (!document.body) { setTimeout(mount, 200); return; }
-    document.body.appendChild(circle);
-    document.body.appendChild(panel);
+    var host = document.getElementById('dm2-settings-overlay');
+    if (!host) { setTimeout(mount, 200); return; }
+    host.appendChild(circle);
+    host.appendChild(panel);
     document.getElementById('dm2-dev-apply').addEventListener('click', applyPanel);
     document.getElementById('dm2-dev-reload').addEventListener('click', function () { location.reload(); });
     panel.querySelectorAll('input').forEach(function (el) {

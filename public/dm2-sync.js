@@ -509,24 +509,25 @@
     var homeStyle = section.getAttribute('style') || '';
     var overlay = document.createElement('div');
     overlay.id = 'dm2-settings-overlay';
-    overlay.setAttribute('style', 'display:none;position:fixed;inset:0;z-index:90000;background:rgba(24,18,6,.62);overflow-y:auto;padding:28px 10px;box-sizing:border-box');
+    overlay.setAttribute('style', 'display:none;position:fixed;inset:0;width:100%;height:100dvh;z-index:2147483000;background:rgba(24,18,6,.62);overflow-y:auto;padding:28px 10px;box-sizing:border-box;-webkit-overflow-scrolling:touch');
+    section.style.display = 'none';
     var closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.textContent = '\u2715 Close';
-    closeBtn.setAttribute('style', 'position:fixed;top:12px;right:14px;z-index:90001;padding:8px 14px;border-radius:8px;border:2px solid #8a6d3b;background:#fff9ce;color:#333;font-family:sans-serif;cursor:pointer');
+    closeBtn.setAttribute('style', 'position:fixed;top:12px;right:14px;z-index:2147483001;padding:8px 14px;border-radius:8px;border:2px solid #8a6d3b;background:#fff9ce;color:#333;font-family:sans-serif;cursor:pointer');
     overlay.appendChild(closeBtn);
     document.body.appendChild(overlay);
     var hosted = false, dismissed = false;
     function hostInSettings() {
       if (hosted) return; hosted = true;
-      section.setAttribute('style', homeStyle + ';margin:0 auto;box-shadow:0 10px 40px rgba(0,0,0,.5)');
+      section.setAttribute('style', homeStyle + ';display:block;max-width:min(760px,94vw);margin:0 auto;box-shadow:0 10px 40px rgba(0,0,0,.5)');
       overlay.appendChild(section);
       overlay.style.display = 'block';
       overlay.scrollTop = 0;
     }
     function unhost() {
       if (!hosted) return; hosted = false;
-      section.setAttribute('style', homeStyle);
+      section.setAttribute('style', homeStyle + ';display:none');
       if (homeParent) { if (homeNext && homeNext.parentNode === homeParent) homeParent.insertBefore(section, homeNext); else homeParent.appendChild(section); }
       overlay.style.display = 'none';
     }
